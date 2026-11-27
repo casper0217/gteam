@@ -1,0 +1,17 @@
+# 환경 변수 및 보안 키
+.env
+
+# Python 가상환경 및 캐시
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+
+# IDE 설정
+.vscode/
+
+# Windows 시스템 파일
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
