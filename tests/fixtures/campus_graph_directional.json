@@ -1,0 +1,39 @@
+{
+  "data_version": "test-only-01",
+  "fixture_only": true,
+  "vertices": ["A", "B", "C"],
+  "edges": [
+    {
+      "id": "edge-a-b",
+      "from": "A",
+      "to": "B",
+      "bidirectional": true,
+      "verification": "verified",
+      "distance_m": 100,
+      "geometry": null,
+      "source_ref": "fictional-test-data"
+    },
+    {
+      "id": "edge-b-c",
+      "from": "B",
+      "to": "C",
+      "bidirectional": true,
+      "verification": "verified",
+      "distance_m": 120,
+      "geometry": null,
+      "source_ref": "fictional-test-data"
+    }
+  ],
+  "verified_transitions": [
+    {
+      "id": "transition-a-b-c-forward",
+      "incoming_edge_id": "edge-a-b",
+      "incoming_direction": "forward",
+      "via_building_id": "B",
+      "outgoing_edge_id": "edge-b-c",
+      "outgoing_direction": "forward",
+      "source_ref": "fictional-test-data"
+    }
+  ]
+}
+

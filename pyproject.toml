@@ -1,0 +1,25 @@
+[project]
+name = "dongguk-guide"
+version = "0.1.0"
+description = "동국대학교 서울캠퍼스 시설 검색 및 건물 간 길찾기 MVP"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "fastapi>=0.115,<1",
+    "uvicorn[standard]>=0.32,<1",
+    "networkx>=3.4,<4",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<9"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/dongguk_guide"]
+

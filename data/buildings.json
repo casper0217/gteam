@@ -1,0 +1,22 @@
+{
+  "data_version": "demo-01",
+  "buildings": [
+    {
+      "id": "myeongjin",
+      "name": "명진관",
+      "map_no": 1,
+      "map_point": null,
+      "aliases": [],
+      "facilities": []
+    },
+    {
+      "id": "main",
+      "name": "본관(남산홀)",
+      "map_no": 2,
+      "map_point": null,
+      "aliases": ["본관"],
+      "facilities": []
+    }
+  ]
+}
+

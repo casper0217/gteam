@@ -1,0 +1,40 @@
+[
+  {
+    "id": "facility-location-question",
+    "query": "남산홀 어디 층이야?",
+    "state": {
+      "intent": "facility_lookup",
+      "pending_slot": "place_candidate",
+      "current_building_id": null,
+      "destination_building_id": null,
+      "facility_id": null,
+      "candidate_ids": ["main", "main-namsan-hall"]
+    },
+    "selected_id": "main-namsan-hall",
+    "expected_resume": {
+      "intent": "facility_lookup",
+      "next_action": "answer_facility_location",
+      "floor": "3층"
+    }
+  },
+  {
+    "id": "route-destination-question",
+    "query": "남산홀까지 어떻게 가?",
+    "state": {
+      "intent": "route_search",
+      "pending_slot": "place_candidate",
+      "current_building_id": null,
+      "destination_building_id": null,
+      "facility_id": null,
+      "candidate_ids": ["main", "main-namsan-hall"]
+    },
+    "selected_id": "main",
+    "expected_resume": {
+      "intent": "route_search",
+      "next_action": "ask_start_building",
+      "pending_slot": "current_building_id",
+      "destination_building_id": "main"
+    }
+  }
+]
+
