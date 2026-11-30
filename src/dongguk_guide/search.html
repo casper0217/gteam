@@ -235,6 +235,33 @@ get('/campus/videos').then(({videos}) => {
     const date = document.createElement('small');
     date.textContent = [video.publisher, video.published_on].filter(Boolean).join(' · ');
     article.append(link, description, date);
+    if (video.observations?.length) {
+      const facts = document.createElement('ul');
+      for (const item of video.observations) {
+        const li = document.createElement('li');
+        li.textContent = item.text;
+        facts.append(li);
+      }
+      article.append(facts);
+    }
+    for (const route of video.routes || []) {
+      const box = document.createElement('details');
+      const title = document.createElement('summary');
+      title.textContent = `${route.title} (영상 ${route.start_time}–${route.end_time})`;
+      const steps = document.createElement('ol');
+      for (const step of route.steps) {
+        const li = document.createElement('li');
+        li.textContent = step.text;
+        steps.append(li);
+      }
+      box.append(title, steps);
+      article.append(box);
+    }
+    if (video.extraction?.note) {
+      const note = document.createElement('small');
+      note.textContent = video.extraction.note;
+      article.append(note);
+    }
     videoList.append(article);
   }
 }).catch(() => {

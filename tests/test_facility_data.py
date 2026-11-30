@@ -46,3 +46,25 @@ def test_campus_videos_are_official_and_complete():
             assert video[key], key
         assert video["url"].startswith("https://www.youtube.com/watch?v=")
         assert video["publisher"].startswith("동국대학교")
+
+
+def test_campus_video_routes_have_photos_and_known_buildings():
+    building_ids = {b["id"] for b in read("campus_map_snapshot.json")["buildings"]}
+
+    def seconds(value):
+        minutes, secs = value.split(":")
+        return int(minutes) * 60 + int(secs)
+
+    for video in read("campus_video_sources.json")["videos"]:
+        items = [*video.get("observations", [])]
+        for route in video.get("routes", []):
+            times = [seconds(step["time"]) for step in route["steps"]]
+            assert times == sorted(times), route["id"]
+            assert [step["order"] for step in route["steps"]] == list(range(1, len(times) + 1))
+            for key in ("start_building_id", "end_building_id"):
+                assert route[key] is None or route[key] in building_ids
+            items += route["steps"]
+        for item in items:
+            assert item["text"]
+            assert set(item["building_ids"]) <= building_ids, item
+            assert (DATA / item["photo"]).is_file(), item["photo"]
