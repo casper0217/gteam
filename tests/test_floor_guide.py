@@ -43,3 +43,12 @@ def test_route_search_attaches_floor_guide_without_kakao_key(monkeypatch):
     assert result["status"] == "missing_key"
     assert result["floor_guide"]["title"] == "오르막 없이 동대입구에서 팔정도까지"
     assert "floor_guide" not in guide_app.route_search("B24", "B28")
+
+
+def test_route_search_returns_endpoint_coordinates_for_roadview(monkeypatch):
+    monkeypatch.delenv("KAKAO_REST_API_KEY", raising=False)
+    endpoints = guide_app.route_search("B28", "B24")["endpoints"]
+    assert [point["name"] for point in endpoints] == ["혜화관", "법학관"]
+    for point in endpoints:
+        assert 37.5 < float(point["latitude"]) < 37.6
+        assert 126.9 < float(point["longitude"]) < 127.1

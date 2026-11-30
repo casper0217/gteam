@@ -17,6 +17,15 @@ input{min-width:0}
 #map-status{position:absolute;z-index:2;top:14px;left:14px;right:14px;width:fit-content;padding:8px 12px;border-radius:8px;background:#fff;pointer-events:none}
 @media(max-width:700px){main{height:auto;grid-template-columns:1fr}.map-panel{grid-row:1;height:44dvh}.chat{height:56dvh;border-right:0;padding:12px}}
 .campus-pin{margin:0;padding:3px 8px;border:2px solid white;border-radius:9px;background:#285342;color:white;font-size:13px;box-shadow:0 2px 6px #0005}
+#roadview-panel{position:absolute;z-index:3;right:14px;bottom:14px;width:min(520px,calc(100% - 28px));background:#fff;border-radius:12px;box-shadow:0 4px 16px #0004;overflow:hidden}
+#roadview-panel[hidden]{display:none}
+.rv-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 10px}
+.rv-bar button{padding:4px 10px;font-size:14px}
+.rv-bar button[aria-pressed="true"]{background:#a95817;border-color:#a95817}
+#rv-buttons{display:flex;flex-wrap:wrap;gap:6px;flex:1}
+#roadview{height:min(300px,38dvh);background:#ddd}
+#rv-status{margin:0;padding:6px 10px;font-size:14px}
+#rv-status:empty{display:none}
 .step-photo{display:block;width:100%;max-width:320px;height:auto;margin:.35rem 0 .6rem;border-radius:6px}
 </style>
 <main><aside class="chat" aria-label="시설 안내 챗봇">
@@ -45,6 +54,11 @@ input{min-width:0}
 <section class="map-panel" aria-label="서울캠퍼스 지도">
 <div id="map" aria-label="캠퍼스 지도" hidden></div>
 <p id="map-status" role="status">카카오맵을 준비하는 중입니다.</p>
+<div id="roadview-panel" hidden>
+  <div class="rv-bar"><strong>로드뷰</strong><span id="rv-buttons"></span><button id="rv-close" type="button">닫기</button></div>
+  <div id="roadview" aria-label="카카오 로드뷰"></div>
+  <p id="rv-status" role="status"></p>
+</div>
 </section>
 </main>
 <script>
@@ -128,6 +142,7 @@ function card(parent, title, detail, point, startId, mode) {
         const route = await get('/route/search?' + params);
         status.textContent = route.message;
         showFloorGuide(route, article);
+        showRoadview(route);
         if (route.paths) showRoute(route, article);
       } catch {
         status.textContent = '경로를 불러오지 못했습니다. 다시 시도해 주세요.';
@@ -162,7 +177,10 @@ form.addEventListener('submit', async event => {
       const location = [f.building_name, f.floor, f.area === 'outdoor' ? '야외' : '', f.location_detail].filter(Boolean);
       card(reply, f.name, location.join(' · ') + (f.services.length ? '\n' + f.services.join(' · ') : ''), f, startId, mode);
     }
-    if (route) showFloorGuide(route, reply);
+    if (route) {
+      showFloorGuide(route, reply);
+      showRoadview(route);
+    }
     if (route?.status === 'ok') showRoute(route, reply);
     if (cards.length && !facilities.length) add(reply, 'h3', '목적지 후보');
     for (const f of cards) card(reply, f.name, f.category + (f.description ? '\n' + f.description : ''), f, startId, mode);
@@ -194,6 +212,7 @@ routeButton.onclick = async () => {
     routeStatus.textContent = route.message;
     clearRoute();
     showFloorGuide(route, routeStatus.parentNode);
+    showRoadview(route);
     if (route.paths) showRoute(route, routeStatus.parentNode);
   } catch {
     routeStatus.textContent = '경로 조회에 실패했습니다.';
@@ -211,6 +230,64 @@ function addPhoto(parent, url, alt) {
   img.width = 320;
   img.height = 180;
   parent.append(img);
+}
+const rvPanel = document.querySelector('#roadview-panel');
+const rvButtons = document.querySelector('#rv-buttons');
+const rvStatus = document.querySelector('#rv-status');
+let roadview, roadviewClient, rvMarker;
+document.querySelector('#rv-close').onclick = () => {
+  rvPanel.hidden = true;
+  rvMarker?.setMap(null);
+  rvMarker = null;
+};
+function roadviewPoints(route) {
+  const [start, end] = route.endpoints || [];
+  const points = [];
+  if (start) points.push({label: '출발: ' + start.name, lat: +start.latitude, lng: +start.longitude});
+  const line = (route.paths || []).flat();
+  if (line.length > 2) {
+    for (const [label, ratio] of [['경로 중간 1', 1 / 3], ['경로 중간 2', 2 / 3]]) {
+      const [lng, lat] = line[Math.floor(line.length * ratio)];
+      points.push({label, lat, lng});
+    }
+  }
+  if (end) points.push({label: '도착: ' + end.name, lat: +end.latitude, lng: +end.longitude});
+  return points;
+}
+function showRoadview(route) {
+  if (!window.kakao?.maps?.Roadview) return;
+  const points = roadviewPoints(route);
+  if (!points.length) return;
+  rvPanel.hidden = false;
+  if (!roadview) {
+    roadview = new kakao.maps.Roadview(document.querySelector('#roadview'));
+    roadviewClient = new kakao.maps.RoadviewClient();
+  }
+  rvButtons.replaceChildren();
+  points.forEach((point, index) => {
+    const button = add(rvButtons, 'button', point.label);
+    button.type = 'button';
+    button.onclick = () => openRoadview(point, button);
+    if (index === 0) openRoadview(point, button);
+  });
+}
+function openRoadview(point, button) {
+  for (const other of rvButtons.children) other.setAttribute('aria-pressed', String(other === button));
+  const position = new kakao.maps.LatLng(point.lat, point.lng);
+  if (map) {
+    rvMarker ??= new kakao.maps.Marker({map});
+    rvMarker.setPosition(position);
+  }
+  rvStatus.textContent = '로드뷰를 찾는 중…';
+  roadviewClient.getNearestPanoId(position, 60, panoId => {
+    if (!panoId) {
+      rvStatus.textContent = point.label + ' 근처 60m 안에는 카카오 로드뷰가 없습니다.';
+      return;
+    }
+    rvStatus.textContent = point.label + ' 근처 로드뷰입니다. 끌어서 둘러볼 수 있습니다.';
+    roadview.setPanoId(panoId, position);
+    roadview.relayout();
+  });
 }
 function showFloorGuide(route, parent) {
   parent.querySelector(':scope > .floor-guide')?.remove();

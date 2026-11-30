@@ -224,6 +224,10 @@ def route_search(start: str, end: str, mode: str = "SHORTEST"):
     if origin["id"] == destination["id"]:
         return {"status": "same_building", "message": "출발지와 목적지가 같은 건물입니다."}
     result = walk_route(origin, destination, mode)
+    result["endpoints"] = [
+        {"name": point["name"], "latitude": point["latitude"], "longitude": point["longitude"]}
+        for point in (origin, destination) if point["latitude"] and point["longitude"]
+    ]
     guide = floor_guide(origin["id"], destination["id"])
     if guide:
         result["floor_guide"] = guide
