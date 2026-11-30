@@ -43,8 +43,14 @@ def floor_guide(start_id, end_id):
         return None
     passage, i, j = best
     first, *rest = passage["waypoints"][i:j + 1]
+    seconds = passages.get("video_step_seconds")
+    video = passage.get("video") and seconds and {
+        "url": photo_url({"photo": passage["video"]}),
+        "start": round(i * seconds, 2), "end": round((j + 1) * seconds, 2),
+    }
     return {
         "title": passage["title"],
+        "video": video or None,
         "steps": [{"text": text, "photo_url": photo_url(point)} for text, point in
                   [(f"{first['place']}에서 출발합니다.", first), *((p["text"], p) for p in rest)]],
         "note": passages["note"],

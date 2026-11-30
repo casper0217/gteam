@@ -52,3 +52,15 @@ def test_route_search_returns_endpoint_coordinates_for_roadview(monkeypatch):
     for point in endpoints:
         assert 37.5 < float(point["latitude"]) < 37.6
         assert 126.9 < float(point["longitude"]) < 127.1
+
+
+def test_floor_guide_video_segment_matches_steps():
+    seconds = guide_app.passages["video_step_seconds"]
+    for passage in guide_app.passages["passages"]:
+        assert (guide_app.DATA / passage["video"]).is_file(), passage["video"]
+    guide = guide_app.floor_guide("B28", "B24")
+    video = guide["video"]
+    assert video["url"].endswith("/dongdae-ipgu-to-paljeongdo.mp4")
+    # 혜화관 1층 로비(4번째 지점)부터 법학관 진입(7번째 지점)까지
+    assert (video["start"], video["end"]) == (round(3 * seconds, 2), round(7 * seconds, 2))
+    assert round((video["end"] - video["start"]) / seconds) == len(guide["steps"])

@@ -79,7 +79,8 @@
           "text": "법학관 정문을 나서면 바로 팔정도입니다.",
           "photo": "campus_videos/H4RunOoAoYI/r1_10.jpg"
         }
-      ]
+      ],
+      "video": "campus_videos/H4RunOoAoYI/passages/dongdae-ipgu-to-paljeongdo.mp4"
     },
     {
       "id": "chungmuro-to-central-library",
@@ -165,7 +166,8 @@
           "text": "신공학관 정문으로 나가면 중앙도서관에 도착합니다.",
           "photo": "campus_videos/H4RunOoAoYI/r2_11.jpg"
         }
-      ]
+      ],
+      "video": "campus_videos/H4RunOoAoYI/passages/chungmuro-to-central-library.mp4"
     },
     {
       "id": "munhwa-to-hakrim",
@@ -227,7 +229,9 @@
           "text": "계단을 오르면 학림관에 도착합니다. 영상 기준 문화관에서 약 5분 걸립니다.",
           "photo": "campus_videos/H4RunOoAoYI/r3_09.jpg"
         }
-      ]
+      ],
+      "video": "campus_videos/H4RunOoAoYI/passages/munhwa-to-hakrim.mp4"
     }
-  ]
+  ],
+  "video_step_seconds": 2.4
 }

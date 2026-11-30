@@ -26,6 +26,10 @@ input{min-width:0}
 #roadview{height:min(300px,38dvh);background:#ddd}
 #rv-status{margin:0;padding:6px 10px;font-size:14px}
 #rv-status:empty{display:none}
+.passage-video{position:relative;width:240px;margin-bottom:46px;background:#fff;border-radius:10px;box-shadow:0 3px 12px #0005;overflow:hidden;font-size:12px}
+.passage-video video{display:block;width:100%;height:135px;background:#000}
+.passage-video p{margin:0;padding:4px 28px 5px 8px;white-space:normal}
+.passage-video button{position:absolute;right:4px;bottom:3px;padding:0 6px;font-size:12px;line-height:20px}
 .step-photo{display:block;width:100%;max-width:320px;height:auto;margin:.35rem 0 .6rem;border-radius:6px}
 </style>
 <main><aside class="chat" aria-label="시설 안내 챗봇">
@@ -235,11 +239,61 @@ const rvPanel = document.querySelector('#roadview-panel');
 const rvButtons = document.querySelector('#rv-buttons');
 const rvStatus = document.querySelector('#rv-status');
 let roadview, roadviewClient, rvMarker;
+let videoOverlay;
 document.querySelector('#rv-close').onclick = () => {
   rvPanel.hidden = true;
   rvMarker?.setMap(null);
   rvMarker = null;
+  closePassageVideo();
 };
+function closePassageVideo() {
+  videoOverlay?.setMap(null);
+  videoOverlay = null;
+}
+function showPassageVideo(route) {
+  closePassageVideo();
+  const video = route.floor_guide?.video;
+  if (!map || !rvMarker || !video) return;
+  const box = document.createElement('div');
+  box.className = 'passage-video';
+  const player = document.createElement('video');
+  player.src = `${video.url}#t=${video.start},${video.end}`;
+  player.muted = true;
+  player.autoplay = true;
+  player.playsInline = true;
+  player.setAttribute('aria-label', route.floor_guide.title + ' 단계별 장면 영상');
+  // 경로 전체 영상 중 이번 출발~도착 구간만 반복합니다.
+  player.addEventListener('timeupdate', () => {
+    if (player.currentTime >= video.end - 0.05) {
+      player.currentTime = video.start;
+      player.play();
+    }
+  });
+  box.append(player);
+  add(box, 'p', `${route.floor_guide.title} · 단계별 장면`);
+  const close = add(box, 'button', '×');
+  close.type = 'button';
+  close.setAttribute('aria-label', '장면 영상 닫기');
+  close.onclick = closePassageVideo;
+  videoOverlay = new kakao.maps.CustomOverlay({
+    map, position: rvMarker.getPosition(), content: box, yAnchor: 1, zIndex: 5, clickable: true
+  });
+  // 경로에 맞춰 지도 범위가 바뀐 뒤, 마커 위 영상이 지도 위쪽에서 잘리지 않게 내려 줍니다.
+  setTimeout(() => {
+    if (!videoOverlay || !rvMarker) return;
+    const point = map.getProjection().containerPointFromCoords(rvMarker.getPosition());
+    const needed = 260;
+    const dy = point.y < needed ? point.y - needed : 0;
+    // 로드뷰 패널(지도 오른쪽 아래)과 겹치면 왼쪽으로도 옮깁니다. 좁은 화면에서는 패널이 폭 전체라 건너뜁니다.
+    const mapRect = mapBox.getBoundingClientRect();
+    const panel = rvPanel.getBoundingClientRect();
+    const right = mapRect.left + point.x + 130;
+    const bottom = mapRect.top + point.y - dy;
+    const dx = !rvPanel.hidden && panel.left > mapRect.left + 300 && right > panel.left && bottom > panel.top
+      ? right - panel.left + 16 : 0;
+    if (dx || dy) map.panBy(dx, dy);
+  }, 300);
+}
 function roadviewPoints(route) {
   const [start, end] = route.endpoints || [];
   const points = [];
@@ -270,6 +324,7 @@ function showRoadview(route) {
     button.onclick = () => openRoadview(point, button);
     if (index === 0) openRoadview(point, button);
   });
+  showPassageVideo(route);
 }
 function openRoadview(point, button) {
   for (const other of rvButtons.children) other.setAttribute('aria-pressed', String(other === button));
@@ -277,6 +332,7 @@ function openRoadview(point, button) {
   if (map) {
     rvMarker ??= new kakao.maps.Marker({map});
     rvMarker.setPosition(position);
+    videoOverlay?.setPosition(position);
   }
   rvStatus.textContent = '로드뷰를 찾는 중…';
   roadviewClient.getNearestPanoId(position, 60, panoId => {
