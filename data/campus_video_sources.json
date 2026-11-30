@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "videos": [
+    {
+      "id": "youtube-H4RunOoAoYI",
+      "title": "19 학번 새내기 헌정 영상_캠퍼스 길찾기 꿀팁!!",
+      "url": "https://www.youtube.com/watch?v=H4RunOoAoYI",
+      "topic": "동국대학교 캠퍼스 길찾기",
+      "publisher": "동국대학교DONGGUK UNIVERSITY",
+      "published_on": "2019-02-10",
+      "description_summary": "2019학번 신입생을 대상으로 캠퍼스 건물과 이동 지름길을 소개합니다. 2019년 영상이라 현재 통행로와 다를 수 있습니다."
+    }
+  ]
+}

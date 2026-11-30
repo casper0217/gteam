@@ -36,6 +36,10 @@ input{min-width:0}
 </form>
 <p id="status" role="status"></p>
 
+<details>
+  <summary>캠퍼스 길찾기 영상</summary>
+  <div id="campus-videos" aria-live="polite">영상 자료를 불러오는 중입니다.</div>
+</details>
 </aside>
 <section class="map-panel" aria-label="서울캠퍼스 지도">
 <div id="map" aria-label="캠퍼스 지도" hidden></div>
@@ -216,5 +220,25 @@ function showRoute(route, parent) {
   }
   if (routeLines.length) map.setBounds(bounds);
 }
+const videoList = document.querySelector('#campus-videos');
+get('/campus/videos').then(({videos}) => {
+  videoList.textContent = videos.length ? '' : '등록된 영상이 없습니다.';
+  for (const video of videos) {
+    const article = document.createElement('article');
+    const link = document.createElement('a');
+    link.href = video.url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = video.title;
+    const description = document.createElement('p');
+    description.textContent = video.description_summary;
+    const date = document.createElement('small');
+    date.textContent = [video.publisher, video.published_on].filter(Boolean).join(' · ');
+    article.append(link, description, date);
+    videoList.append(article);
+  }
+}).catch(() => {
+  videoList.textContent = '영상 자료를 불러오지 못했습니다.';
+});
 </script>
 </html>

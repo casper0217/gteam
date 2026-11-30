@@ -20,6 +20,7 @@ def read(name):
 catalog = read("buildings.json")
 sources = {item["id"]: item for item in read("sources.json")["sources"]}
 snapshot = read("campus_map_snapshot.json")
+videos = read("campus_video_sources.json")
 
 
 def normalize(value):
@@ -71,6 +72,12 @@ class Question(BaseModel):
 def campus_pins():
     return [{key: b[key] for key in ("id", "name", "map_no", "latitude", "longitude")}
             for b in snapshot["buildings"]]
+
+
+@app.get("/campus/videos")
+def campus_videos():
+    return videos
+
 
 @app.get("/map/config")
 def map_config():
