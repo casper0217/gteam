@@ -5,10 +5,13 @@ from pathlib import Path
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
-from fastapi import FastAPI, Query
-from fastapi.responses import HTMLResponse
+from fastapi import FastAPI, HTTPException, Query
+from fastapi.responses import HTMLResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
+
+from dongguk_guide import menus, shortcuts
+from dongguk_guide.campus3d import ShortcutData
 
 DATA = Path(__file__).resolve().parents[2] / "data"
 app = FastAPI(title="동국길잡이")
@@ -43,17 +46,32 @@ def floor_guide(start_id, end_id):
         return None
     passage, i, j = best
     first, *rest = passage["waypoints"][i:j + 1]
-    seconds = passages.get("video_step_seconds")
-    video = passage.get("video") and seconds and {
-        "url": photo_url({"photo": passage["video"]}),
-        "start": round(i * seconds, 2), "end": round((j + 1) * seconds, 2),
-    }
+    origin = passage.get("clip", {}).get("source_start")
     return {
         "title": passage["title"],
-        "video": video or None,
-        "steps": [{"text": text, "photo_url": photo_url(point)} for text, point in
+        "video": passage_video(passage, i, j),
+        "steps": [{"text": text, "photo_url": photo_url(point),
+                   "at": round(point["source_seconds"] - origin, 2) if origin is not None else None}
+                  for text, point in
                   [(f"{first['place']}에서 출발합니다.", first), *((p["text"], p) for p in rest)]],
         "note": passages["note"],
+    }
+
+
+def passage_video(passage, i, j, lead=2.0, tail=2.5):
+    """경로 연속 영상에서 i~j 지점 구간과, 영상 시각별 지도 위치(track)를 반환합니다."""
+    clip = passage.get("clip")
+    if not passage.get("video") or not clip:
+        return None
+    origin = clip["source_start"]
+    length = clip["source_end"] - origin
+    points = passage["waypoints"]
+    return {
+        "url": photo_url({"photo": passage["video"]}),
+        "start": round(max(0.0, points[i]["source_seconds"] - origin - lead), 2),
+        "end": round(min(length, points[j]["source_seconds"] - origin + tail), 2),
+        "track": [[round(p["source_seconds"] - origin, 2), p["coordinate"]["latitude"], p["coordinate"]["longitude"]]
+                  for p in points if p.get("coordinate")],
     }
 
 
@@ -92,7 +110,8 @@ def search(q: str = Query(max_length=100), building_id: str | None = None, floor
     if term and not building_id and not floor:
         synonyms = {"출력": "프린터기", "인쇄": "프린터기", "프린트": "프린터기"}
         card_term = synonyms.get(term, term)
-        cards = [card for card in snapshot["facilities"]
+        cards = [{**card, "menu_url": f"/menus/{card['id']}" if card["id"] in menus.CARD_SOURCES else None}
+                 for card in snapshot["facilities"]
                  if any(card_term in normalize(card[key] or "")
                         for key in ("name", "category", "description"))]
     return {"data_version": catalog["data_version"], "facilities": results, "campus_map_cards": cards}
@@ -115,6 +134,65 @@ def campus_pins():
 @app.get("/campus/videos")
 def campus_videos():
     return videos
+
+
+SHORTCUTS = DATA / "campus_shortcuts.json"
+
+
+@app.get("/campus/3d", response_class=HTMLResponse)
+def campus_3d_page():
+    return Path(__file__).with_name("campus3d.html").read_text(encoding="utf-8")
+
+
+@app.get("/campus/3d/data")
+def campus_3d_data():
+    """3D 편집기 배경: OSM 건물·길·지형, 캠퍼스맵 건물 위치, 영상 지름길 참고 경로."""
+    return {
+        **read("campus_osm.json"),
+        "pins": [{key: b[key] for key in ("id", "name", "latitude", "longitude")} for b in snapshot["buildings"]],
+        "passages": [{"id": p["id"], "title": p["title"], "points": [
+            {"place": w["place"], "floor": w["floor"], "building_id": w["building_id"],
+             "latitude": w["coordinate"]["latitude"], "longitude": w["coordinate"]["longitude"]}
+            for w in p["waypoints"] if w.get("coordinate")]} for p in passages["passages"]],
+    }
+
+
+@app.get("/campus/shortcuts")
+def get_shortcuts():
+    if not SHORTCUTS.exists():
+        return ShortcutData().model_dump()
+    return ShortcutData.model_validate_json(SHORTCUTS.read_text(encoding="utf-8")).model_dump()
+
+
+@app.put("/campus/shortcuts")
+def save_shortcuts(data: ShortcutData):
+    # 저장 중 끊겨도 기존 파일이 깨지지 않도록 임시 파일에 쓴 뒤 바꿔 끼웁니다.
+    temporary = SHORTCUTS.with_suffix(".json.tmp")
+    temporary.write_text(json.dumps(data.model_dump(), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    temporary.replace(SHORTCUTS)
+    return {"status": "saved", "nodes": len(data.nodes), "edges": len(data.edges)}
+
+
+@app.get("/menus/{card_id}")
+def card_menu(card_id: str):
+    if card_id not in menus.CARD_SOURCES:
+        raise HTTPException(404, "식단 정보가 없는 시설입니다.")
+    try:
+        return menus.menu_for_card(card_id)
+    except (OSError, ValueError):
+        return {"kind": "unavailable", "message": "학교 홈페이지에서 식단을 가져오지 못했습니다. 잠시 뒤 다시 시도해 주세요."}
+
+
+@app.get("/menus/{card_id}/image")
+def card_menu_image(card_id: str):
+    try:
+        image = menus.menu_image(card_id)
+    except (OSError, ValueError):
+        image = None
+    if not image:
+        raise HTTPException(404, "식단표 이미지를 찾지 못했습니다.")
+    content, media_type = image
+    return Response(content, media_type=media_type, headers={"Cache-Control": "public, max-age=1800"})
 
 
 @app.get("/map/config")
@@ -179,7 +257,7 @@ def ask(question: Question):
             item.update(latitude=pin.get("latitude"), longitude=pin.get("longitude"))
         return {**chat_message("출발 건물 안에 등록된 시설입니다. 건물 안 이동거리는 확인이 필요합니다."), "facilities": nearby}
 
-    if any(word in phrase for word in ("가는길", "길찾기", "어떻게가", "경로", "길알려", "가고싶", "가려고", "까지가")):
+    if any(word in phrase for word in ("가는길", "길찾", "길안내", "가는방법", "어떻게가", "경로", "길알려", "가고싶", "가려고", "까지가")):
         for separator in ("에서", "인데"):
             if separator in phrase:
                 start_text, _, end_text = phrase.partition(separator)
@@ -194,10 +272,13 @@ def ask(question: Question):
             candidates = [{**places[end["name"]], "category": "캠퍼스 장소", "description": ""}]
         else:
             candidates = search(term)["campus_map_cards"] if matches else []
+        start_id = places.get(start["name"], start)["id"] if start else ""
         if not candidates:
-            return chat_message("목적지의 건물명이나 시설명을 알려 주세요.")
+            # 목적지를 알 수 없으면 채팅 안에 출발지·목적지 입력창을 띄웁니다.
+            return {**chat_message("출발지와 목적지를 입력해 주세요. 목적지는 건물 이름이나 ‘프린터’, ‘식당’ 같은 시설 이름도 됩니다."),
+                    "route_form": {"start_id": start_id}, "mode": mode}
         return {**chat_message("목적지를 확인하고 길찾기를 누르세요."),
-                "campus_map_cards": candidates, "start_id": places.get(start["name"], start)["id"] if start else "", "mode": mode}
+                "campus_map_cards": candidates, "start_id": start_id, "mode": mode}
 
     data = search(term, building_id=building["id"] if building else None)
     if not matches:
@@ -237,6 +318,15 @@ def route_search(start: str, end: str, mode: str = "SHORTEST"):
     guide = floor_guide(origin["id"], destination["id"])
     if guide:
         result["floor_guide"] = guide
+    # 지름길 우선: 영상에서 확인한 건물·층 지름길이 들어간 최소 경로가 있으면 그것을 먼저 안내합니다.
+    if origin["latitude"] and origin["longitude"] and destination["latitude"] and destination["longitude"]:
+        shortcut = shortcuts.router().route(origin, destination)
+        if shortcut:
+            result["shortcut"] = shortcut
+            result["kakao_message"] = result.get("message")
+            floors = f" · 층 이동 {shortcut['floor_changes']}번" if shortcut["floor_changes"] else ""
+            result["message"] = (f"지름길 경로: {origin['name']} → {destination['name']} · 약 {shortcut['distance_m']}m"
+                                 f" · 약 {shortcut['minutes']}분{floors}")
     return result
 
 

@@ -1,0 +1,943 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>캠퍼스 3D 편집기</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#dfe6dd;color:#272923;font:14px/1.5 system-ui,sans-serif;overflow:hidden}
+main{display:grid;grid-template-columns:minmax(0,1fr) 360px;height:100dvh}
+#view{position:relative;min-width:0;overflow:hidden}
+canvas{display:block}
+.toolbar{position:absolute;z-index:2;top:12px;left:12px;display:flex;flex-wrap:wrap;gap:6px;max-width:calc(100% - 24px)}
+button,select,input,textarea{font:inherit;padding:6px 10px;border:1px solid #a6afa7;border-radius:8px;background:#fff;color:#233b30}
+button{cursor:pointer}
+.toolbar button[aria-pressed="true"]{background:#233b30;color:#fff;border-color:#233b30}
+.primary{background:#233b30;color:#fff;border-color:#233b30}
+#hint{position:absolute;z-index:2;left:12px;bottom:12px;max-width:min(560px,calc(100% - 24px));padding:8px 12px;border-radius:8px;background:#fffffff0;box-shadow:0 2px 8px #0002;cursor:pointer}
+#hint[hidden]{display:none}
+#tip{position:absolute;z-index:3;pointer-events:none;padding:3px 8px;border-radius:6px;background:#233b30;color:#fff;font-size:12px;white-space:nowrap;transform:translate(12px,-120%)}
+#tip[hidden]{display:none}
+#credit{position:absolute;z-index:2;right:8px;bottom:6px;font-size:11px;color:#3a3f39;background:#ffffffb0;padding:1px 6px;border-radius:4px}
+#labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.label{position:absolute;transform:translate(-50%,-100%);white-space:nowrap;font-size:12px;font-weight:600;color:#1d2b24;background:#ffffffd8;padding:1px 6px;border-radius:6px;box-shadow:0 1px 3px #0003}
+.label.node{background:#233b30;color:#fff;font-weight:500}
+.label.floor{transform:translate(4px,-50%);background:#f2c36b;color:#3b2a06;font-weight:700;padding:0 5px}
+aside{display:flex;flex-direction:column;min-height:0;background:#f7f6f2;border-left:1px solid #cfd6cd}
+aside header{padding:12px 14px;border-bottom:1px solid #dfe3dc}
+aside h1{font-size:18px;margin:0 0 4px;color:#233b30}
+aside .scroll{flex:1;overflow:auto;padding:12px 14px}
+fieldset{border:1px solid #dfe3dc;border-radius:10px;margin:0 0 12px;padding:10px 12px;background:#fff}
+legend{font-weight:700;color:#233b30;padding:0 4px}
+label.row{display:grid;grid-template-columns:6em 1fr;align-items:center;gap:8px;margin:6px 0}
+label.check{display:flex;gap:6px;align-items:center;margin:4px 0}
+textarea{width:100%;min-height:3em;resize:vertical}
+.list{list-style:none;margin:0;padding:0;max-height:240px;overflow:auto}
+.list li{display:flex;justify-content:space-between;gap:6px;padding:4px 6px;border-radius:6px;cursor:pointer}
+.list li:hover,.list li.on{background:#e3ebe3}
+.floors{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:4px;margin:6px 0}
+.floors button{padding:4px 0;font-size:13px}
+.floors button.on{background:#f2c36b;border-color:#d9a441;color:#3b2a06;font-weight:700}
+.floors button.has{box-shadow:inset 0 -3px 0 #235bd2}
+.muted{color:#6b706a;font-size:12px}
+h4{margin:10px 0 4px;font-size:14px;color:#233b30}
+#save-status{font-size:12px;color:#6b706a}
+.danger{color:#a3261b;border-color:#d9a19b}
+@media(max-width:800px){
+  main{grid-template-columns:1fr;grid-template-rows:62dvh 38dvh}
+  aside{border-left:0;border-top:1px solid #cfd6cd}
+  .toolbar{top:6px;left:6px;gap:4px}
+  .toolbar button,.toolbar select{padding:3px 8px;font-size:12px}
+  #hint{left:6px;bottom:18px;padding:4px 8px;font-size:12px;max-width:calc(100% - 12px)}
+  #credit{font-size:9px;right:4px;bottom:2px;max-width:calc(100% - 8px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  aside header{padding:8px 12px}aside h1{font-size:15px}
+}
+</style>
+<main>
+<section id="view" aria-label="캠퍼스 3D 화면">
+  <div class="toolbar" role="toolbar" aria-label="편집 도구">
+    <button type="button" data-mode="view" aria-pressed="true">둘러보기</button>
+    <button type="button" data-mode="node" aria-pressed="false">지점 추가</button>
+    <button type="button" data-mode="edge" aria-pressed="false">연결 만들기</button>
+    <select id="focus" aria-label="건물로 이동"><option value="">건물로 이동…</option></select>
+  </div>
+  <div id="labels"></div>
+  <div id="tip" hidden></div>
+  <p id="hint" role="status" title="눌러서 숨기기">불러오는 중…</p>
+  <div id="credit"></div>
+</section>
+<aside aria-label="지름길 데이터">
+  <header>
+    <h1>캠퍼스 3D 편집기</h1>
+    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+      <button type="button" id="save" class="primary">저장</button>
+      <button type="button" id="export">JSON 내려받기</button>
+      <span id="save-status"></span>
+    </div>
+  </header>
+  <div class="scroll">
+    <fieldset id="selected" hidden>
+      <legend id="selected-title">선택</legend>
+      <div id="selected-body"></div>
+    </fieldset>
+    <fieldset>
+      <legend>층 ↔ 층 연결</legend>
+      <p class="muted" style="margin:0 0 6px">한 건물의 층에서 다른 건물의 층으로 이어지는 길(구름다리·연결 통로·바깥 길)을 바로 만듭니다.</p>
+      <label class="row">출발 건물 <select id="link-from-building"></select></label>
+      <label class="row">출발 층 <select id="link-from-floor"></select></label>
+      <label class="row">도착 건물 <select id="link-to-building"></select></label>
+      <label class="row">도착 층 <select id="link-to-floor"></select></label>
+      <label class="row">종류 <select id="link-kind"></select></label>
+      <button type="button" id="link-add">연결 추가</button>
+      <p class="muted" id="link-status"></p>
+    </fieldset>
+    <fieldset>
+      <legend>지점 <span class="muted" id="node-count"></span></legend>
+      <ul class="list" id="node-list"></ul>
+    </fieldset>
+    <fieldset>
+      <legend>연결 <span class="muted" id="edge-count"></span></legend>
+      <ul class="list" id="edge-list"></ul>
+    </fieldset>
+    <fieldset>
+      <legend>보기</legend>
+      <label class="check"><input type="checkbox" id="show-neighbors" checked> 캠퍼스 밖 건물</label>
+      <label class="check"><input type="checkbox" id="show-ways" checked> 길(OSM)</label>
+      <label class="check"><input type="checkbox" id="show-passages" checked> 영상 지름길 참고 경로</label>
+      <label class="check"><input type="checkbox" id="see-through" checked> 건물 반투명</label>
+      <label class="check"><input type="checkbox" id="ground-through"> 지형 반투명(지하층 보기)</label>
+      <label class="row">높이 과장 <input type="range" id="exaggerate" min="1" max="3" step="0.5" value="1.5"></label>
+    </fieldset>
+    <p class="muted">층 높이는 3.6m로 계산합니다. 건물은 경사지에서 가장 낮은 지면을 1층 바닥으로 놓습니다. 실제와 다르면 건물 층을 눌러 “층 설정”에서 층수와 1층 바닥 해발을 고치세요.</p>
+  </div>
+</aside>
+</main>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+
+const FLOOR_M = 3.6;
+const ORIGIN = {lat: 37.5585, lng: 127.0000};
+const M_LAT = 110540, M_LNG = 111320 * Math.cos(ORIGIN.lat * Math.PI / 180);
+const NODE_KINDS = {entrance: '출입구', elevator: '엘리베이터', stairs: '계단', escalator: '에스컬레이터', bridge: '구름다리 끝', corridor: '층 복도', outdoor: '바깥 지점', landmark: '랜드마크'};
+const EDGE_KINDS = {walk: '바깥 길', indoor: '건물 안 복도', stairs: '계단', elevator: '엘리베이터', escalator: '에스컬레이터', bridge: '구름다리·연결 통로', ramp: '경사로'};
+const EDGE_COLORS = {walk: 0x2f8f4e, indoor: 0x6b7a72, stairs: 0xd9822b, elevator: 0x7b4fd6, escalator: 0xb04fa8, bridge: 0x2a6fdb, ramp: 0x1f9aa8};
+const NODE_COLORS = {entrance: 0x235bd2, elevator: 0x7b4fd6, stairs: 0xd9822b, escalator: 0xb04fa8, bridge: 0x2a6fdb, corridor: 0x6b7a72, outdoor: 0x2f8f4e, landmark: 0xa3261b};
+
+const $ = selector => document.querySelector(selector);
+const hint = $('#hint');
+hint.addEventListener('click', () => { hint.hidden = true; });
+function say(text) { hint.textContent = text; hint.hidden = false; }
+const toXZ = (lat, lng) => ({x: (lng - ORIGIN.lng) * M_LNG, z: -(lat - ORIGIN.lat) * M_LAT});
+const toLatLng = (x, z) => ({lat: ORIGIN.lat - z / M_LAT, lng: ORIGIN.lng + x / M_LNG});
+let exaggerate = 1.5, baseLevel = 0;
+const sceneOf = real => (real - baseLevel) * exaggerate;
+
+// ── 층 표기 ──
+// 층 문자열: "1", "4", "B1" … / 층 번호: 1, 4, -1 … / 층 순서(아래부터 0): 지하 n층은 -n, 지상 n층은 n-1
+const floorNumber = floor => {
+  if (floor === null || floor === undefined || floor === '') return null;
+  const f = String(floor).trim().toUpperCase().replace(/층$/, '');
+  if (f.startsWith('B') || f.startsWith('지하')) return -Number(f.replace(/^(B|지하)/, '') || 1);
+  const n = Number(f);
+  return Number.isFinite(n) && n !== 0 ? n : null;
+};
+const floorCode = n => n > 0 ? String(n) : `B${-n}`;
+const floorName = floor => { const n = floorNumber(floor); return n === null ? '' : n > 0 ? `${n}층` : `지하 ${-n}층`; };
+const floorIndex = n => n > 0 ? n - 1 : n;
+const floorsOf = b => [...Array(b.levels_underground).keys()].map(k => -(b.levels_underground - k)).concat([...Array(b.levels).keys()].map(k => k + 1));
+
+// ── 장면 ──
+const view = $('#view');
+const renderer = new THREE.WebGLRenderer({antialias: true});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+view.prepend(renderer.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xcfdde6);
+scene.fog = new THREE.Fog(0xcfdde6, 900, 2200);
+const camera = new THREE.PerspectiveCamera(50, 1, 1, 5000);
+camera.position.set(-260, 380, 420);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.maxPolarAngle = Math.PI * 0.49;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x6d7a5e, 1.1));
+const sun = new THREE.DirectionalLight(0xffffff, 1.4);
+sun.position.set(-300, 600, 200);
+scene.add(sun);
+function resize() {
+  const {clientWidth: w, clientHeight: h} = view;
+  renderer.setSize(w, h);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+}
+addEventListener('resize', resize);
+resize();
+
+const world = new THREE.Group();
+scene.add(world);
+
+// ── 지형 ──
+let terrain, groundAt = () => 0;
+const terrainMaterial = new THREE.MeshLambertMaterial({color: 0xb9c7a4, side: THREE.DoubleSide});
+function buildTerrain(t) {
+  const sw = toXZ(t.south, t.west), ne = toXZ(t.north, t.east);
+  const width = ne.x - sw.x, depth = sw.z - ne.z;
+  baseLevel = Math.min(...t.heights);
+  const raw = (r, c) => t.heights[r * t.cols + c];
+  // 격자 사이를 겹선형으로 보간한 지면 높이(해발 m)를 장면 높이로 바꿉니다.
+  groundAt = (x, z) => {
+    const fc = Math.min(t.cols - 1, Math.max(0, (x - sw.x) / width * (t.cols - 1)));
+    const fr = Math.min(t.rows - 1, Math.max(0, (sw.z - z) / depth * (t.rows - 1)));
+    const c0 = Math.floor(fc), r0 = Math.floor(fr), c1 = Math.min(c0 + 1, t.cols - 1), r1 = Math.min(r0 + 1, t.rows - 1);
+    const u = fc - c0, v = fr - r0;
+    return sceneOf(raw(r0, c0) * (1 - u) * (1 - v) + raw(r0, c1) * u * (1 - v) + raw(r1, c0) * (1 - u) * v + raw(r1, c1) * u * v);
+  };
+  const geometry = new THREE.PlaneGeometry(width, depth, 120, 90);
+  geometry.rotateX(-Math.PI / 2);
+  geometry.translate(sw.x + width / 2, 0, (sw.z + ne.z) / 2);
+  const position = geometry.attributes.position;
+  for (let k = 0; k < position.count; k++) position.setY(k, groundAt(position.getX(k), position.getZ(k)));
+  geometry.computeVertexNormals();
+  terrain = new THREE.Mesh(geometry, terrainMaterial);
+  terrain.userData.type = 'terrain';
+  world.add(terrain);
+}
+
+// ── 건물(캠퍼스 건물은 층마다 따로) ──
+const buildings = [];
+const floorMeshes = [];
+const mats = {
+  campus: new THREE.MeshLambertMaterial({color: 0xe9e2d3, transparent: true, opacity: .62}),
+  underground: new THREE.MeshLambertMaterial({color: 0xb8b0a0, transparent: true, opacity: .62}),
+  other: new THREE.MeshLambertMaterial({color: 0xc9ccc6, transparent: true, opacity: .5}),
+  hover: new THREE.MeshLambertMaterial({color: 0xf7dca0, transparent: true, opacity: .9}),
+  picked: new THREE.MeshLambertMaterial({color: 0xf2b13c, transparent: true, opacity: .92}),
+  building: new THREE.MeshLambertMaterial({color: 0xf1e6c8, transparent: true, opacity: .75}),
+};
+const floorLine = new THREE.LineBasicMaterial({color: 0x8a8f84});
+const settingsOf = id => data.buildings.find(b => b.building_id === id);
+function buildBuildings(list) {
+  for (const b of list) {
+    const points = b.outline.map(([lat, lng]) => toXZ(lat, lng));
+    const shape = new THREE.Shape(points.map(p => new THREE.Vector2(p.x, -p.z)));
+    const lowest = Math.min(...points.map(p => groundAt(p.x, p.z))) / exaggerate + baseLevel;
+    const center = points.reduce((s, p) => ({x: s.x + p.x / points.length, z: s.z + p.z / points.length}), {x: 0, z: 0});
+    const campus = !!(b.campus_id && !b.part);
+    const settings = campus && settingsOf(b.campus_id);
+    const info = {
+      ...b, center, campus, points,
+      levelsKnown: !!(settings || b.levels),
+      levels: settings?.levels ?? b.levels ?? 3,
+      levels_underground: settings?.levels_underground ?? b.levels_underground ?? 0,
+      groundReal: settings?.ground_elevation_m ?? +lowest.toFixed(1),
+      groundEstimated: !settings,
+      title: b.campus_names?.length ? b.campus_names.join(' · ') : (b.name || '(이름 없음)'),
+      campus_ids: (b.campus_names || []).map(name => pinIds.get(name)).filter(Boolean),
+      meshes: [],
+    };
+    buildings.push(info);
+    if (campus) {
+      for (const n of floorsOf(info)) {
+        // 층마다 납작한 판을 쌓고 사이를 조금 띄워 몇 층인지 눈으로 셀 수 있게 합니다.
+        const geometry = new THREE.ExtrudeGeometry(shape, {depth: FLOOR_M - 0.35, bevelEnabled: false});
+        geometry.rotateX(-Math.PI / 2);
+        const mesh = new THREE.Mesh(geometry, n < 0 ? mats.underground : mats.campus);
+        mesh.position.y = sceneOf(info.groundReal) + floorIndex(n) * FLOOR_M;
+        mesh.add(new THREE.LineSegments(new THREE.EdgesGeometry(geometry, 30), floorLine));
+        mesh.userData = {type: 'floor', info, floor: floorCode(n)};
+        info.meshes.push(mesh);
+        floorMeshes.push(mesh);
+        world.add(mesh);
+      }
+    } else {
+      const height = b.height || info.levels * FLOOR_M;
+      const geometry = new THREE.ExtrudeGeometry(shape, {depth: height, bevelEnabled: false});
+      geometry.rotateX(-Math.PI / 2);
+      const mesh = new THREE.Mesh(geometry, b.campus_id ? mats.building : mats.other);
+      mesh.position.y = sceneOf(lowest);
+      mesh.add(new THREE.LineSegments(new THREE.EdgesGeometry(geometry, 30), floorLine));
+      mesh.userData = {type: 'building', info};
+      info.meshes.push(mesh);
+      world.add(mesh);
+    }
+  }
+  const focus = $('#focus');
+  focus.replaceChildren(new Option('건물로 이동…', ''));
+  for (const b of campusBuildings()) focus.add(new Option(b.title, b.campus_id));
+}
+const campusBuildings = () => buildings.filter(b => b.campus).sort((a, b) => a.title.localeCompare(b.title, 'ko'));
+// OSM이 두 건물을 한 윤곽으로 그린 경우(예: 만해관·법학관)가 있어, 윤곽 안의 어느 건물 ID로도 찾습니다.
+const buildingById = id => id && buildings.find(b => b.campus && (b.campus_id === id || b.campus_ids.includes(id)));
+function topOf(b) { return sceneOf(b.groundReal) + b.levels * FLOOR_M; }
+function flyTo(x, y, z, distance) {
+  const offset = camera.position.clone().sub(controls.target).setLength(distance);
+  controls.target.set(x, y, z);
+  camera.position.copy(controls.target).add(offset);
+}
+$('#focus').onchange = event => {
+  const b = buildingById(event.target.value);
+  if (b) { flyTo(b.center.x, topOf(b) - b.levels * FLOOR_M / 2, b.center.z, 110); selectFloor(b, '1'); }
+  event.target.value = '';
+};
+
+// ── 길과 참고 경로 ──
+const wayGroup = new THREE.Group(), passageGroup = new THREE.Group();
+function drape(points, lift = 0.6) {
+  return points.map(([lat, lng]) => {
+    const p = toXZ(lat, lng);
+    return new THREE.Vector3(p.x, groundAt(p.x, p.z) + lift, p.z);
+  });
+}
+function buildWays(ways) {
+  for (const way of ways) {
+    const steps = way.highway === 'steps';
+    const walk = ['footway', 'path', 'pedestrian', 'steps', 'corridor'].includes(way.highway);
+    wayGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(drape(way.points, way.bridge ? 6 : 0.6)),
+      new THREE.LineBasicMaterial({color: steps ? 0xd9822b : walk ? 0xffffff : 0x8c8f88})));
+  }
+}
+function buildPassages(passages) {
+  for (const passage of passages) {
+    const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(drape(passage.points.map(p => [p.latitude, p.longitude]), 2)),
+      new THREE.LineDashedMaterial({color: 0xa95817, dashSize: 6, gapSize: 4}));
+    line.computeLineDistances();
+    passageGroup.add(line);
+  }
+}
+
+// ── HTML 이름표 ──
+const labelLayer = $('#labels');
+const labels = [];
+function addLabel(text, position, kind = '') {
+  const element = document.createElement('div');
+  element.className = 'label ' + kind;
+  element.textContent = text;
+  labelLayer.append(element);
+  const label = {element, position, kind};
+  labels.push(label);
+  return label;
+}
+function dropLabels(kind) {
+  for (const label of labels.filter(l => l.kind === kind)) label.element.remove();
+  labels.splice(0, labels.length, ...labels.filter(l => l.kind !== kind));
+}
+function updateLabels() {
+  const w = view.clientWidth, h = view.clientHeight;
+  for (const label of labels) {
+    const p = label.position.clone().project(camera);
+    const visible = p.z < 1 && Math.abs(p.x) < 1.1 && Math.abs(p.y) < 1.1;
+    const far = camera.position.distanceTo(label.position) > (label.kind === 'building' ? 900 : 450);
+    label.element.style.display = visible && !far ? '' : 'none';
+    label.element.style.left = `${(p.x + 1) / 2 * w}px`;
+    label.element.style.top = `${(1 - p.y) / 2 * h}px`;
+  }
+}
+
+// ── 지름길 데이터 ──
+let data = {schema_version: 1, buildings: [], nodes: [], edges: []};
+let selected = null, selectedFloor = null, pendingEdgeStart = null, dirty = false, mode = 'view';
+const nodeGroup = new THREE.Group(), edgeGroup = new THREE.Group();
+const nodeObjects = new Map();
+const nextId = (prefix, list) => {
+  let k = list.length + 1;
+  while (list.some(item => item.id === `${prefix}${k}`)) k++;
+  return `${prefix}${k}`;
+};
+const buildingOf = node => node.building_id ? buildingById(node.building_id) : null;
+function floorElevation(b, floor) {
+  return +(b.groundReal + floorIndex(floorNumber(floor) ?? 1) * FLOOR_M + 0.3).toFixed(1);
+}
+// 지형만 과장하고 건물 층 높이는 실제대로 두므로, 지점은 "건물(또는 땅) 바닥 + 실제 높이 차"에 놓습니다.
+function nodePosition(node) {
+  const p = toXZ(node.latitude, node.longitude);
+  const b = buildingOf(node);
+  if (b) return new THREE.Vector3(p.x, sceneOf(b.groundReal) + (node.elevation_m - b.groundReal), p.z);
+  const ground = groundAt(p.x, p.z);
+  return new THREE.Vector3(p.x, ground + (node.elevation_m - (ground / exaggerate + baseLevel)), p.z);
+}
+function nodeTitle(node) {
+  const b = buildingOf(node);
+  const place = b ? `${b.campus_names[0]} ${floorName(node.floor)}`.trim() : '';
+  return node.name || place || node.id;
+}
+function drawData() {
+  nodeGroup.clear();
+  edgeGroup.clear();
+  nodeObjects.clear();
+  dropLabels('node');
+  for (const node of data.nodes) {
+    const mesh = new THREE.Mesh(new THREE.SphereGeometry(2.2, 16, 12),
+      new THREE.MeshLambertMaterial({color: NODE_COLORS[node.kind] || 0x333333, emissive: selected === node ? 0x775500 : 0}));
+    mesh.position.copy(nodePosition(node));
+    mesh.userData = {type: 'node', node};
+    nodeGroup.add(mesh);
+    nodeObjects.set(node.id, mesh);
+    addLabel(nodeTitle(node), mesh.position.clone().add(new THREE.Vector3(0, 4, 0)), 'node');
+  }
+  for (const edge of data.edges) {
+    const a = nodeObjects.get(edge.source), b = nodeObjects.get(edge.target);
+    if (!a || !b) continue;
+    const material = edge.bidirectional
+      ? new THREE.LineBasicMaterial({color: EDGE_COLORS[edge.kind]})
+      : new THREE.LineDashedMaterial({color: EDGE_COLORS[edge.kind], dashSize: 3, gapSize: 2});
+    const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints([a.position, b.position]), material);
+    line.computeLineDistances();
+    edgeGroup.add(line);
+    // 선을 고르기 쉽게 굵은 투명 원기둥을 함께 둡니다.
+    const tube = new THREE.Mesh(new THREE.CylinderGeometry(1.4, 1.4, a.position.distanceTo(b.position), 6),
+      new THREE.MeshBasicMaterial({color: EDGE_COLORS[edge.kind], transparent: true, opacity: selected === edge ? .6 : .22}));
+    tube.position.copy(a.position).add(b.position).multiplyScalar(.5);
+    tube.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), b.position.clone().sub(a.position).normalize());
+    tube.userData = {type: 'edge', edge};
+    edgeGroup.add(tube);
+  }
+  renderLists();
+}
+function edgeDistance(edge) {
+  const a = data.nodes.find(n => n.id === edge.source), b = data.nodes.find(n => n.id === edge.target);
+  const pa = toXZ(a.latitude, a.longitude), pb = toXZ(b.latitude, b.longitude);
+  return Math.round(Math.hypot(pa.x - pb.x, pa.z - pb.z, a.elevation_m - b.elevation_m) * 10) / 10;
+}
+function guessEdgeKind(a, b) {
+  const same = a.building_id && a.building_id === b.building_id;
+  if (same) return a.floor === b.floor ? 'indoor' : (a.kind === 'elevator' || b.kind === 'elevator' ? 'elevator' : 'stairs');
+  if (a.building_id && b.building_id && a.floor && b.floor) return 'bridge';
+  return 'walk';
+}
+function addEdge(a, b, kind = guessEdgeKind(a, b)) {
+  const existing = data.edges.find(e => (e.source === a.id && e.target === b.id) || (e.source === b.id && e.target === a.id));
+  if (existing) return existing;
+  const edge = {id: nextId('e', data.edges), source: a.id, target: b.id, kind, bidirectional: true,
+    distance_m: 0, accessible: kind === 'elevator' || kind === 'bridge', verification: 'draft', evidence: '', note: ''};
+  edge.distance_m = edgeDistance(edge);
+  data.edges.push(edge);
+  return edge;
+}
+// 층마다 대표 지점(층 복도)을 하나 두고, 층끼리 연결할 때 재사용합니다.
+function floorHub(b, floor, at = null) {
+  const code = floorCode(floorNumber(floor));
+  const found = data.nodes.find(n => n.building_id === b.campus_id && n.floor === code && n.kind === 'corridor' && !at);
+  if (found) return found;
+  const point = at ? toLatLng(at.x, at.z) : toLatLng(b.center.x, b.center.z);
+  const node = {id: nextId('n', data.nodes), name: `${b.campus_names[0]} ${floorName(code)}`, kind: 'corridor',
+    building_id: b.campus_id, floor: code, latitude: +point.lat.toFixed(7), longitude: +point.lng.toFixed(7),
+    elevation_m: floorElevation(b, code), note: ''};
+  data.nodes.push(node);
+  return node;
+}
+function markDirty() {
+  dirty = true;
+  $('#save-status').textContent = '저장하지 않은 변경 있음';
+  try { localStorage.setItem('campus3d-draft', JSON.stringify(data)); } catch {}
+}
+
+// ── 목록 ──
+function renderLists() {
+  $('#node-count').textContent = `${data.nodes.length}개`;
+  $('#edge-count').textContent = `${data.edges.length}개`;
+  $('#node-list').replaceChildren(...data.nodes.map(node => {
+    const li = document.createElement('li');
+    li.className = selected === node ? 'on' : '';
+    const b = buildingOf(node);
+    const place = b ? `${b.campus_names[0]} ${floorName(node.floor)}` : '';
+    li.textContent = `${nodeTitle(node)} · ${NODE_KINDS[node.kind]}${place && node.name && node.name !== place ? ` (${place})` : ''}`;
+    li.onclick = () => { select(node); const p = nodePosition(node); flyTo(p.x, p.y, p.z, 90); };
+    return li;
+  }));
+  const nameOf = id => { const n = data.nodes.find(item => item.id === id); return n ? nodeTitle(n) : id; };
+  $('#edge-list').replaceChildren(...data.edges.map(edge => {
+    const li = document.createElement('li');
+    li.className = selected === edge ? 'on' : '';
+    li.textContent = `${nameOf(edge.source)} ${edge.bidirectional ? '↔' : '→'} ${nameOf(edge.target)} · ${EDGE_KINDS[edge.kind]} · ${edge.distance_m}m`;
+    li.onclick = () => select(edge);
+    return li;
+  }));
+}
+
+// ── 오른쪽 편집 칸 ──
+function field(parent, labelText, input) {
+  const label = document.createElement('label');
+  label.className = 'row';
+  label.append(labelText, input);
+  parent.append(label);
+  return input;
+}
+function selectBox(options, value) {
+  const s = document.createElement('select');
+  for (const [k, v] of Object.entries(options)) s.add(new Option(v, k));
+  s.value = value ?? '';
+  return s;
+}
+function textBox(value, placeholder = '', type = 'text') {
+  const input = document.createElement('input');
+  input.type = type;
+  input.value = value ?? '';
+  input.placeholder = placeholder;
+  return input;
+}
+function button(parent, text, onclick, className = '') {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.textContent = text;
+  b.className = className;
+  b.onclick = onclick;
+  parent.append(b, ' ');
+  return b;
+}
+function paint() {
+  for (const b of buildings) for (const mesh of b.meshes) {
+    if (mesh.userData.type === 'floor') {
+      const on = selectedFloor && selectedFloor.b === b && selectedFloor.floor === mesh.userData.floor;
+      mesh.material = on ? mats.picked : floorNumber(mesh.userData.floor) < 0 ? mats.underground : mats.campus;
+    }
+  }
+}
+function select(item) {
+  selected = item;
+  if (!item) selectedFloor = null;
+  const box = $('#selected'), body = $('#selected-body');
+  body.replaceChildren();
+  box.hidden = !item;
+  if (item && 'latitude' in item) nodeForm(item, body);
+  else if (item) edgeForm(item, body);
+  paint();
+  drawData();
+}
+function nodeForm(item, body) {
+  $('#selected-title').textContent = `지점 ${item.id}`;
+  const name = field(body, '이름', textBox(item.name, '예: 혜화관 4층 구름다리 입구'));
+  const kind = field(body, '종류', selectBox(NODE_KINDS, item.kind));
+  const options = Object.fromEntries([['', '(건물 밖)'], ...campusBuildings().map(b => [b.campus_id, b.title])]);
+  const building = field(body, '건물', selectBox(options, item.building_id || ''));
+  const floor = field(body, '층', document.createElement('select'));
+  const fillFloors = () => {
+    const b = buildingById(building.value);
+    floor.replaceChildren(...(b ? floorsOf(b).reverse().map(n => new Option(floorName(floorCode(n)), floorCode(n))) : [new Option('(바깥)', '')]));
+    floor.value = b ? (item.floor && floorsOf(b).includes(floorNumber(item.floor)) ? floorCode(floorNumber(item.floor)) : '1') : '';
+  };
+  fillFloors();
+  const elevation = field(body, '해발(m)', textBox(item.elevation_m, '', 'number'));
+  elevation.step = '0.1';
+  const note = document.createElement('textarea');
+  note.value = item.note || '';
+  note.placeholder = '메모 (예: 평일 08~22시만 개방)';
+  body.append(note);
+  const apply = recompute => {
+    const b = buildingById(building.value);
+    Object.assign(item, {name: name.value.trim(), kind: kind.value, building_id: b?.campus_id || null, floor: b ? floor.value : null, note: note.value});
+    item.elevation_m = recompute && b ? floorElevation(b, floor.value) : Number(elevation.value) || item.elevation_m;
+    elevation.value = item.elevation_m;
+    for (const edge of data.edges) if (edge.source === item.id || edge.target === item.id) edge.distance_m = edgeDistance(edge);
+    markDirty();
+    drawData();
+  };
+  building.addEventListener('change', () => { fillFloors(); apply(true); });
+  floor.addEventListener('change', () => apply(true));
+  for (const input of [name, kind, elevation, note]) input.addEventListener('change', () => apply(false));
+  button(body, '지점 삭제', () => {
+    data.nodes = data.nodes.filter(n => n !== item);
+    data.edges = data.edges.filter(e => e.source !== item.id && e.target !== item.id);
+    markDirty();
+    select(null);
+  }, 'danger');
+}
+function edgeForm(item, body) {
+  $('#selected-title').textContent = `연결 ${item.id}`;
+  const a = data.nodes.find(n => n.id === item.source), b = data.nodes.find(n => n.id === item.target);
+  const summary = document.createElement('p');
+  summary.style.margin = '0 0 6px';
+  summary.textContent = `${nodeTitle(a)} ${item.bidirectional ? '↔' : '→'} ${nodeTitle(b)}`;
+  body.append(summary);
+  const kind = field(body, '종류', selectBox(EDGE_KINDS, item.kind));
+  const check = (text, value) => {
+    const label = document.createElement('label');
+    label.className = 'check';
+    const box = document.createElement('input');
+    box.type = 'checkbox';
+    box.checked = value;
+    label.append(box, ' ' + text);
+    body.append(label);
+    return box;
+  };
+  const both = check('양방향 통행', item.bidirectional);
+  const access = check('휠체어·유모차 가능', item.accessible);
+  const distance = field(body, '거리(m)', textBox(item.distance_m, '', 'number'));
+  const verification = field(body, '검증', selectBox({draft: '초안', verified: '현장 확인함'}, item.verification));
+  const evidence = field(body, '근거', textBox(item.evidence, '예: 2026-12-01 답사, 영상 1:47'));
+  const note = document.createElement('textarea');
+  note.value = item.note || '';
+  note.placeholder = '메모';
+  body.append(note);
+  button(body, '방향 바꾸기', () => { [item.source, item.target] = [item.target, item.source]; markDirty(); select(item); });
+  button(body, '연결 삭제', () => { data.edges = data.edges.filter(e => e !== item); markDirty(); select(null); }, 'danger');
+  const apply = () => {
+    Object.assign(item, {kind: kind.value, bidirectional: both.checked, accessible: access.checked,
+      distance_m: Math.max(0, Number(distance.value) || 0), verification: verification.value, evidence: evidence.value.trim(), note: note.value});
+    summary.textContent = `${nodeTitle(a)} ${item.bidirectional ? '↔' : '→'} ${nodeTitle(b)}`;
+    markDirty();
+    drawData();
+  };
+  for (const input of [kind, both, access, distance, verification, evidence, note]) input.addEventListener('change', apply);
+}
+// 건물의 한 층을 고르면: 층 목록, 그 층의 지점, 층 설정, 다른 건물 층과 연결
+function selectFloor(b, floor) {
+  selected = null;
+  selectedFloor = {b, floor};
+  const box = $('#selected'), body = $('#selected-body');
+  box.hidden = false;
+  body.replaceChildren();
+  $('#selected-title').textContent = `${b.title} ${floorName(floor)}`;
+  const info = document.createElement('p');
+  info.style.margin = '0';
+  info.textContent = `바닥 해발 약 ${floorElevation(b, floor)}m · 지상 ${b.levels}층${b.levels_underground ? ` · 지하 ${b.levels_underground}층` : ''}${b.levelsKnown ? '' : ' (층수 미확인)'}`;
+  body.append(info);
+
+  add(body, 'h4', '층 고르기');
+  const grid = document.createElement('div');
+  grid.className = 'floors';
+  for (const n of floorsOf(b).reverse()) {
+    const code = floorCode(n);
+    const has = data.nodes.some(node => node.building_id === b.campus_id && node.floor === code);
+    const chip = button(grid, n > 0 ? `${n}F` : `B${-n}`, () => selectFloor(b, code), (code === floor ? 'on ' : '') + (has ? 'has' : ''));
+    chip.title = floorName(code) + (has ? ' · 지점 있음' : '');
+  }
+  body.append(grid);
+
+  add(body, 'h4', '이 층의 지점');
+  const here = data.nodes.filter(node => node.building_id === b.campus_id && node.floor === floor);
+  const list = document.createElement('ul');
+  list.className = 'list';
+  for (const node of here) {
+    const li = add(list, 'li', `${nodeTitle(node)} · ${NODE_KINDS[node.kind]}`);
+    li.onclick = () => select(node);
+  }
+  if (!here.length) add(list, 'li', '아직 없습니다. 3D 화면에서 “지점 추가”로 이 층 벽을 누르거나 아래 버튼을 쓰세요.').className = 'muted';
+  body.append(list);
+  button(body, '이 층에 대표 지점 추가', () => { const node = floorHub(b, floor); markDirty(); select(node); });
+
+  add(body, 'h4', '다른 건물 층과 연결');
+  setLinkFrom(b.campus_id, floor);
+  const go = add(body, 'p', '오른쪽 아래 “층 ↔ 층 연결”에 이 층을 출발로 넣었습니다. 도착 건물과 층을 고르세요.');
+  go.className = 'muted';
+
+  add(body, 'h4', '층 설정');
+  const levels = field(body, '지상 층수', textBox(b.levels, '', 'number'));
+  const under = field(body, '지하 층수', textBox(b.levels_underground, '', 'number'));
+  const ground = field(body, '1층 바닥 해발', textBox(b.groundReal, '', 'number'));
+  ground.step = '0.1';
+  const why = add(body, 'p', b.groundEstimated
+    ? '1층 바닥 높이는 건물 아래 지형에서 가장 낮은 곳으로 추정한 값입니다. 경사지 건물은 정문 쪽 1층 높이로 고쳐 주세요.'
+    : '직접 입력한 층 설정입니다.');
+  why.className = 'muted';
+  button(body, '층 설정 적용', () => {
+    const settings = {building_id: b.campus_id, levels: Math.max(1, Math.round(+levels.value || 1)),
+      levels_underground: Math.max(0, Math.round(+under.value || 0)), ground_elevation_m: +(+ground.value).toFixed(1), note: ''};
+    data.buildings = data.buildings.filter(s => s.building_id !== b.campus_id).concat(settings);
+    // 이 건물에 있던 지점은 새 층 높이로 다시 계산합니다.
+    const id = b.campus_id;
+    rebuild();
+    const nb = buildingById(id);
+    for (const node of data.nodes.filter(n => n.building_id === id && n.floor)) node.elevation_m = floorElevation(nb, node.floor);
+    for (const edge of data.edges) edge.distance_m = edgeDistance(edge);
+    markDirty();
+    drawData();
+    selectFloor(nb, floorsOf(nb).includes(floorNumber(floor)) ? floor : '1');
+  });
+
+  paint();
+  showFloorLabels(b);
+  drawData();
+}
+function add(parent, tag, text) {
+  const element = document.createElement(tag);
+  element.textContent = text;
+  parent.append(element);
+  return element;
+}
+function showFloorLabels(b) {
+  dropLabels('floor');
+  if (!b) return;
+  // 건물 윤곽에서 카메라와 가장 가까운 꼭짓점 옆에 층 번호를 붙입니다.
+  const corner = b.points.reduce((best, p) => {
+    const d = Math.hypot(p.x - camera.position.x, p.z - camera.position.z);
+    return d < best.d ? {p, d} : best;
+  }, {p: b.points[0], d: Infinity}).p;
+  for (const n of floorsOf(b)) {
+    const y = sceneOf(b.groundReal) + floorIndex(n) * FLOOR_M + FLOOR_M / 2;
+    addLabel(n > 0 ? `${n}F` : `B${-n}`, new THREE.Vector3(corner.x, y, corner.z), 'floor');
+  }
+}
+function selectBuilding(b) {
+  selected = null;
+  selectedFloor = null;
+  const body = $('#selected-body');
+  $('#selected').hidden = false;
+  $('#selected-title').textContent = '건물';
+  body.replaceChildren();
+  for (const line of [b.title, `${b.levelsKnown ? `${b.levels}층` : '층수 미확인'}`, `OSM ${b.osm_id}`]) add(body, 'p', line).style.margin = '2px 0';
+  if (!b.campus) add(body, 'p', '캠퍼스 밖 건물이라 층을 나누지 않았습니다.').className = 'muted';
+  paint();
+  dropLabels('floor');
+  drawData();
+}
+
+// ── 층 ↔ 층 연결 칸 ──
+const linkFromB = $('#link-from-building'), linkFromF = $('#link-from-floor');
+const linkToB = $('#link-to-building'), linkToF = $('#link-to-floor');
+const linkKind = $('#link-kind');
+for (const [k, v] of Object.entries(EDGE_KINDS)) linkKind.add(new Option(v, k));
+linkKind.value = 'bridge';
+function fillLinkBuildings() {
+  for (const select of [linkFromB, linkToB]) {
+    const keep = select.value;
+    select.replaceChildren(new Option('건물 선택', ''), ...campusBuildings().map(b => new Option(b.title, b.campus_id)));
+    select.value = keep;
+  }
+}
+function fillLinkFloors(buildingSelect, floorSelect, keep) {
+  const b = buildingById(buildingSelect.value);
+  floorSelect.replaceChildren(...(b ? floorsOf(b).reverse().map(n => new Option(floorName(floorCode(n)), floorCode(n))) : []));
+  if (b) floorSelect.value = keep && floorsOf(b).includes(floorNumber(keep)) ? floorCode(floorNumber(keep)) : '1';
+}
+function setLinkFrom(id, floor) {
+  linkFromB.value = id;
+  fillLinkFloors(linkFromB, linkFromF, floor);
+}
+linkFromB.onchange = () => fillLinkFloors(linkFromB, linkFromF);
+linkToB.onchange = () => fillLinkFloors(linkToB, linkToF);
+$('#link-add').onclick = () => {
+  const a = buildingById(linkFromB.value), b = buildingById(linkToB.value);
+  const status = $('#link-status');
+  if (!a || !b) { status.textContent = '출발·도착 건물을 골라 주세요.'; return; }
+  if (a === b && linkFromF.value === linkToF.value) { status.textContent = '같은 건물의 같은 층입니다.'; return; }
+  const from = floorHub(a, linkFromF.value), to = floorHub(b, linkToF.value);
+  const edge = addEdge(from, to, linkKind.value);
+  markDirty();
+  select(edge);
+  status.textContent = `${nodeTitle(from)} ↔ ${nodeTitle(to)} (${EDGE_KINDS[edge.kind]}, ${edge.distance_m}m)을 만들었습니다. 정확한 위치는 지점을 눌러 옮기거나 3D 화면에서 다시 찍으세요.`;
+};
+
+// ── 마우스 ──
+const raycaster = new THREE.Raycaster();
+const pointer = new THREE.Vector2();
+const tip = $('#tip');
+let downAt = null, hovered = null;
+function pick(event) {
+  const rect = renderer.domElement.getBoundingClientRect();
+  pointer.set((event.clientX - rect.left) / rect.width * 2 - 1, -(event.clientY - rect.top) / rect.height * 2 + 1);
+  raycaster.setFromCamera(pointer, camera);
+  const targets = [...edgeGroup.children.filter(o => o.userData.type === 'edge'),
+    ...buildings.flatMap(b => b.meshes).filter(m => m.visible), terrain];
+  return {rect, hit: raycaster.intersectObjects(targets, false)[0]};
+}
+function nearestNode(x, y, rect, radius) {
+  let best = null, bestDistance = radius;
+  for (const mesh of nodeGroup.children) {
+    const p = mesh.position.clone().project(camera);
+    if (p.z > 1) continue;
+    const distance = Math.hypot((p.x + 1) / 2 * rect.width - x, (1 - p.y) / 2 * rect.height - y);
+    if (distance < bestDistance) { best = mesh; bestDistance = distance; }
+  }
+  return best;
+}
+// 마우스를 올린 층을 밝히고 "건물 몇 층"을 바로 보여 줍니다.
+let hoverFrame = 0;
+renderer.domElement.addEventListener('pointermove', event => {
+  if (event.buttons) return;
+  cancelAnimationFrame(hoverFrame);
+  hoverFrame = requestAnimationFrame(() => {
+    const {rect, hit} = pick(event);
+    const node = nearestNode(event.clientX - rect.left, event.clientY - rect.top, rect, 14);
+    if (hovered && hovered.material === mats.hover) paint();
+    hovered = null;
+    let text = '';
+    if (node) text = `${nodeTitle(node.userData.node)} · 해발 ${node.userData.node.elevation_m}m`;
+    else if (hit?.object.userData.type === 'floor') {
+      const {info, floor} = hit.object.userData;
+      hovered = hit.object;
+      if (hovered.material !== mats.picked) hovered.material = mats.hover;
+      text = `${info.title} ${floorName(floor)} · 바닥 해발 ${floorElevation(info, floor)}m`;
+    } else if (hit?.object.userData.type === 'building') text = hit.object.userData.info.title;
+    tip.hidden = !text;
+    tip.textContent = text;
+    tip.style.left = `${event.clientX - rect.left}px`;
+    tip.style.top = `${event.clientY - rect.top}px`;
+  });
+});
+renderer.domElement.addEventListener('pointerleave', () => { tip.hidden = true; });
+renderer.domElement.addEventListener('pointerdown', event => { downAt = [event.clientX, event.clientY]; });
+renderer.domElement.addEventListener('pointerup', event => {
+  if (!downAt || Math.hypot(event.clientX - downAt[0], event.clientY - downAt[1]) > 5) return; // 끌기는 화면 회전
+  const {rect, hit} = pick(event);
+  // 지점은 화면에서 작게 보이므로, 누른 곳에서 18px 안의 가장 가까운 지점을 먼저 고릅니다.
+  const near = nearestNode(event.clientX - rect.left, event.clientY - rect.top, rect, 18);
+  if (near && mode !== 'node') return mode === 'edge' ? connectTo(near.userData.node) : select(near.userData.node);
+  if (!hit) return;
+  const {type} = hit.object.userData;
+  if (mode === 'node') return addNode(hit);
+  if (mode === 'edge') {
+    // 연결 모드에서 층을 누르면 그 층의 대표 지점으로 잇습니다.
+    if (type === 'floor') return connectTo(floorHub(hit.object.userData.info, hit.object.userData.floor));
+    return say('연결 만들기: 지점(공)이나 건물의 층을 눌러 주세요.');
+  }
+  if (type === 'edge') select(hit.object.userData.edge);
+  else if (type === 'floor') selectFloor(hit.object.userData.info, hit.object.userData.floor);
+  else if (type === 'building') selectBuilding(hit.object.userData.info);
+  else { selectedFloor = null; dropLabels('floor'); select(null); }
+});
+function addNode(hit) {
+  const {type} = hit.object.userData;
+  const {lat, lng} = toLatLng(hit.point.x, hit.point.z);
+  let node;
+  if (type === 'floor') {
+    // 누른 층 그대로 지점을 둡니다.
+    const {info: b, floor} = hit.object.userData;
+    node = {id: nextId('n', data.nodes), name: '', kind: floorNumber(floor) === 1 ? 'entrance' : 'corridor',
+      building_id: b.campus_id, floor, latitude: +lat.toFixed(7), longitude: +lng.toFixed(7), elevation_m: floorElevation(b, floor), note: ''};
+  } else {
+    node = {id: nextId('n', data.nodes), name: '', kind: 'outdoor', building_id: null, floor: null,
+      latitude: +lat.toFixed(7), longitude: +lng.toFixed(7), elevation_m: +(hit.point.y / exaggerate + baseLevel).toFixed(1), note: ''};
+  }
+  data.nodes.push(node);
+  markDirty();
+  select(node);
+  say(`${nodeTitle(node)}에 지점 ${node.id}를 추가했습니다. 오른쪽에서 이름·종류를 고치세요.`);
+}
+function connectTo(node) {
+  if (!pendingEdgeStart) {
+    pendingEdgeStart = node;
+    markDirty();
+    select(node);
+    return say(`${nodeTitle(node)}에서 시작합니다. 이어질 지점이나 다른 건물의 층을 누르세요.`);
+  }
+  if (pendingEdgeStart.id === node.id) return;
+  const a = pendingEdgeStart;
+  const edge = addEdge(a, node);
+  pendingEdgeStart = node;
+  markDirty();
+  select(edge);
+  say(`${nodeTitle(a)} → ${nodeTitle(node)} (${EDGE_KINDS[edge.kind]}, ${edge.distance_m}m)을 만들었습니다. 계속 누르면 이어서 연결됩니다. Esc로 끝냅니다.`);
+}
+
+// ── 도구 막대·저장 ──
+const MODE_HINTS = {
+  view: '끌어서 돌리고, 오른쪽 버튼으로 옮기고, 휠로 확대합니다. 건물의 층을 누르면 몇 층인지와 그 층의 지점이 나옵니다.',
+  node: '지점 추가: 건물의 층을 누르면 그 층에, 땅을 누르면 바깥 지점이 생깁니다.',
+  edge: '연결 만들기: 지점이나 건물의 층을 차례로 누르세요(층을 누르면 그 층 대표 지점으로 연결). Esc로 끝냅니다.',
+};
+for (const b of document.querySelectorAll('[data-mode]')) {
+  b.onclick = () => {
+    mode = b.dataset.mode;
+    pendingEdgeStart = null;
+    for (const other of document.querySelectorAll('[data-mode]')) other.setAttribute('aria-pressed', String(other === b));
+    say(MODE_HINTS[mode]);
+  };
+}
+addEventListener('keydown', event => {
+  if (event.key === 'Escape') { pendingEdgeStart = null; say(MODE_HINTS[mode]); }
+});
+$('#save').onclick = async () => {
+  $('#save-status').textContent = '저장 중…';
+  try {
+    const response = await fetch('/campus/shortcuts', {method: 'PUT', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(data)});
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.detail?.[0]?.msg || '저장 실패');
+    dirty = false;
+    $('#save-status').textContent = `저장함 · 지점 ${result.nodes}개, 연결 ${result.edges}개 (data/campus_shortcuts.json)`;
+    try { localStorage.removeItem('campus3d-draft'); } catch {}
+  } catch (error) {
+    $('#save-status').textContent = '저장하지 못했습니다: ' + error.message;
+  }
+};
+$('#export').onclick = () => {
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], {type: 'application/json'}));
+  link.download = 'campus_shortcuts.json';
+  link.click();
+  URL.revokeObjectURL(link.href);
+};
+addEventListener('beforeunload', event => { if (dirty) event.preventDefault(); });
+$('#show-neighbors').onchange = event => { for (const b of buildings) if (!b.campus) for (const m of b.meshes) m.visible = event.target.checked; };
+$('#show-ways').onchange = event => { wayGroup.visible = event.target.checked; };
+$('#show-passages').onchange = event => { passageGroup.visible = event.target.checked; };
+$('#see-through').onchange = event => {
+  for (const [name, material] of Object.entries(mats)) {
+    material.transparent = event.target.checked || name === 'hover';
+    material.opacity = event.target.checked ? ({other: .5, hover: .9, picked: .92, building: .75}[name] ?? .62) : 1;
+    material.needsUpdate = true;
+  }
+};
+$('#ground-through').onchange = event => {
+  terrainMaterial.transparent = event.target.checked;
+  terrainMaterial.opacity = event.target.checked ? .45 : 1;
+  terrainMaterial.needsUpdate = true;
+};
+$('#exaggerate').onchange = event => {
+  exaggerate = Number(event.target.value);
+  const keep = selectedFloor && {id: selectedFloor.b.campus_id, floor: selectedFloor.floor};
+  rebuild();
+  if (keep) selectFloor(buildingById(keep.id), keep.floor);
+};
+
+// ── 불러오기 ──
+let source, pinIds = new Map();
+function rebuild() {
+  world.clear();
+  labels.splice(0).forEach(label => label.element.remove());
+  buildings.length = 0;
+  floorMeshes.length = 0;
+  wayGroup.clear();
+  passageGroup.clear();
+  world.add(wayGroup, passageGroup, nodeGroup, edgeGroup);
+  buildTerrain(source.terrain);
+  pinIds = new Map(source.pins.map(pin => [pin.name, pin.id]));
+  buildBuildings(source.buildings);
+  buildWays(source.ways);
+  buildPassages(source.passages);
+  for (const b of campusBuildings()) addLabel(b.title, new THREE.Vector3(b.center.x, topOf(b) + 3, b.center.z), 'building');
+  fillLinkBuildings();
+  if (selectedFloor) selectedFloor = null;
+  drawData();
+}
+async function load() {
+  try {
+    [source, data] = await Promise.all([
+      fetch('/campus/3d/data').then(r => r.json()),
+      fetch('/campus/shortcuts').then(r => r.json()),
+    ]);
+    data.buildings ??= [];
+    let draft = null;
+    try { draft = JSON.parse(localStorage.getItem('campus3d-draft')); } catch {}
+    if (draft?.nodes) {
+      // 저장하지 않고 닫았던 편집 내용이 있으면 이어서 할지 묻습니다.
+      const status = $('#save-status');
+      status.textContent = `저장하지 않은 편집(지점 ${draft.nodes.length}개)이 있습니다. `;
+      const resume = document.createElement('button');
+      resume.textContent = '이어서 편집';
+      resume.onclick = () => { data = {buildings: [], ...draft}; markDirty(); rebuild(); };
+      const discard = document.createElement('button');
+      discard.textContent = '버리기';
+      discard.onclick = () => { try { localStorage.removeItem('campus3d-draft'); } catch {} status.textContent = ''; };
+      status.append(resume, ' ', discard);
+    }
+    $('#credit').textContent = source.attribution;
+    rebuild();
+    const center = buildingById('B22');
+    if (center) flyTo(center.center.x, sceneOf(center.groundReal), center.center.z, 520);
+    say(MODE_HINTS.view);
+  } catch (error) {
+    say('캠퍼스 자료를 불러오지 못했습니다: ' + error.message);
+  }
+}
+load();
+(function loop() {
+  controls.update();
+  renderer.render(scene, camera);
+  updateLabels();
+  requestAnimationFrame(loop);
+})();
+</script>
+</html>
