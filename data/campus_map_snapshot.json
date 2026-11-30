@@ -1,0 +1,2160 @@
+{
+  "source": "https://www.dongguk.edu/campus/map/seoul",
+  "retrieved_at": "2026-11-30T03:14:47.412287+00:00",
+  "buildings": [
+    {
+      "id": "B22",
+      "name": "명진관",
+      "map_no": 1,
+      "category": null,
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=22",
+      "latitude": "37.55772606706203",
+      "longitude": "126.99996604695845",
+      "description": "◎ 준공연도 : 1956년\n◎ 건축면적 : 1,277m²\n◎ 연면적 : 4,834m²\n◎ 규모 : 지하1층, 지상3층\n명진관은 송민구 건축가의 설계로 1956년 준공되었다. 철근콘크리트 건물에 외벽을 돌붙임으로 마감한 튜더풍의 건물로 중앙탑을 중심으로 좌우대칭을 이루며 좌우 양단부는 책을 펼쳐서 엎어놓은 박공지붕 형태다. 중앙탑부는 성곽 형태를 취하고 있으며 로마네스크양식의 튼튼한 버팀기둥을 사용하였고, 중앙탑 하부 현관은 고딕식의 아치를 차용하였다. 이후 명진관 내부는 현대적인 기능공간으로 개조되었으나 외관은 원형을 유지하고 있다. 명진관 옆부터 과학관까지 이어지는 벚꽃나무는 봄철 최고의 벚꽃 명소로 유명하다.",
+      "floor_info": "· B1층: 남자화장실\n· 1층: 프린터기, 문이과대학 학사운영실, 명진라운지\n· 1층 야외: 신한은행, 우체국\n· 2층: 공용컴퓨터실, 여자화장실\n· 3층: 남녀화장실",
+      "amenities": "· 라운지: 명진라운지 1층\n· 프린터기: 1층\n· 화장실: 지하 1층(남자) / 2층(여자) / 3층(남자, 여자)",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/building/22/&physical=9A7C23F95CB24FFEAE26D3DEF27A8FB0.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "B1",
+      "name": "본관(남산홀)",
+      "map_no": 2,
+      "category": null,
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=1",
+      "latitude": "37.55854822598063",
+      "longitude": "126.9994991871343",
+      "description": "◎ 준공연도 : 1958년\n◎ 건축면적 : 2,414m²\n◎ 연면적 : 7,472m²\n◎ 규모 : 지하1층, 지상5층\n대학본관은 현재 총장실 등 주요 행정부서와 남산홀이 위치해 있다. 남산홀은 학위수여식 등이 거행되며, 지난 65년간 배움과 교류의 중심으로 동국인들의 수많은 추억을 함께한 공간이다.",
+      "floor_info": "· 옥외: 카페 ING, 가온누리\n· 1층: 건강증진센터\n· 2층: 교내 주요 행정 부서, 남녀화장실\n· 3층: 남산홀, 명예의 전당, 교내 주요 행정 부서, 학생서비스센터, 남녀화장실, 무인발급기\n· 4층: 교내 주요 행정 부서\n· 5층: 건학위원회",
+      "amenities": "· 무인발급기: 3층 학생서비스센터\n· 화장실: 2층(남자, 여자) / 3층(남자, 여자)\n· 우산 대여 서비스, 휴대폰 충전 서비스, 팩스·스캔 서비스: 3층 학생서비스센터\n· 건강증진센터: 1층",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/building/1/&physical=657939FC6B854531BB4B5ADB06A8A935.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "B23",
+      "name": "만해관",
+      "map_no": 3,
+      "category": null,
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=23",
+      "latitude": "37.557631459049844",
+      "longitude": "127.0008827779647",
+      "description": "◎ 준공연도 / 증개축 : 1962년 / 2004년\n◎ 건축면적 : 3,244m²\n◎ 연면적 : 14,116m²\n◎ 규모 : 지하1층, 지상4층\n만해관은 교수연구실로 사용되는 건물로 법학관과 연결되어 있다. 2005년 구 중앙도서관(현 법학관)을 리모델링하면서 옆에 붙어있던 교수회관(현 만해관)과 하나로 연결하여 만해관으로 준공하였다.",
+      "floor_info": "2층: 쿱스켓 편의점",
+      "amenities": "편의점: 쿱스켓 편의점 2층",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/building/23/&physical=C0EADEF2F81E4C0AA0D022CB9D7D19F1.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "B24",
+      "name": "법학관",
+      "map_no": 4,
+      "category": null,
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=24",
+      "latitude": "37.5583027016612",
+      "longitude": "127.00092805695456",
+      "description": "◎ 준공연도 / 증개축 : 1962년 / 2004년\n◎ 건축면적 : 3,244m²\n◎ 연면적 : 14,116m²\n◎ 규모 : 지하1층, 지상4층\n법학관은 현재 법과대학과 불교대학 학생들이 주로 이용하고 있는 건물이다. 완공 후 중앙도서관으로 사용되던 건물은 2002년 중앙도서관이 새로운 건물로 이전하면서 리모델링을 거쳐 만해관으로 명명되었다가 법학관으로 다시 명명되어 지금에 이르고 있다.",
+      "floor_info": "· 1층: 프린터기, 법과대학 학사운영실, 불교대학 학사운영실, 법학관 보덕열람실, 도서자동반납시스템 기기\n· 2층: 프린터기, 공용컴퓨터실, 쿱스캣(법학관점), 제2열람실\n· 3층: 프린터기, 제3열람실",
+      "amenities": "· 라운지: 법학관 열람실 1~3층\n· 프린터기: 1층, 2층, 3층",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/building/24/&physical=0A949F54F1B642E2AB35592BDA914EDD.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "B21",
+      "name": "정각원",
+      "map_no": 5,
+      "category": null,
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=21",
+      "latitude": "37.5574760343315",
+      "longitude": "127.0011883524842",
+      "description": "◎ 준공연도 : 1977년\n◎ 건축면적 : 238m²\n◎ 연면적 : 238m²\n◎ 규모 : 지상1층\n◎ 홈페이지 : https://jeonggak.dongguk.edu/\n◎ 누구나 자유롭게 방문 가능합니다.\n◎ 이용시간:  평일 06:00~20:00\n◎ 문의 : 정각원 행정팀 (02-2260-3017)\n정각원(正覺院)은 아미타불을 주존으로 봉안한 동국대학교의 대표적인 법당이다. 법당 내부에는 아미타불을 중심에 모시고 석가모니불의 설법도가 목각 후불 탱화로 봉안되어 있다.\n이 아미타불 불상은 철불로서 근래에 조성된 것이며, 원래 1977년 정각원 개원할 때 모신 석가모니 불상은 훼손을 우려하여 박물관에 따로 보관하고 있다. 후불 목각 탱화는 2006년 동국대학교 개교 백주년을 기념하여 장엄되었고,  정각원 편액 글씨는 현대 서예계의 대가인 일중(一中) 김충현(金忠顯) 선생의 필체이며, 주련의 내용은 화엄경 현수품과 나옹선사 글이 쓰여져 있다.\n또한 정각원은 조선 광해군 9년(1617년)에 건립된 건물로서 원래 경희궁(慶熙宮)의 정전(正殿)인 숭정전이었는데, 1926년 3월에 필동 남산 기슭, 지금의 동국대학교 자리인 조계사(曹溪寺)의 본전으로 사용되기 위해 이건되었다가 광복 후 그 자리에 동국대학교가 세워지면서 1976년 9월 현재 위치로 옮겨져 학교의 법당인 정각원(正覺院)으로 사용되고 있다. 조선 후기 건축의 전형적인 양식을 보여주는 건물로서 서울시 지방유형문화재 제20호로 지정되었다.",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/building/21/&physical=158AE583B4FA4992B8D274F0C07BFDD5.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "B28",
+      "name": "혜화관",
+      "map_no": 6,
+      "category": null,
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=28",
+      "latitude": "37.557755334531706",
+      "longitude": "127.00187873570162",
+      "description": "◎ 준공연도 : 1963년\n◎ 건축면적 : 2,445m²\n◎ 연면적 : 13,243m²\n◎ 규모 : 지상6층\n경찰사법대학과 미래융합대학, 한국어교육원이 위치하고 있다. 4층에는 만해관으로 가는 정각교와 연결되어 있다.",
+      "floor_info": "· 1층: 혜화관 라운지, 프린터기, 남녀화장실, KB국민은행 및 국민은행 ATM 기기, 카페 ING\n· 2층: 프린터기, 고순청 세미나실, 경찰사법대학·미래융합대학 학사운영실, 공용컴퓨터실, 남녀화장실\n· 3층: 미래융합세미나실, 남녀화장실\n· 4층: 쿱스켓(혜화관점)\n· 5층: 한국어교육원 학사운영실, 다르마칼리지·열린전공학부 학사운영실, 열전라운지, 남녀화장실",
+      "amenities": "· 라운지: 혜화관 라운지 1층\n· 프린터기: 1층\n· 화장실: 1~3층(남자, 여자), 5~6층(남자, 여자)\n· 은행: KB 국민은행 및 국민은행 ATM 기기 1층\n· 카페: 카페 ING\n· 편의점: 쿱스켓 편의점 4층",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/building/28/&physical=1B598E4ED44F4F1ABA24B083FA0E02BD.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "B53",
+      "name": "혜화별관",
+      "map_no": 7,
+      "category": null,
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=53",
+      "latitude": "37.55748054",
+      "longitude": "127.0015364",
+      "description": "◎ 준공연도 : 2000년\n◎ 건축면적 : 621m²\n◎ 연면적 : 1,759m²\n◎ 규모 : 지하1층, 지상3층\n혜화관 옆에 위치한 건물로 영상대학원이 사용하고 있으며 혜화관과 연결되어 있다. 학생들의 많은 사랑을 받고 있는 카페가 혜화별관 옆에서 운영 중이다.",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/building/53/&physical=5824FD58751F45E6AF949DF57A9B3EA0.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "B31",
+      "name": "경영관",
+      "map_no": 8,
+      "category": null,
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=31",
+      "latitude": "37.55703001008748",
+      "longitude": "127.00293691077678",
+      "description": "◎ 준공연도 : 1982년\n◎ 건축면적 : 3,382m²\n◎ 연면적 : 18,015m²\n◎ 규모 : 지하1층, 지상5층\n사회과학관은 M동, 경영관은 L동으로 구분하고 있지만 붙어 있는 건물이다. 사회과학관은 사회과학대학과 행정대학원이 주로 사용하고 있으며, 경영관은 경영대학과 경영전문대학원(MBA)가 사용하고 있다. M동 2층에는 ‘능금 사랑’이라는 사회과학대학 열람실이 L동 1층에는 ‘비즈마루’라는 경영대학 열람실이 있다.",
+      "floor_info": "· B1층: D-Flex, 식당(웰스토리), 베이커리카페(동국커피), 김밥판매점(리김밥), 편의점(이마트24)\n· 1층: 비즈마루, 연구회실, 남녀화장실\n· 야외: 그루터기 카페\n· 2층: 로비, 경영대학 학사운영실, 남녀화장실\n· 3층: 강의실, 프린터기, 남녀화장실\n· 4층: 강의실, 공용컴퓨터실, 남녀화장실\n· 5층: 강의실, 교수 연구실, 동현제 1,2 열람실, 남녀화장실\n· 6층: 하늘마루(옥상정원)",
+      "amenities": "· 식당: 웰스토리 B1층 D-Flex\n· 카페: 동국커피 B1층 D-Flex, 경영관 앞 야외\n· 편의점: 이마트24 B1층 D-Flex\n· 김밥판매점: 리김밥 B1층 D-Flex\n· 라운지: 비즈마루 1층\n· 프린터기: 3층\n· 화장실: 전층 (남자, 여자)",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/building/31/&physical=3E67CFE8E412422DAE9AF6BC6EC0F407.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "B32",
+      "name": "사회과학관",
+      "map_no": 9,
+      "category": null,
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=32",
+      "latitude": "37.55770125981277",
+      "longitude": "127.00265399520265",
+      "description": "◎ 준공연도 : 1982년\n◎ 건축면적 : 3,382m²\n◎ 연면적 : 18,015m²\n◎ 규모 : 지하1층, 지상5층\n사회과학관은 M동, 경영관은 L동으로 구분하고 있지만 붙어 있는 건물이다. 사회과학관은 사회과학대학과 행정대학원이 주로 사용하고 있으며, 경영관은 경영대학과 경영전문대학원(MBA)가 사용하고 있다. M동 2층에는 ‘능금 사랑’이라는 사회과학대학 열람실이 L동 1층에는 ‘비즈마루’라는 경영대학 열람실이 있다.",
+      "floor_info": "· 2층: 능금사랑 열람실, I-SPACE, 프린터기, 유인복사실, 신한은행 365 자동화기기, 공용컴퓨터실, 남녀화장실\n· 3층: 무인발급기, 사회과학대학 학사운영실, 남녀화장실",
+      "amenities": "· 라운지: 능금사랑 2층 / I-SPACE 2층\n· 프린터기: 2층\n· 복사실: 2층\n· 무인발급기: 3층\n· 화장실: 2~4층 (남자, 여자)\n· 은행: 신한은행 365 자동화기기 2층",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/building/32/&physical=5A8D26B12C3B4EA7A77B2CE776FB72A0.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "B33",
+      "name": "문화관",
+      "map_no": 10,
+      "category": null,
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=33",
+      "latitude": "37.55789496273709",
+      "longitude": "127.00312368687446",
+      "description": "◎ 준공연도 / 증개축 : 1997년 / 2007년\n◎ 건축면적 : 3,663m²\n◎ 연면적 : 21,108m²\n◎ 규모 : 지하2층, 지상4층\n예술대학 건물로 연극학부와 영화영상학과, 미술학부가 함께 사용한다. 지하에는 이해랑예술극장이 운영 중이며 2층에는 대각전이 있다. 대각전은 현대식 법당으로 자아와 명상 등의 수업이 이루어진다. 이해랑예술극장은 20세기 한국연극에 획을 그은 고 이해랑 선생의 이름을 단 공연장으로 새로운 문화의 중심으로 부상하고 있다. 3층에는 경영관2층과 연결되는 구름다리가 4층에는 학술관과 연결되는 구름다리가 있다.",
+      "floor_info": "· B1층: 남녀화장실\n· 1층: 쿱스켓 편의점(문화관점), 덕암세미나실, 프린터기, 무인발급기, 예술대학 학사운영실, 남녀화장실\n· 2층: 공용컴퓨터실, 학명세미나실, 남녀화장실\n· 4층: 초허당세미나실",
+      "amenities": "· 편의점: 쿱스켓 편의점 1층\n· 프린터기: 1층\n· 무인발급기: 1층\n· 화장실: 전층(남자, 여자)",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/building/33/&physical=28EF4DBAE78145A9B35655CBC679AE67.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "B34",
+      "name": "학술관",
+      "map_no": 11,
+      "category": null,
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=34",
+      "latitude": "37.55812920874817",
+      "longitude": "127.00359055348954",
+      "description": "◎ 준공연도 / 증개축 : 1997년 / 2007년\n◎ 건축면적 : 3,663m²\n◎ 연면적 : 21,108m²\n◎ 규모 : 지하2층, 지상4층\n평생교육프로그램을 운영하는 미래융합교육원이 주로 사용하는 건물이다. 지하 1층에는 한국음악과 실습실이, 1층에는 미래융합교원 행정실과 강의실, 학생 휴게공간인 ‘리온플레이스’, 4층에는 교수연구실이 있다.",
+      "floor_info": "· B1층: 남녀화장실\n· 1층: 학술관 라운지, 프린터기, 남녀화장실",
+      "amenities": "· 라운지: 학술관 라운지 1층\n· 프린터기: 1층\n· 화장실: 전층(남자, 여자)",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/building/34/&physical=BC7669A5DFA6472C95181E3EB70D80B4.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "B37",
+      "name": "박물관",
+      "map_no": 12,
+      "category": null,
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=37",
+      "latitude": "37.558295924698534",
+      "longitude": "127.0023371188262",
+      "description": "◎ 준공연도 : 1978년\n◎ 건축면적 : 393m²\n◎ 연면적 : 996m²\n◎ 규모 : 지하1층, 지상3층\n◎ 홈페이지: https://dgumuseum.dongguk.edu/\n◎ 개관시간: 월~금요일, 10:00~16:00\n◎ 휴관: 토/일요일, 공휴일\n동국대학교 박물관은 불교관계의 고고 및 미술자료를 수집·보관·전시하며 불교미술을 조사·발굴·연구하고 이를 학계에 알림과 동시에 학생들의 교육에 활용하고자 설립되어, 불교종합박물관이라는 뚜렷한 특징을 견지하고 그에 합당한 활동을 지속하고 있다. 소장유물의 내용은 불교 관계의 조각·회화·공예·건축·금석문 등으로 구분되는데 각 분야에서 손꼽히는 중요한 작품들이 망라되어 있다. 불교조각은 종류별, 시대별로 다양한 작품들이 소장되어 있다.",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/building/37/&physical=91E3FD591F0C4CA7A018E410E0582E53.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "B35",
+      "name": "다향관",
+      "map_no": 13,
+      "category": null,
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=35",
+      "latitude": "37.55870815351716",
+      "longitude": "127.000350852701",
+      "description": "◎ 준공연도 : 1978년\n◎ 건축면적 : 680m²\n◎ 연면적 : 2,117m²\n◎ 규모 : 지하1층, 지상3층\n1층에는 생활협동조합에서 운영하는 복지매장이 2층에는 SRC(양자기능반도체연구소) 3층에는 정보처가 자리하고 있다.",
+      "floor_info": "· 1층: 네오(NEO) 스페이스, 다향관 세미나실, 남녀화장실",
+      "amenities": "· 네오(NEO) 스페이스 : 1층\n· 화장실: 다향관세미나실 옆 2층(남자, 여자) / 정보처 사무실 옆 3층 (남자, 여자)",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/building/35/&physical=19843FD2B9234B3294E24D586516A521.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "B36",
+      "name": "금강관",
+      "map_no": 14,
+      "category": null,
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=36",
+      "latitude": "37.559577616181436",
+      "longitude": "127.0000962026649",
+      "description": "◎ 준공연도 : 1978년\n◎ 건축면적 : 413m²\n◎ 연면적 : 1,423m²\n◎ 규모 : 지하1층, 지상3층\n체육관 옆에 위치한 운동부 숙소건물이다. 현재 야구부, 농구부, 축구부 학생들이 합숙하고 있다.",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/building/36/&physical=109696863EAD44298C4DE6C04BD085CE.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "B49",
+      "name": "체육관",
+      "map_no": 15,
+      "category": null,
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=49",
+      "latitude": "37.55984566248697",
+      "longitude": "127.00028295002805",
+      "description": "◎ 준공연도 : 1974년\n◎ 건축면적 : 1,528m²\n◎ 연면적 : 3,467m²\n◎ 규모 : 지하1층, 지상2층\n한국대학농구리그에서 우리대학 농구부 홈경기장으로 사용되고 있는 실내체육관이다. 체육관 옆에는 운동부 숙소인 금강관이 있다.",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/building/49/&physical=EEFDC1D4481F41E8AB2EFBE7D70EB583.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "B29",
+      "name": "학림관",
+      "map_no": 16,
+      "category": null,
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=29",
+      "latitude": "37.56030967615687",
+      "longitude": "126.99985286507297",
+      "description": "◎ 준공연도 : 1973년\n◎ 건축면적 : 1,345m²\n◎ 연면적 : 7,560m²\n◎ 규모 : 지하1층, 지상5층\n사범대학과 교육대학원·교육서비스과학대학원·미래융합대학원이 위치한 건물로 후문 및 충무로역과 가깝다.",
+      "floor_info": "· B1층: 쿱스켓 편의점(학림관점)\n· 1층: 공휴라운지 샘, 프린터기, 무인발급기, 신한은행 365 자동화기기, 유인복사실, 사범대학 학사운영실, 남녀화장실\n· 2층: 프린터기, 강의실, 남녀화장실",
+      "amenities": "· 편의점: 쿱스켓 편의점 B1층 (계산관 옆)\n· 라운지: 공휴라운지 샘 1층\n· 프린터기: 1층, 2층\n· 무인발급기: 1층\n· 복사실: B1층\n· 화장실: 전층 (남자, 여자)\n· 은행: 신한은행 365 자동화기기 1층",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/building/29/&physical=F40A90879678404890BE361ACD405BD7.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "B38",
+      "name": "계산관A",
+      "map_no": 17,
+      "category": null,
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=38",
+      "latitude": "37.56048311576853",
+      "longitude": "126.99925017603759",
+      "description": "◎ 준공연도 : 1980년\n◎ 건축면적 : 167m²\n◎ 연면적 : 361m²\n◎ 규모 : 지하1층, 지상2층\n이계산 동문의 기부금으로 건립된 ‘계산고시학사’가 있던 건물로 A동과 B동으로 구성되어있다. 교책연구기관인 문화학술원 및 대외교류연구원 등의 교내 연구기관이 자리하고 있다. A동에는 학생상담센터와 몇몇 연구소가 있다.",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/building/38/&physical=DA91EF39995B4552BA68BE88659529D8.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "B39",
+      "name": "계산관B",
+      "map_no": 18,
+      "category": null,
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=39",
+      "latitude": "37.56008667453774",
+      "longitude": "126.99891629790194",
+      "description": "◎ 준공연도 : 1981년\n◎ 건축면적 : 331m²\n◎ 연면적 : 978m²\n◎ 규모 : 지하1층, 지상4층\n이계산 동문의 기부금으로 건립된 ‘계산고시학사’가 있던 건물로 A동과 B동으로 구성되어있다. 교책연구기관인 문화학술원 및 대외교류연구원 등의 교내 연구기관이 자리하고 있다.",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/building/39/&physical=DE24125FF7EF4109926A7EC94E71240D.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "B30",
+      "name": "학생회관",
+      "map_no": 19,
+      "category": null,
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=30",
+      "latitude": "37.56012045564737",
+      "longitude": "126.99837020185302",
+      "description": "◎ 준공연도 : 1971년\n◎ 건축면적 : 748m²\n◎ 연면적 : 4,702m²\n◎ 규모 : 지상1층, 지상6층\n정보문화관 바로 옆에 위치한 건물로 중앙동아리들이 자리하고 있다.",
+      "floor_info": "· 1층: 단풍연, 수중탐험연구회, 동굴탐험연구회, 산악부\n· 옥외: 길, RCY, The 라온하제, 젊은새이웃, ELF, 동그라미,\n· 2층: 총학생회, 졸업준비위원회, 교지편집위원회, 총대의원회, 동아리연합회, FC TOTO , TUSKERS, 코티스트\n· 3층: 손짓사랑회, UNSA, 맑스철학연구회, 프론티어, 무법, D.N.A, LOTUS, 멋쟁이사자처럼, 두둠칫, 동국서도회, 불교학생회, 한글학교 하람\n· 4층: 푸름누리, 동국문학회, 만화얼, 그리고그림, OPUS, 디딤돌, AD-RUSH, L.A.E, 자연과학연구회(NSA), AJAX, MECS, DUSSA, KUSA, HOLA\n· 5층: DUBS, 바람소리, 기우회, 페인터즈, 리치, 명궁, 카페인, 스키부, 선무부, 테니스부(DUTC), 검도부\n· 6층: KCC한국상경학회, 현여울, 극예술연구회, 아리랑, 뭉게구름, Fearless Dawn, ODC\n· 옥상: 백상응원단",
+      "amenities": "· 라운지: 학생회관 I-SPACE 2층\n· 프린터기: 2층",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/building/30/&physical=B0C2A04BA24C49D2B51FE1A3648D604C.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "B41",
+      "name": "정보문화관Q",
+      "map_no": 20,
+      "category": null,
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=41",
+      "latitude": "37.55993349830784",
+      "longitude": "126.9983362518821",
+      "description": "◎ 준공연도 : 1999년\n◎ 건축면적 : 754m²\n◎ 연면적 : 2,301m²\n◎ 규모 : 지하1층, 지상3층\n교양대학인 다르마칼리지가 주로 사용하는 건물이다. 본관인 P동과 별관인 Q동으로 이루어져 있다. P동은 6층, Q동은 3층 건물이다. 또한 P동 5층에는 유기화학 연구실인 ‘혁신신약라이브러리연구센터’가 Q동 2층에는 ‘생화학 연구실’이 위치해 있다.",
+      "floor_info": "2층: 공용컴퓨터실, 남녀화장실",
+      "amenities": "화장실: 전층(남자, 여자)",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/building/41/&physical=E35C2E59FD964C738ED187E82062124F.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "B40",
+      "name": "정보문화관P",
+      "map_no": 21,
+      "category": null,
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=40",
+      "latitude": "37.55962040586439",
+      "longitude": "126.99865033242945",
+      "description": "◎ 준공연도 / 증개축 : 1999년 / 2010년\n◎ 건축면적 : 1,054m²\n◎ 연면적 : 5,716m²\n◎ 규모 : 지하2층, 지상4층\n교양대학인 다르마칼리지가 주로 사용하는 건물이다. 본관인 P동과 별관인 Q동으로 이루어져 있다. P동은 6층, Q동은 3층 건물이다. 또한 P동 5층에는 유기화학 연구실인 ‘혁신신약라이브러리연구센터’가 Q동 2층에는 ‘생화학 연구실’이 위치해 있다.",
+      "floor_info": "· 3층: 컴포즈커피, 프린터기, 유인복사실, 남녀화장실\n· 4층: 첨단융합대학 학사운영실, 남녀화장실",
+      "amenities": "· 카페: 컴포즈커피 3층\n· 프린터기: 3층\n· 복사실: 3층\n· 화장실: 전층(남자, 여자)",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/building/40/&physical=52459A89CFBB4351B2F2BD207950319F.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "B26",
+      "name": "원흥관1",
+      "map_no": 22,
+      "category": null,
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=26",
+      "latitude": "37.55906404060124",
+      "longitude": "126.99868712558434",
+      "description": "◎ 준공연도 / 증개축 : 1964년 / 1982년\n◎ 건축면적 : 1,872m²\n◎ 연면적 : 10,695m²\n◎ 규모 : 지하2층, 지상6층\n대부분의 공과대학이 위치한 6층 건물로 E동과 F동이 있다. 3층에는 캡스톤디자인 프로젝트, 청업교육 및 사업화 등을 위한 용도로 쓰이는 330㎡ 규모의 아이스페이스(i.SPACE)가 있다.",
+      "floor_info": "3층: I-SPACE, 쿱스켓 편의점(원흥관점), 프린터기, 공용컴퓨터실, 샤워실, 남녀화장실",
+      "amenities": "· 라운지: 원흥관 I-SPACE 3층\n· 편의점: 쿱스켓 편의점 3층\n· 프린터기: 3층\n· 화장실: 1층(여자), 2층(남자), 5층(남자,여자)\n· 샤워실: 3층(남자, 여자)",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/building/26/&physical=A2DCF5A266BB473790BFAC18EB5819DB.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "B27",
+      "name": "원흥관2",
+      "map_no": 23,
+      "category": null,
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=27",
+      "latitude": "37.5585684946605",
+      "longitude": "126.99893329660165",
+      "description": "◎ 준공연도 : 1969년\n◎ 건축면적 : 940m²\n◎ 연면적 : 3,661m²\n◎ 규모 : 지하1층, 지상3층\n대부분의 공과대학이 위치한 6층 건물로 E동과 F동이 있다. 3층에는 캡스톤디자인 프로젝트, 창업교육 및 사업화 등을 위한 용도로 쓰이는 330㎡ 규모의 아이스페이스(i.SPACE)가 있다.",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/building/27/&physical=B85421E57DC74351AB2C5B99163B9BE6.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "B54",
+      "name": "원흥별관",
+      "map_no": 24,
+      "category": null,
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=54",
+      "latitude": "37.55866760164561",
+      "longitude": "126.99866732634997",
+      "description": "◎ 준공연도 : 2002년\n◎ 건축면적 : 232m²\n◎ 연면적 : 1,202m²\n◎ 규모 : 지하1층, 지상3층\n112 학군단이 사용하는 건물이다. 몇몇 공과대학 강의실도 위치해있다. 원흥관과 신공학관 옆 108계단을 통해 입장할 수 있다.",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/building/54/&physical=C10E8D66095540B7A1B0F4780579E0F8.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "B50",
+      "name": "남산학사(기숙사)",
+      "map_no": 25,
+      "category": null,
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=50",
+      "latitude": "37.55844459622606",
+      "longitude": "126.99804768136305",
+      "description": "◎ 준공연도 : 2012년\n◎ 건축면적 : 4,360m²\n◎ 연면적 : 14,262m²\n◎ 규모 : 지하4층, 지상7층\n◎ 홈페이지 : https://dorm.dongguk.edu/\n◎ 문의 : 남산학사 행정팀 (02-2260-4932)\n재학생을 위한 기숙사로 2012년 2월 개관하였다. 체력단련실, Study Zone 등의 부대시설을 갖추고 있으며, 식당, 카페, 편의점, 세탁실 등의 편의시설도 우수하다. 750여명의 재학생들이 생활하고 있다.",
+      "floor_info": "1층: 오넛지, 한강로 부엌, 아임카츠, BHC, PAUL BASSET X 탐나는 식탁, CU 동국대 기숙사점, 신한은행 365 자동화기기, 체력단련실, 세탁실, 프린터기",
+      "amenities": "· 식당: Oh’Nudge(오넛지), 아임카츠, BHC, 한강로 부엌 (1층)\n· 카페: PAUL BASSET X 탐나는 식탁 (1층)\n· 편의점: CU 동국대 기숙사점 (1층)\n· 은행: 신한은행 365 자동화기기",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/building/50/&physical=465581E06BE9498EACA05BC5AEF38146.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "B51",
+      "name": "신공학관",
+      "map_no": 26,
+      "category": null,
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=51",
+      "latitude": "37.5581224966969",
+      "longitude": "126.99852869373731",
+      "description": "◎ 준공연도 : 2012년\n◎ 건축면적 : 4,360m²\n◎ 연면적 : 23,075m²\n◎ 규모 : 지하4층, 지상7층\n신공학관은 2012년 2월 남산학사와 함께 개관하였다. 이공계 학과의 교육 및 연구공간 확대로 대학발전에 큰 역할을 하고 있다. 전자전기공학부, 컴퓨터정보통신공학부 등 공과대학의 여러 학과가 원흥관에서 이주하였다.\n1층에는 편의점, 카페, 식당이 위치해 있고 3층부터 9층까지 각 학과의 강의실, 실습실, 연구실 등이 있다. 10층에는 교수연구실이 있다. 건물 내부에는 3개의 엘리베이터가 가동 중이며 9층 입구에는 중앙도서관과 팔정도로 이어지는 길이 있다.",
+      "floor_info": "· 3층: 프린터기, 공용컴퓨터실, 남녀화장실\n· 4층: 신공학관 강당, 남녀화장실\n· 5층: 남자샤워실, 남녀화장실\n· 7층: 여자샤워실, 남녀화장실\n· 9층: 프린터기, 남녀화장실\n· 10층: 교수연구실",
+      "amenities": "· 프린터기: 3층, 9층\n· 화장실: 전층(남자, 여자)\n· 샤워실: 5층(남자), 7층(여자)",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/building/51/&physical=7BD5C4826CCC490CB1DD27CDBFDCEFBF.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "B25",
+      "name": "과학관",
+      "map_no": 27,
+      "category": null,
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=25",
+      "latitude": "37.55733863817263",
+      "longitude": "126.99989814140267",
+      "description": "◎ 준공연도 : 1958년\n◎ 건축면적 : 1,222m²\n◎ 연면적 : 5,197m²\n◎ 규모 : 지하1층, 지상4층\n명진관 뒤편에 자리한 과학관은 1958년 완공 당시 건축대상을 받았던 건물로 각종 실험실이 있는 건물이다.",
+      "floor_info": "· B1층: 교재실\n· 1층: 프린터기, 남자 화장실\n· 2층: 여자화장실",
+      "amenities": "· 프린터기: 1층\n· 화장실: 1층(남자), 2층(여자)",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/building/25/&physical=2FBD3964E3E945AC8EF16FC18B3A6C3C.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "B46",
+      "name": "중앙도서관",
+      "map_no": 28,
+      "category": null,
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=46",
+      "latitude": "37.557976090318114",
+      "longitude": "126.99909175310334",
+      "description": "◎ 준공연도 / 증개축 : 2002년 / 2009년\n◎ 건축면적 : 2,520m²\n◎ 연면적 : 17,586m²\n◎ 규모 : 지하3층, 지상4층\n◎ 홈페이지 : https://lib.dongguk.edu/\n중앙도서관은 총면적 16,713㎡의 지상 4층, 지하 3층 건물로 약 163여만 권의 장서를 소장하고 있다. ‘정보의 숲, 미래의 빛’을 모토로 글로벌 지식사회의 미래가치를 선도할 창의적인 인재 양성과 학문 연구를 지원하고 있다.\n특히, 중앙도서관은 세계의 각종 대장경, 불교학·인도철학·종교학 등 국내외에서 발간되는 불교학 관련 자료를 총망라하여 수집하는 국내 최대 불교학 자료실이 있으며, 국보 1점과 보물 14점을 포함한 불교학 관련 10만 여권의 장서를 소장 중이다.\n또한, 2014년에 개별 세미나실 및 컨퍼런스룸 등으로 구성된 IC(Information Commons) Zone을, 2016년에 ICT 기반 창의학습 공유공간인 IF(Information Forest) Zone과 IM (Information Multimedia) Zone을, 그리고 2018년에 전시문화 공간인 The Lounge of MASIL을 조성하여 구성원들에게 다양한 공간을 제공하고 있다.",
+      "floor_info": "· B1층: 복사실\n· 2층: 프린터기, 무인발급기, 마실라운지",
+      "amenities": "· 라운지: 마실라운지 2층\n· 프린터기: 전층\n· 무인발급기: 2층\n· 복사실: B1층\n· 화장실: 전층(남자, 여자)\n· 카페: 가온누리 (중앙도서관 앞)",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/building/46/&physical=362DB67C8AF94F6EBBCC889AD5CE26BD.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "B42",
+      "name": "상록원",
+      "map_no": 29,
+      "category": null,
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=42",
+      "latitude": "37.5570097733892",
+      "longitude": "126.99956993225685",
+      "description": "◎ 준공연도 : 1999년\n◎ 건축면적 : 1,333m²\n◎ 연면적 : 4,110m²\n◎ 규모 : 지하1층, 지상3층\n과학관 뒤에 위치하고 있는 식당 전용 3층 건물이다. 1층에는 분식코너와 솥앤누들, 버거킹이 있으며, 2층에는 생활협동조합 사무실과 학생식당이 3층에는 교직원식당이 운영 중이다. 상록원 옆에는 남산산책로와 연결되는 등산로가 있어 학생들 외에도 인근 주민들도 상록원을 많이 이용한다.",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/building/42/&physical=FC4E32E4D1474D139C07D7C937F40EE0.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "B52",
+      "name": "충무로 영상센터",
+      "map_no": 29,
+      "category": null,
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=52",
+      "latitude": "37.56026219361624",
+      "longitude": "126.99347513603394",
+      "description": "◎ 준공연도 : 1981년\n◎ 건축면적 : 2,261m²\n◎ 연면적 : 15,746m²\n◎ 규모 : 지하2층, 지상11층\n충무로역 2번 출구 방향, 한옥마을 옆에 위치한다. 과거 중앙대학교 병원을 인수해 영상센터로 사용 중이며, 불교학술원 사무실과 외국인 교환학생 기숙사, 산학협력업체 사무실 등이 자리하고 있다.",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/building/52/&physical=650D8C2FC12E4937969A8F0FA35687B6.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "B43",
+      "name": "반야관",
+      "map_no": 30,
+      "category": null,
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=43",
+      "latitude": "37.56011145450986",
+      "longitude": "127.00075547925854",
+      "description": "◎ 준공연도 : 2013년\n◎ 건축면적 : 731m²\n◎ 연면적 : 3,989m²\n◎ 규모 : 지하2층, 지상5층\n교육부 학점은행제 평가인정 교육훈련기관인 듀이카(DUICA)가 사용하는 건물로 학림관과 체육관 사이에 위치하고 있다.",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/building/43/&physical=40566FC53A5E457AAE72C7F2F58B730E.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "B101",
+      "name": "명심관",
+      "map_no": 31,
+      "category": null,
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=101",
+      "latitude": "37.56023308860073",
+      "longitude": "127.00082904787489",
+      "description": "◎ 준공연도 : 2014년\n◎ 건축면적 : 98m²\n◎ 연면적 : 290m²\n◎ 규모 : 지하1층, 지상2층\n교육부 학점은행제 평가인정 교육훈련기관인 듀이카(DUICA)가 사용하는 건물이다.  듀이카 인근에 위치한 건물로 2014년 신축되었다.",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/building/101/&physical=B73DFC0AF0E7451B89478EA15EC43235.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "B45",
+      "name": "만해광장",
+      "map_no": 32,
+      "category": null,
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=45",
+      "latitude": "37.559530312480064",
+      "longitude": "126.99942561386388",
+      "description": "만해광장이란 이름은 1회 졸업생이신 만해 한용운 스님의 호에서 따왔다. 농구 코트가 있어 많은 학생들이 농구를 즐기는 공간으로 학교 축제 때나 그 밖의 행사에서 광장으로 사용되고 있다. 만해광장 옆에는 동우탑이 자리하고 있다.",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/building/45/&physical=BB1CA0938A854D429BBF77450F8C1B7C.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "B44",
+      "name": "만해동산",
+      "map_no": 33,
+      "category": null,
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=44",
+      "latitude": "37.558937907793386",
+      "longitude": "126.99965197568767",
+      "description": "본교 1회 졸업생인 만해 한용운 선사에 대한 존경과 사랑으로 세워진 동국 전통의 상징비다. 편안한 벤치와 아름다운 조경으로 학생들의 휴식공간으로 이용되고 있다.",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/building/44/&physical=1E0314DC452F49D988E9662CA93BD762.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "B58",
+      "name": "보현보살 코끼리상",
+      "map_no": 34,
+      "category": null,
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=58",
+      "latitude": "37.55822387",
+      "longitude": "127.000382",
+      "description": "2001년 대규모 환경정비작업을 일환으로 팔정도 분수대를 메운 후 그 위에 미술학과 조승환교수가 제작한 보현보살 코끼리상이 들어섰다. 2001년 5월 8일 개교기념식에 앞서 제막식이 거행되었으며 2019년 코끼리상 주변 조경공사를 거쳐 현재의 모습이 되었다.",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/building/58/&physical=B5D3BF7FE45C4DDC85211BD8DF4FCCE0.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "B57",
+      "name": "부처님 성상",
+      "map_no": 35,
+      "category": null,
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=57",
+      "latitude": "37.55826667",
+      "longitude": "127.0001867",
+      "description": "1964년 11월 5일 열린 제막식 이후 팔정도를 지키고 있는 부처님 성상은 동국대학교가 불교종립대학임을 보여주는 가장 명확한 상징물로 조각가 김영종씨가 제작했다.",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/building/57/&physical=ADF7BFE9E9FD4FC6A954933133A33943.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "B56",
+      "name": "동국백년비",
+      "map_no": 36,
+      "category": null,
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=56",
+      "latitude": "37.5573183623693",
+      "longitude": "127.00089692129465",
+      "description": "건학100주년을 기념하고 건학이념을 기리기 위해 설치된 동국백년비는 가로 3.6미터, 세로 5.2미터 크기의 웅장한 자연석으로 되어 있다. 정면에는 ‘東國百年碑’라고 씌어 있으며, 후면에는 홍기삼 총장이 지은 비문이 서예가 선주선 동문의 글씨로 새겨졌다. 백년비 앞에는 건학 100주년인 2006년에 제작한 타임캡슐이 자리하고 있다.",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/building/56/&physical=C2485B685B9D4748A15FFBF79EA0B2B1.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "B48",
+      "name": "대운동장",
+      "map_no": 37,
+      "category": null,
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=48",
+      "latitude": "37.556613333043764",
+      "longitude": "127.0007299795389",
+      "description": "2014년 인조 잔디와 우레탄 트랙이 조성되어 재학생들의 축구장으로 주로 사용되고 있으며, 대동제 공연 등도 이루어지는 공간이다.",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/building/48/&physical=479C31CA823A4AA8BDEEC4F7BC6C30B3.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "B47",
+      "name": "생활협동조합",
+      "map_no": 38,
+      "category": null,
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=47",
+      "latitude": "37.55687011891781",
+      "longitude": "126.99960671510046",
+      "description": "생활협동조합은 학내에 있는 식당(교직원, 학생)과 분식점, 가든쿡, 솥앤누들 등 학내의 제반 복지시설(편의점, 서점, 문구점, 카페, 기념품점, 자판기 등)을 관리 운영하고 있으며, 이익잉여금으로 출자 배당금지급, 장학사업, 복지환경 개선사업 등 각종 조합원 편익사업과 개교기념일 등에 무료 급식사업, 영화상영 등을 하고 있다. 사무실은 상록원 2층에 있다.\n◎ 홈페이지 : https://dgucoop.dongguk.edu/\n◎ 문의 : 생활협동조합 (02-2260-8946~47)",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/building/47/&physical=21EF1284961840D1BE76FF54322BA718.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "B59",
+      "name": "정문",
+      "map_no": 39,
+      "category": null,
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=59",
+      "latitude": "37.5566020321843",
+      "longitude": "127.00309816850492",
+      "description": "장충단 공원쪽에 위치한 입구로 교내에 차량으로 드나들 수 있는 유일한 문이다. 정문 옆에는 남산으로 올라갈 수 있는 산책로와 리틀야구장이 있다.",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/building/59/&physical=537CAFDEC19D4389A272C3C48324745C.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "B60",
+      "name": "혜화문(중문)",
+      "map_no": 40,
+      "category": null,
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=60",
+      "latitude": "37.55853241931216",
+      "longitude": "127.00308410117647",
+      "description": "지하철 동대입구역 6번 출구에서 가까운 입구다.",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/building/60/&physical=B29DBAB52E05470EB7FDC9EBD199F0E3.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "B61",
+      "name": "후문",
+      "map_no": 41,
+      "category": null,
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=61",
+      "latitude": "37.56066331514074",
+      "longitude": "126.99925017423172",
+      "description": "충무로역과 가까운 입구로 과거 동국대학교의 정문 역할을 했던 황건문과 가까워 많은 학생들이 주 출입구로 이용하던 곳이다. 황건문은 현재 학생회관 옆자리에 위치했었으나 1971년 학생회관이 신축되면서 철거되었다.",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/building/61/&physical=78D440B4BBD046369FAB5D7F89B56B8C.jpg&contentType=image/jpeg"
+      ]
+    }
+  ],
+  "facilities": [
+    {
+      "id": "F2",
+      "name": "교직원식당",
+      "map_no": 1,
+      "category": "교내식당",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=2",
+      "latitude": "37.5570097733892",
+      "longitude": "126.99956993225685",
+      "description": "📍위치: 상록원 3층\n🕒운영시간\n평일: 11:00~14:00 / 17:00~18:00\n토요일: 11:00~14:00\n일요일: 휴무\n방학중: 평일 운영 / 주말 휴무\n📞전화번호: 02-2260-8977,8979",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/fac/2/&physical=659B855EB80A46EFA20042985F4CEE57.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "F89",
+      "name": "학생식당(푸드코트)",
+      "map_no": 2,
+      "category": "교내식당",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=89",
+      "latitude": "37.556951207998225",
+      "longitude": "126.99943695122431",
+      "description": "📍위치: 상록원 2층\n🕒운영시간\n평일: 10:00~14:00\n주말: 휴무\n방학중: 미운영\n📞전화번호: 02-2260-8977",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/fac/89/&physical=4485D13381174CF5A171EB6651F9BE85.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "F88",
+      "name": "노브랜드버거",
+      "map_no": 3,
+      "category": "교내식당",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=88",
+      "latitude": "37.557039056214315",
+      "longitude": "126.9997029136138",
+      "description": "📍위치: 상록원 1층\n🕒운영시간\n평일 09:30-19:00\n토요일: 09:30-14:00\n일요일: 휴무\n방학중: 미운영\n📞전화번호: 0507-1348-8966",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/fac/88/&physical=5CCA9B3B796248808F317EBF0F1D1CAE.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "F90",
+      "name": "솥앤누들",
+      "map_no": 4,
+      "category": "교내식당",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=90",
+      "latitude": "37.55689039071256",
+      "longitude": "126.9994454398475",
+      "description": "📍위치: 상록원 1층\n🕒운영시간\n평일: 11:00∼19:00\n(15:00~16:00 브레이크타임)\n주말: 휴무\n방학중: 11:00∼18:00\n📞전화번호: 02-2260-8977",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/fac/90/&physical=0B5B4593BF83495F9A36CFDB97F8B03D.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "F91",
+      "name": "분식당",
+      "map_no": 5,
+      "category": "교내식당",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=91",
+      "latitude": "37.55687912867921",
+      "longitude": "126.99954729790284",
+      "description": "📍위치: 상록원 1층\n🕒운영시간\n평일: 11:00∼19:00\n(15:00~16:00 브레이크타임)\n주말: 휴무\n방학중: 미운영\n📞전화번호: 02-2260-8977",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/fac/91/&physical=3BAD7163337D4483962B4EB39110D6DE.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "F242",
+      "name": "웰스토리 (경영관 B1층 D-Flex)",
+      "map_no": 6,
+      "category": "교내식당",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=242",
+      "latitude": "37.55703001008748",
+      "longitude": "127.00293691077678",
+      "description": "📍위치: 경영관 B1층 D-Flex\n🕒운영시간\n학기중: 11:30~14:00 / 17:00~19:00 (평일에 한함)\n방학중: 11:30~14:00 / 17:00~18:30 (평일에 한함)\n토요일, 일요일, 공휴일 미운영",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/fac/242/&physical=581F54E849504B1DB1A286BBE574DCC9.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "F3",
+      "name": "웰스토리 (기숙사 1층)",
+      "map_no": 7,
+      "category": "교내식당",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=3",
+      "latitude": "37.55844459622606",
+      "longitude": "126.99804768136305",
+      "description": "📍위치: 기숙사 1층\n🕒운영시간\n학기중: 조식 08:20~09:30 / 중식 11:30~14:00 / 석식 17:30~19:00\n방학중: 중식 30분 단축 / 조식 미운영\n주말, 공휴일 휴뮤",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/fac/3/&physical=EE69BAB433B14BC2B23D766A2B8BE9A9.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "F341",
+      "name": "북촌손만두",
+      "map_no": 8,
+      "category": "교내식당",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=341",
+      "latitude": "37.55839053310779",
+      "longitude": "126.9978581099415",
+      "description": "📍위치: 기숙사 1층\n🕒운영시간\n방학중 : 10:30 ~ 15:00",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/fac/341/&physical=D06B93AA0677491E8FE2E7D61C0627C1.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "F342",
+      "name": "유니네서 밥 먹고 가자",
+      "map_no": 9,
+      "category": "교내식당",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=342",
+      "latitude": "37.55828466306589",
+      "longitude": "126.99770532314434",
+      "description": "📍위치: 기숙사 1층\n🕒운영시간\n방학중 : 10:30 ~ 15:00",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/fac/342/&physical=4851F3C7DCD44E88842F6D75BC8B123B.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "F261",
+      "name": "리김밥",
+      "map_no": 10,
+      "category": "교내식당",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=261",
+      "latitude": "37.556858820155114",
+      "longitude": "127.00295388038212",
+      "description": "📍위치: 경영관 B1층 D-Flex\n🕒운영시간\n학기중: 11:30~14:00 / 17:00~19:00 (평일에 한함)\n방학중: 11:30~14:00 / 17:00~18:30 (평일에 한함)\n토요일, 일요일, 공휴일 미운영",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/fac/261/&physical=EF792B13B0CD4173B30541102AE0E596.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "F7",
+      "name": "가온누리 카페",
+      "map_no": 1,
+      "category": "교내 카페",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=7",
+      "latitude": "37.5582396338177",
+      "longitude": "126.99936903498039",
+      "description": "📍위치: 중앙도서관 앞\n🕒운영시간\n평일 : 08:30~18:30\n주말 휴무\n방학중 휴무\n📞전화번호: 02-2260-8961",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/fac/7/&physical=B5E749C848924AED9D5705BD29C27116.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "F8",
+      "name": "메가MGC커피",
+      "map_no": 2,
+      "category": "교내 카페",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=8",
+      "latitude": "37.55707732887751",
+      "longitude": "127.00217863461295",
+      "description": "📍위치: 경영관 앞 야외\n🕒운영시간\n평일 : 08:00~19:00\n토요일 : 10:00~16:00\n일요일 휴무\n방학중 휴무\n📞전화번호: 02-2260-8953",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/fac/8/&physical=170061C9360C406B868BFB07938A0F1A.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "F241",
+      "name": "컴포즈커피",
+      "map_no": 3,
+      "category": "교내 카페",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=241",
+      "latitude": "37.55986592718369",
+      "longitude": "126.99861920348924",
+      "description": "📍위치: 정보문화관P 1층\n🕒운영시간\n평일 : 08:30~18:30\n주말 : 휴무\n방학중 휴무\n📞전화번호: 02-2260-8948",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/fac/241/&physical=DC667CA1370F45A99DC4024461C2F365.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "F10",
+      "name": "카페 ING 혜화관",
+      "map_no": 4,
+      "category": "교내 카페",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=10",
+      "latitude": "37.55729132328178",
+      "longitude": "127.00172310684876",
+      "description": "📍위치: 혜화관 좌측\n🕒운영시간\n평일: 08:30 ~ 19:30\n주말: 11:00 ~ 18:00\n방학중: 평일 09:00~ 18:30\n📞전화번호: 0507-1433-2316",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/fac/10/&physical=2FB9DDE39C724C498A804AD2F73D7AD4.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "F11",
+      "name": "카페 ING 본관",
+      "map_no": 5,
+      "category": "교내 카페",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=11",
+      "latitude": "37.5588207781165",
+      "longitude": "126.99963499946332",
+      "description": "📍위치: 만해동산 아래\n🕒운영시간\n평일:  08:30~19:30\n토요일: 11:00~19:00\n일요일: 휴무\n방학중: 평일 09:00~19:00 / 주말 동일\n📞전화번호: 02-2260-8970",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/fac/11/&physical=E502EF1E556F4335BF8CC430D96331A1.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "F281",
+      "name": "NOMALO caffee&bakery",
+      "map_no": 6,
+      "category": "교내 카페",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=281",
+      "latitude": "37.55828466306589",
+      "longitude": "126.99770532314434",
+      "description": "📍위치: 기숙사 1층\n🕒운영시간\n평일: 08:00~19:30\n토요일: 10:00 ~18:00\n일요일: 휴무\n방학중: 평일 09:00~19:30 / 주말 동일\n주문 마감: 마감 15분전 (19:45까지)",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/fac/281/&physical=87E6BE63F5A9462192C9EC673EEF1DFA.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "F301",
+      "name": "포트캔커피",
+      "map_no": 7,
+      "category": "교내 카페",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=301",
+      "latitude": "37.557093115935594",
+      "longitude": "126.99965764306002",
+      "description": "📍위치: 상록원 1층\n🕒운영시간\n평일: 10:00~19:00\n토요일: 10:00~14:00\n일요일: 휴무\n방학중: 평일운영 / 주말 휴무",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/fac/301/&physical=EB20B1A4796A4F34A9F0C0994A1AD5C8.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "F243",
+      "name": "동국커피",
+      "map_no": 8,
+      "category": "교내 카페",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=243",
+      "latitude": "37.55703001008748",
+      "longitude": "127.00293691077678",
+      "description": "📍위치: 경영관 B1층 D-Flex\n🕒운영시간\n학기중, 방학중 평일 08:30~20:00\n토요일, 일요일, 공휴일 미정",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/fac/243/&physical=69DF9BA3BC11475DAF83CF08AC11F77A.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "F13",
+      "name": "법학관 쿱스켓 편의점",
+      "map_no": 1,
+      "category": "편의점",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=13",
+      "latitude": "37.5579850997488",
+      "longitude": "127.00097615332425",
+      "description": "📍위치: 만해관 2층\n🕒운영시간: 평일/주말 24시간\n☑️유,무인 운영",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/fac/13/&physical=52F318136CAB48EB804EA62C981EBED2.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "F14",
+      "name": "문화관 쿱스켓 편의점",
+      "map_no": 2,
+      "category": "편의점",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=14",
+      "latitude": "37.55793776181099",
+      "longitude": "127.00305861181401",
+      "description": "📍위치: 문화관 1층\n🕒운영시간: 평일/주말 24시간\n☑️유,무인 운영",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/fac/14/&physical=A3E60D523ADA45DB9D9AAD60B0746F58.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "F15",
+      "name": "학림관 쿱스켓 편의점",
+      "map_no": 3,
+      "category": "편의점",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=15",
+      "latitude": "37.56035697734879",
+      "longitude": "126.9994595617533",
+      "description": "📍위치: 학림관 B1층 (계산관 옆)\n🕒운영시간: 평일/주말 24시간\n☑️유,무인 운영",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/fac/15/&physical=F08263B336B74BE29E8FF9BB11B189A8.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "F16",
+      "name": "중앙도서관 쿱스켓 편의점",
+      "map_no": 4,
+      "category": "편의점",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=16",
+      "latitude": "37.55805943356743",
+      "longitude": "126.99923322372854",
+      "description": "📍위치: 중앙도서관 4층\n🕒운영시간: 평일/주말 24시간\n☑️유,무인 운영",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/fac/16/&physical=256E8E92B4304616A42E0D9BE38B2540.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "F17",
+      "name": "상록원 쿱스켓 편의점",
+      "map_no": 5,
+      "category": "편의점",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=17",
+      "latitude": "37.556924178985334",
+      "longitude": "126.9996802789514",
+      "description": "📍위치: 상록원 1층\n🕒운영시간: 평일/주말 24시간\n☑️유,무인 운영",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/fac/17/&physical=39AFFB8014D0495081AC8F78A80964F2.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "F18",
+      "name": "혜화관 쿱스켓 편의점",
+      "map_no": 6,
+      "category": "편의점",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=18",
+      "latitude": "37.557617934147395",
+      "longitude": "127.0017683850263",
+      "description": "📍위치: 혜화관 4층\n🕒운영시간: 평일/주말 24시간\n☑️유,무인 운영",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/fac/18/&physical=FAA3D738285D43B9B11DCC6CEA253B35.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "F19",
+      "name": "원흥관 쿱스켓 편의점",
+      "map_no": 7,
+      "category": "편의점",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=19",
+      "latitude": "37.55882978383332",
+      "longitude": "126.99893329287681",
+      "description": "📍위치: 원흥관 3층\n🕒운영시간: 평일/주말 24시간\n☑️유,무인 운영",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/fac/19/&physical=D0C53434661E458F9604C03A63EFBDAE.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "F20",
+      "name": "CU 동국대 기숙사점",
+      "map_no": 8,
+      "category": "편의점",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=20",
+      "latitude": "37.55841982127404",
+      "longitude": "126.99820330155941",
+      "description": "📍위치: 기숙사 1층\n🕒운영시간: 평일/주말 24시간\n☑️유,무인 운영",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/fac/20/&physical=F794FE1114E847C2B0FBE99C51A68316.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "F262",
+      "name": "경영관 이마트24 편의점",
+      "map_no": 9,
+      "category": "편의점",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=262",
+      "latitude": "37.556858820155114",
+      "longitude": "127.00295388038212",
+      "description": "📍위치: 경영관 B1층 D-Flex\n🕒운영시간: 24시간(무인)",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/fac/262/&physical=CDE49AFFEA3F47BF96578EBC00376536.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "F22",
+      "name": "라온 PLACE",
+      "map_no": 1,
+      "category": "라운지",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=22",
+      "latitude": "37.55819002588888",
+      "longitude": "127.00359621528315",
+      "description": "학술관 1층",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/fac/22/&physical=E0D9A5340D2E4797BFA8607072D35C5D.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "F23",
+      "name": "능금사랑",
+      "map_no": 2,
+      "category": "라운지",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=23",
+      "latitude": "37.55744673122553",
+      "longitude": "127.0025096862873",
+      "description": "사회과학관 2층",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/fac/23/&physical=2A7990408F244C139594FBFCC1CFC036.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "F24",
+      "name": "사회과학관 I-SPACE",
+      "map_no": 3,
+      "category": "라운지",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=24",
+      "latitude": "37.55761116275422",
+      "longitude": "127.00253232712839",
+      "description": "사회과학관 2층",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/fac/24/&physical=A07C0322675C4B908371F5082A37D81A.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "F25",
+      "name": "비즈마루",
+      "map_no": 4,
+      "category": "라운지",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=25",
+      "latitude": "37.556836300403226",
+      "longitude": "127.00273884612017",
+      "description": "경영관 1층",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/fac/25/&physical=94160F317CC14DE398B11A98DE685C94.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "F26",
+      "name": "혜화관 KB동국회 라운지",
+      "map_no": 5,
+      "category": "라운지",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=26",
+      "latitude": "37.55798959196778",
+      "longitude": "127.00199191878693",
+      "description": "혜화관 1층",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/fac/26/&physical=4B47FD1D545C41E3A6BCB67C672F7423.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "F27",
+      "name": "보덕열람실",
+      "map_no": 6,
+      "category": "라운지",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=27",
+      "latitude": "37.55803014708321",
+      "longitude": "127.00124494991661",
+      "description": "법학관 열람실 1층~3층",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/fac/27/&physical=CA141CC7430948DC9548ECBB09F57670.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "F28",
+      "name": "명진 라운지",
+      "map_no": 7,
+      "category": "라운지",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=28",
+      "latitude": "37.55784770100744",
+      "longitude": "126.99959539226363",
+      "description": "명진관 1층",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/fac/28/&physical=A45F5FF5F19D40F19DBF3D57D1D51DAC.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "F29",
+      "name": "마실 라운지",
+      "map_no": 8,
+      "category": "라운지",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=29",
+      "latitude": "37.55803014925296",
+      "longitude": "126.99898140461369",
+      "description": "중앙도서관 2층",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/fac/29/&physical=839F3F5C29DD47D88675081808D58410.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "F30",
+      "name": "원흥관 I-SPACE",
+      "map_no": 9,
+      "category": "라운지",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=30",
+      "latitude": "37.55916539936425",
+      "longitude": "126.99840983529944",
+      "description": "원흥관 3층",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/fac/30/&physical=68D3B82C4C5D46AD94054AABBA0FA64F.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "F31",
+      "name": "공휴라운지 샘",
+      "map_no": 10,
+      "category": "라운지",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=31",
+      "latitude": "37.56034121045634",
+      "longitude": "126.99959820829916",
+      "description": "학림관 1층",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/fac/31/&physical=15E4CB18DEEC4C64B1F090C64534CCB7.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "F32",
+      "name": "학생회관 I-SPACE",
+      "map_no": 11,
+      "category": "라운지",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=32",
+      "latitude": "37.56016099995562",
+      "longitude": "126.99833058779899",
+      "description": "학생회관 2층",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/fac/32/&physical=ED167C47596741D0BCAA927496FBDB6D.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "F201",
+      "name": "고순청세미나실",
+      "map_no": 1,
+      "category": "세미나실",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=201",
+      "latitude": "37.557617934147395",
+      "longitude": "127.0017683850263",
+      "description": "☑️수용인원 : 180명\n☑️이용추천 : 세미나, 행사\n☑️위치 : 혜화관 2층\n☑️보유장비 : 전자교탁, 음향장비, 빔프로젝터, VTR, 컴퓨터, 전동스크린, 화이트보드\n📞대관문의: 02-2260-3076",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/fac/201/&physical=9BC74213BEF3403BA0631518F3FFA988.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "F202",
+      "name": "미래융합세미나실",
+      "map_no": 2,
+      "category": "세미나실",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=202",
+      "latitude": "37.55789048302387",
+      "longitude": "127.00194664532714",
+      "description": "☑️수용인원 : 141명\n☑️이용추천 : 세미나, 행사\n☑️위치 : 혜화관 3층\n☑️보유장비 : 전자교탁, 음향장비, 빔프로젝터, VTR, 컴퓨터, 전동스크린, 화이트보드\n📞대관문의: 02-2260-3076",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/fac/202/&physical=B5FEA04CC9CB469FA4A788BD00185BE6.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "F203",
+      "name": "덕암세미나실",
+      "map_no": 3,
+      "category": "세미나실",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=203",
+      "latitude": "37.55789496273709",
+      "longitude": "127.00312368687446",
+      "description": "☑️수용인원 : 200명\n☑️이용추천 : 세미나, 행사\n☑️위치 : 문화관 1층\n☑️보유장비 : 전자교탁, 음향장비, 빔프로젝터, DVD, VTR, 컴퓨터, 전동스크린\n📞대관문의: 02-2260-3076",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/fac/203/&physical=A64DDB3B52D8437380460BE7A83BB108.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "F204",
+      "name": "초허당세미나실",
+      "map_no": 4,
+      "category": "세미나실",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=204",
+      "latitude": "37.557512042543074",
+      "longitude": "127.002982200288",
+      "description": "☑️수용인원 : 100명\n☑️이용추천 : 세미나, 행사\n☑️위치 : 문화관 4층\n☑️보유장비 : 전자교탁, 음향장비, 빔프로젝터, DVD, VTR, 컴퓨터, 전동스크린\n📞대관문의: 02-2260-3076",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/fac/204/&physical=9B3E7B134C8F49F18F82D651B4D93D66.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "F205",
+      "name": "학명세미나실",
+      "map_no": 5,
+      "category": "세미나실",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=205",
+      "latitude": "37.55797605397435",
+      "longitude": "127.00306710166794",
+      "description": "☑️수용인원 : 150명\n☑️이용추천 : 세미나, 행사\n☑️위치 : 문화관 2층\n☑️보유장비 : 전자교탁, 음향장비, 빔프로젝터, DVD, VTR, 컴퓨터, 전동스크린\n📞대관문의: 02-2260-3076",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/fac/205/&physical=DD181BBD4C3041F1B25DAAE073191BF7.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "F206",
+      "name": "다향관세미나실",
+      "map_no": 6,
+      "category": "세미나실",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=206",
+      "latitude": "37.55870815351716",
+      "longitude": "127.000350852701",
+      "description": "☑️수용인원 : 60명\n☑️이용추천 : 세미나, 행사\n☑️위치 : 다향관 1층\n☑️보유장비 : 전자교탁, 음향장비, 빔프로젝터, DVD, VTR, 컴퓨터, 전동스크린\n📞대관문의: 02-2260-3076",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/fac/206/&physical=59FAC760D3D64CC2B99093C3212E5F7B.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "F33",
+      "name": "학술관 1층",
+      "map_no": 1,
+      "category": "프린터기",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=33",
+      "latitude": "37.55790396156546",
+      "longitude": "127.00351980700998",
+      "description": "학술관 1층",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/fac/33/&physical=3C588201DF4741C48142C9BECD729C37.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "F34",
+      "name": "문화관 1층",
+      "map_no": 2,
+      "category": "프린터기",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=34",
+      "latitude": "37.557512042543074",
+      "longitude": "127.002982200288",
+      "description": "문화관 1층",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/fac/34/&physical=22A329DD713C4E6190CAD3901269E6EF.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "F35",
+      "name": "사회과학관 2층",
+      "map_no": 3,
+      "category": "프린터기",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=35",
+      "latitude": "37.557322845572514",
+      "longitude": "127.00243894701026",
+      "description": "사회과학관 2층",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/fac/35/&physical=11A8F57D99D24C43B80EFF5A7E4480C1.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "F36",
+      "name": "경영관 3층",
+      "map_no": 4,
+      "category": "프린터기",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=36",
+      "latitude": "37.556858820155114",
+      "longitude": "127.00295388038212",
+      "description": "경영관 3층",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/fac/36/&physical=718C91F4255D477590C3F2B860FEF678.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "F37",
+      "name": "혜화관 1층",
+      "map_no": 5,
+      "category": "프린터기",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=37",
+      "latitude": "37.55789048302387",
+      "longitude": "127.00194664532714",
+      "description": "혜화관 1층",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/fac/37/&physical=1D454B978DC34424B1A236C9E3C1A904.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "F38",
+      "name": "법학관 1층",
+      "map_no": 6,
+      "category": "프린터기",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=38",
+      "latitude": "37.55809772312363",
+      "longitude": "127.0011204559368",
+      "description": "법학관 1층",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/fac/38/&physical=08817FD386304075B3C9199F05BB30D8.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "F122",
+      "name": "법학관 2층",
+      "map_no": 7,
+      "category": "프린터기",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=122",
+      "latitude": "37.55803465296172",
+      "longitude": "127.00115723760581",
+      "description": "법학관 2층 공용컴퓨터실",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": []
+    },
+    {
+      "id": "F123",
+      "name": "법학관 3층",
+      "map_no": 8,
+      "category": "프린터기",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=123",
+      "latitude": "37.557969329618494",
+      "longitude": "127.0012590960514",
+      "description": "법학관 3층",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/fac/123/&physical=2E77D58942B844CBB64C39AA57312C3C.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "F39",
+      "name": "만해관 2층",
+      "map_no": 9,
+      "category": "프린터기",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=39",
+      "latitude": "37.55747378478757",
+      "longitude": "127.00084599376693",
+      "description": "만해관 2층",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/fac/39/&physical=EBC5E01CA9BC40F0AFFFFFACDDD5B0A8.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "F40",
+      "name": "명진관 1층",
+      "map_no": 10,
+      "category": "프린터기",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=40",
+      "latitude": "37.557653987139496",
+      "longitude": "127.00018391213135",
+      "description": "명진관 1층",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/fac/40/&physical=63D637DF3FC34EF5B0022704FFFDF959.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "F41",
+      "name": "중앙도서관 전층",
+      "map_no": 11,
+      "category": "프린터기",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=41",
+      "latitude": "37.557933293649015",
+      "longitude": "126.99918795417366",
+      "description": "중앙도서관 전층",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/fac/41/&physical=BBBA1634CCC84925ACEBFC4DAB2475B6.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "F42",
+      "name": "신공학관 3층",
+      "map_no": 12,
+      "category": "프린터기",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=42",
+      "latitude": "37.558104477204786",
+      "longitude": "126.99856547673933",
+      "description": "신공학관 3층",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/fac/42/&physical=A34146E398414C36A91E097DEFAC72AB.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "F102",
+      "name": "신공학관 9층",
+      "map_no": 13,
+      "category": "프린터기",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=102",
+      "latitude": "37.55828467735671",
+      "longitude": "126.99862489155105",
+      "description": "신공학관 9층",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/fac/102/&physical=AF7D62332A414B9E9EDF9F8B77A713FF.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "F43",
+      "name": "과학관 1층",
+      "map_no": 14,
+      "category": "프린터기",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=43",
+      "latitude": "37.55737467807378",
+      "longitude": "126.99990662957416",
+      "description": "과학관 1층",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/fac/43/&physical=6E83C8BD0D49452AB0D643F086A4BBC7.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "F44",
+      "name": "학림관 1층",
+      "map_no": 15,
+      "category": "프린터기",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=44",
+      "latitude": "37.56033670608379",
+      "longitude": "126.99986984213292",
+      "description": "학림관 1층",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/fac/44/&physical=013F4F4C698947618F6ACD53A23539FA.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "F124",
+      "name": "학림관 2층",
+      "map_no": 16,
+      "category": "프린터기",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=124",
+      "latitude": "37.56024660646023",
+      "longitude": "127.00003395418533",
+      "description": "학림관 2층",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/fac/124/&physical=B70D2D49F17841F0A71C4EB68AEE176D.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "F45",
+      "name": "원흥관 3층",
+      "map_no": 17,
+      "category": "프린터기",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=45",
+      "latitude": "37.55862705908502",
+      "longitude": "126.9988908539538",
+      "description": "원흥관 3층",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/fac/45/&physical=2C8AA22336C540E0A04F70C92BE14C38.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "F46",
+      "name": "학생회관 2층",
+      "map_no": 18,
+      "category": "프린터기",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=46",
+      "latitude": "37.559974045116135",
+      "longitude": "126.99848055574239",
+      "description": "학생회관 2층",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/fac/46/&physical=4CA7E267A8C1451AAD7518E451A86957.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "F47",
+      "name": "정보문화관 P동 3층",
+      "map_no": 19,
+      "category": "프린터기",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=47",
+      "latitude": "37.55967671827378",
+      "longitude": "126.99865881989537",
+      "description": "정보문화관 P동 3층",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/fac/47/&physical=77CB606597534A8D914F3D3C8D2D2F4C.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "F48",
+      "name": "문화관 1층",
+      "map_no": 1,
+      "category": "무인발급기",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=48",
+      "latitude": "37.55797605397435",
+      "longitude": "127.00306710166794",
+      "description": "문화관 1층",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/fac/48/&physical=AAD2CD51C9DB48A78756F15AC1D99790.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "F49",
+      "name": "혜화관 1층",
+      "map_no": 2,
+      "category": "무인발급기",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=49",
+      "latitude": "37.5574489971064",
+      "longitude": "127.00177121044361",
+      "description": "혜화관 1층",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/fac/49/&physical=695E7AA6793B453E9B194924EC8D3D9E.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "F50",
+      "name": "중앙도서관 입구",
+      "map_no": 3,
+      "category": "무인발급기",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=50",
+      "latitude": "37.55802114160584",
+      "longitude": "126.99930113047185",
+      "description": "중앙도서관 입구",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/fac/50/&physical=3DEFFED79BE14244973FE8502B1F96BC.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "F321",
+      "name": "신공학관 9층",
+      "map_no": 4,
+      "category": "무인발급기",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=321",
+      "latitude": "37.55828467735671",
+      "longitude": "126.99862489155105",
+      "description": "신공학관 9층",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/fac/321/&physical=6A663966EB7E4ECDB88AA20117973B5F.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "F52",
+      "name": "본관 3층 CS센터",
+      "map_no": 5,
+      "category": "무인발급기",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=52",
+      "latitude": "37.55875770812861",
+      "longitude": "126.99957841058819",
+      "description": "본관 3층 CS센터",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/fac/52/&physical=B95571DAFE8345E6A4CE5BAAE2ADA919.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "F53",
+      "name": "사회과학관 2층",
+      "map_no": 1,
+      "category": "복사실",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=53",
+      "latitude": "37.55738366265952",
+      "longitude": "127.00245026662122",
+      "description": "사회과학관 2층",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/fac/53/&physical=0AAE75A30C8842229AA0A46A46020B45.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "F54",
+      "name": "정보문화관 3층",
+      "map_no": 2,
+      "category": "복사실",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=54",
+      "latitude": "37.55965644450138",
+      "longitude": "126.99854564053378",
+      "description": "정보문화관 3층",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/fac/54/&physical=E2E1E34B8D394D289E8E7BAB9BCC057A.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "F55",
+      "name": "중앙도서관 B1층",
+      "map_no": 3,
+      "category": "복사실",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=55",
+      "latitude": "37.558095471770166",
+      "longitude": "126.99900686863137",
+      "description": "중앙도서관 B1층",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/fac/55/&physical=758838D69D9941ADA635B190CACD7B0E.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "F57",
+      "name": "학림관 B1층",
+      "map_no": 4,
+      "category": "복사실",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=57",
+      "latitude": "37.56032769573033",
+      "longitude": "126.99967177585296",
+      "description": "학림관 B1층",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/fac/57/&physical=F78BE104DDEA47E8BA884E04A42CABAD.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "F58",
+      "name": "학술문화관",
+      "map_no": 1,
+      "category": "화장실",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=58",
+      "latitude": "37.557789094274625",
+      "longitude": "127.00317178263778",
+      "description": "전층 배치",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": []
+    },
+    {
+      "id": "F59",
+      "name": "경영관",
+      "map_no": 2,
+      "category": "화장실",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=59",
+      "latitude": "37.55807069534833",
+      "longitude": "127.00086580654755",
+      "description": "전층 배치",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": []
+    },
+    {
+      "id": "F60",
+      "name": "법학만해관",
+      "map_no": 3,
+      "category": "화장실",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=60",
+      "latitude": "37.55719669231765",
+      "longitude": "127.00302745812223",
+      "description": "전층 배치",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": []
+    },
+    {
+      "id": "F61",
+      "name": "중앙도서관",
+      "map_no": 4,
+      "category": "화장실",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=61",
+      "latitude": "37.55796032364419",
+      "longitude": "126.99919927159627",
+      "description": "전층 배치",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": []
+    },
+    {
+      "id": "F62",
+      "name": "정보문화관 P동",
+      "map_no": 5,
+      "category": "화장실",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=62",
+      "latitude": "37.559471740662225",
+      "longitude": "126.9985909159021",
+      "description": "전층 배치",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": []
+    },
+    {
+      "id": "F63",
+      "name": "정보문화관 Q동",
+      "map_no": 6,
+      "category": "화장실",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=63",
+      "latitude": "37.55980961114486",
+      "longitude": "126.99833059563896",
+      "description": "전층배치",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": []
+    },
+    {
+      "id": "F64",
+      "name": "신공학관",
+      "map_no": 7,
+      "category": "화장실",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=64",
+      "latitude": "37.55835900969193",
+      "longitude": "126.99863054907317",
+      "description": "전층 배치",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": []
+    },
+    {
+      "id": "F65",
+      "name": "과학관",
+      "map_no": 8,
+      "category": "화장실",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=65",
+      "latitude": "37.55736341545816",
+      "longitude": "126.99979062392504",
+      "description": "1층 남자화장실\n2층 여자화장실\n남(홀) 여(짝)",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": []
+    },
+    {
+      "id": "F66",
+      "name": "다향관",
+      "map_no": 9,
+      "category": "화장실",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=66",
+      "latitude": "37.55870139555685",
+      "longitude": "127.00048666660581",
+      "description": "-",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": []
+    },
+    {
+      "id": "F67",
+      "name": "본관",
+      "map_no": 10,
+      "category": "화장실",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=67",
+      "latitude": "37.558658597657036",
+      "longitude": "126.99939732600149",
+      "description": "4층 남자\n2, 3층 남자,여자 둘 다\n1층 없음",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": []
+    },
+    {
+      "id": "F68",
+      "name": "사회과학관",
+      "map_no": 11,
+      "category": "화장실",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=68",
+      "latitude": "37.55724400473687",
+      "longitude": "127.00260587915288",
+      "description": "1층 제외 전층 남녀화장실 배치",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": []
+    },
+    {
+      "id": "F69",
+      "name": "혜화관",
+      "map_no": 12,
+      "category": "화장실",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=69",
+      "latitude": "37.5574489971064",
+      "longitude": "127.00177121044361",
+      "description": "4층 제외 전층 남녀화장실 배치",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": []
+    },
+    {
+      "id": "F70",
+      "name": "명진관",
+      "map_no": 13,
+      "category": "화장실",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=70",
+      "latitude": "37.55775534934865",
+      "longitude": "126.99982457588324",
+      "description": "지하 1층 남자\n2층 여자\n3층 둘다",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": []
+    },
+    {
+      "id": "F71",
+      "name": "학림관",
+      "map_no": 14,
+      "category": "화장실",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=71",
+      "latitude": "37.56034346278585",
+      "longitude": "126.99955293598138",
+      "description": "전층 배치",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": []
+    },
+    {
+      "id": "F72",
+      "name": "원흥관",
+      "map_no": 15,
+      "category": "화장실",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=72",
+      "latitude": "37.558516687941",
+      "longitude": "126.99900403359085",
+      "description": "1층 – 여자 화장실\n2층 – 남자 화장실\n3,4층 – 화장실 없음\n5층 – 남자, 여자 화장실\n6층 – 화장실 없음",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": []
+    },
+    {
+      "id": "F73",
+      "name": "원흥관 F동 3층",
+      "map_no": 1,
+      "category": "샤워실",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=73",
+      "latitude": "37.55851668575589",
+      "longitude": "126.99877201868875",
+      "description": "여자, 남자 샤워실",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": []
+    },
+    {
+      "id": "F74",
+      "name": "신공학관 5층",
+      "map_no": 2,
+      "category": "샤워실",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=74",
+      "latitude": "37.55826440417804",
+      "longitude": "126.9985626442329",
+      "description": "남자 샤워실",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": []
+    },
+    {
+      "id": "F75",
+      "name": "신공학관 7층",
+      "map_no": 3,
+      "category": "샤워실",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=75",
+      "latitude": "37.55824638568368",
+      "longitude": "126.99868713993042",
+      "description": "여자 샤워실",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": []
+    },
+    {
+      "id": "F76",
+      "name": "신한은행",
+      "map_no": 1,
+      "category": "은행",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=76",
+      "latitude": "37.55760443178495",
+      "longitude": "127.00039045934336",
+      "description": "📍위치: 명진관 옆\n🕒운영시간\n평일: 09:00~16:00\n주말: 휴무\n📞전화번호: 02-2265-1954",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/fac/76/&physical=AD0EDEE4158C4514AF64C9FE2762316B.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "F77",
+      "name": "신한은행 365 ATM 남산학사",
+      "map_no": 2,
+      "category": "은행",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=77",
+      "latitude": "37.558390541130855",
+      "longitude": "126.99835892175152",
+      "description": "📍위치: 기숙사 1층\n🕒운영시간\n매일 07:00~23:00",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/fac/77/&physical=A27D0333A2D643748B49831F30D3F943.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "F78",
+      "name": "신한은행 365 ATM 사회과학관",
+      "map_no": 3,
+      "category": "은행",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=78",
+      "latitude": "37.557570617692626",
+      "longitude": "127.00254081399903",
+      "description": "📍위치: 사회과학관 2층\n🕒운영시간\n매일 07:00~23:00",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/fac/78/&physical=10900C78505B45E5A3A95D3BF4805DAE.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "F79",
+      "name": "신한은행 365 ATM 학림관",
+      "map_no": 4,
+      "category": "은행",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=79",
+      "latitude": "37.56026012140235",
+      "longitude": "126.99993775064904",
+      "description": "📍위치: 학림관 1층\n🕒운영시간\n매일 07:00~23:00",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/fac/79/&physical=277F7AD614D74CAF8A11FE54AFC5B70B.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "F80",
+      "name": "KB 국민은행",
+      "map_no": 5,
+      "category": "은행",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=80",
+      "latitude": "37.55766073070218",
+      "longitude": "127.0018221449732",
+      "description": "📍위치: 혜화관 1층\n🕒운영시간\n평일: 09:00~16:00\n주말: 휴무\n📞전화번호: 02-2279-9792",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/fac/80/&physical=F913A11AEF5F430782E08EAED4FD286F.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "F81",
+      "name": "KB국민은행 ATM",
+      "map_no": 6,
+      "category": "은행",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=81",
+      "latitude": "37.55767874814413",
+      "longitude": "127.00197776342073",
+      "description": "📍위치: 혜화관 1층\n🕒운영시간\n매일 07:00~23:00",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/fac/81/&physical=DC3C1407D0D1415A9D3CBBF61B8DC641.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "F161",
+      "name": "가온누리 카페",
+      "map_no": 1,
+      "category": "기념품샵",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=161",
+      "latitude": "37.5582396338177",
+      "longitude": "126.99936903498039",
+      "description": "📍위치: 중앙도서관 앞\n🕒운영시간\n평일 : 08:30~18:30\n주말 휴무\n방학중 휴무\n📞전화번호: 02-2260-8961",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/fac/161/&physical=D6FAF9B467B34B3EA568593CCFA54CE5.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "F82",
+      "name": "서점",
+      "map_no": 1,
+      "category": "기타",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=82",
+      "latitude": "37.557976090318114",
+      "longitude": "126.99909175310334",
+      "description": "📍위치: 중앙도서관 1층\n🕒운영시간\n평일: 09:00~18:00\n주말: 휴무\n방학중 휴무\n📞전화번호: 02-2260-8956",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/fac/82/&physical=224FC368578E43C2AABC40DB3FDA6647.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "F181",
+      "name": "상록원 문구점",
+      "map_no": 2,
+      "category": "기타",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=181",
+      "latitude": "37.55687011891781",
+      "longitude": "126.99960671510046",
+      "description": "📍위치: 상록원 1층\n🕒운영시간\n평일: 09:00~18:00\n주말: 휴무\n방학중 휴무\n📞전화번호: 02-2260-8950",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/fac/181/&physical=CA0CD880B7E141B4B77D07215740C4E0.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "F83",
+      "name": "우체국",
+      "map_no": 3,
+      "category": "기타",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=83",
+      "latitude": "37.55750757475431",
+      "longitude": "127.00033104118872",
+      "description": "📍위치: 명진관 1층 야외\n🕒운영시간\n평일: 09:00~18:00\n주말: 휴무\n방학중 운영시간 미정\n📞전화번호: 02-2290-1451",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/fac/83/&physical=8EB182F410A44AB0AFA8481626182669.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "F84",
+      "name": "우산 대여 서비스",
+      "map_no": 4,
+      "category": "기타",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=84",
+      "latitude": "37.55866535609203",
+      "longitude": "126.99962934131015",
+      "description": "📍위치: 본관 3층 CS센터\n🕒운영시간\n평일: 09:00~17:00\n주말: 휴무\n방학: 10:00~17:00\n*점심시간: 12:00~13:00\n📞전화번호: 02-2260-8661~4",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/fac/84/&physical=B3DAEE82C4904A269C8D7249EC4AA407.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "F85",
+      "name": "휴대폰 충전 서비스 (1시간)",
+      "map_no": 5,
+      "category": "기타",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=85",
+      "latitude": "37.55865184133559",
+      "longitude": "126.99970007775552",
+      "description": "📍위치: 본관 3층 CS센터\n🕒운영시간\n평일: 09:00~17:00\n주말: 휴무\n방학: 10:00~17:00\n*점심시간: 12:00~13:00\n📞전화번호: 02-2260-8661~4",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/fac/85/&physical=68AC5D113EC84CB8B0BDD289546A4CDE.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "F86",
+      "name": "팩스/스캔 서비스",
+      "map_no": 6,
+      "category": "기타",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=86",
+      "latitude": "37.55872392122595",
+      "longitude": "126.99975100770813",
+      "description": "📍위치: 본관 3층 CS센터\n🕒운영시간\n평일: 09:00~17:00\n주말: 휴무\n방학: 10:00~17:00\n*점심시간: 12:00~13:00\n📞전화번호: 02-2260-8661~4",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/fac/86/&physical=A667ADEC5CEC4C9DAA0A5B83EBE5BC9F.jpg&contentType=image/jpeg"
+      ]
+    },
+    {
+      "id": "F87",
+      "name": "건강증진센터",
+      "map_no": 7,
+      "category": "기타",
+      "source_url": "https://www.dongguk.edu/ajax/campusMap/facility/detail?cf_seq=87",
+      "latitude": "37.55833649176957",
+      "longitude": "126.99953031242676",
+      "description": "📍위치: 본관 1층\n🕒운영시간\n평일: 09:00~17:00\n주말: 휴무\n방학: 10:00~17:00\n*점심시간: 12:00~13:00\n📞전화번호: 02-2260-3442-3",
+      "floor_info": "",
+      "amenities": "",
+      "photo_urls": [
+        "https://www.dongguk.edu/cmmn/fileView?path=/files/campusmap/fac/87/&physical=E16AC974323D43618623D9CD56D86F8A.jpg&contentType=image/jpeg"
+      ]
+    }
+  ]
+}
