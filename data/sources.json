@@ -1,0 +1,89 @@
+{
+  "data_version": "campus-20261130-01",
+  "sources": [
+    {
+      "id": "map-01-floor",
+      "building_id": "myeongjin",
+      "title": "서울캠퍼스 캠퍼스맵 · 명진관",
+      "section": "층별안내",
+      "url": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=22",
+      "field": "floor_info",
+      "checked_on": "2026-11-30",
+      "rows": [
+        "· B1층: 남자화장실",
+        "· 1층: 프린터기, 문이과대학 학사운영실, 명진라운지",
+        "· 1층 야외: 신한은행, 우체국",
+        "· 2층: 공용컴퓨터실, 여자화장실",
+        "· 3층: 남녀화장실"
+      ]
+    },
+    {
+      "id": "map-01-amenity",
+      "building_id": "myeongjin",
+      "title": "서울캠퍼스 캠퍼스맵 · 명진관",
+      "section": "편의시설",
+      "url": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=22",
+      "field": "facility",
+      "checked_on": "2026-11-30",
+      "rows": [
+        "· 라운지: 명진라운지 1층",
+        "· 프린터기: 1층",
+        "· 화장실: 지하 1층(남자) / 2층(여자) / 3층(남자, 여자)"
+      ]
+    },
+    {
+      "id": "map-02-floor",
+      "building_id": "main",
+      "title": "서울캠퍼스 캠퍼스맵 · 본관(남산홀)",
+      "section": "층별안내",
+      "url": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=1",
+      "field": "floor_info",
+      "checked_on": "2026-11-30",
+      "rows": [
+        "· 옥외: 카페 ING, 가온누리",
+        "· 1층: 건강증진센터",
+        "· 2층: 교내 주요 행정 부서, 남녀화장실",
+        "· 3층: 남산홀, 명예의 전당, 교내 주요 행정 부서, 학생서비스센터, 남녀화장실, 무인발급기",
+        "· 4층: 교내 주요 행정 부서",
+        "· 5층: 건학위원회"
+      ]
+    },
+    {
+      "id": "map-02-amenity",
+      "building_id": "main",
+      "title": "서울캠퍼스 캠퍼스맵 · 본관(남산홀)",
+      "section": "편의시설",
+      "url": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=1",
+      "field": "facility",
+      "checked_on": "2026-11-30",
+      "rows": [
+        "· 무인발급기: 3층 학생서비스센터",
+        "· 화장실: 2층(남자, 여자) / 3층(남자, 여자)",
+        "· 우산 대여 서비스, 휴대폰 충전 서비스, 팩스·스캔 서비스: 3층 학생서비스센터",
+        "· 건강증진센터: 1층"
+      ]
+    },
+    {
+      "id": "liberal-office",
+      "building_id": "myeongjin",
+      "title": "문과대학 학사운영실 안내",
+      "section": "주소",
+      "url": "https://liberal.dongguk.edu/page/24",
+      "checked_on": "2026-11-30",
+      "rows": [
+        "명진관 156호 · 문과‧이과대학 학사운영실"
+      ]
+    },
+    {
+      "id": "science-office",
+      "building_id": "myeongjin",
+      "title": "이과대학 학사운영실 안내",
+      "section": "주소",
+      "url": "https://science.dongguk.edu/page/124",
+      "checked_on": "2026-11-30",
+      "rows": [
+        "명진관 156호 · 문과‧이과대학 학사운영실"
+      ]
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "data_version": "demo-01",
+  "data_version": "campus-20261130-01",
   "buildings": [
     {
       "id": "myeongjin",
@@ -7,16 +7,325 @@
       "map_no": 1,
       "map_point": null,
       "aliases": [],
-      "facilities": []
+      "facilities": [
+        {
+          "id": "mj-men-b1",
+          "name": "남자화장실",
+          "floor": "B1층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "map-01-floor",
+            "map-01-amenity"
+          ]
+        },
+        {
+          "id": "mj-printer",
+          "name": "프린터기",
+          "floor": "1층",
+          "area": "unspecified",
+          "aliases": [
+            "출력",
+            "프린트"
+          ],
+          "services": [
+            "인쇄"
+          ],
+          "source_refs": [
+            "map-01-floor",
+            "map-01-amenity"
+          ]
+        },
+        {
+          "id": "mj-office",
+          "name": "문과‧이과대학 학사운영실",
+          "floor": "1층",
+          "area": "unspecified",
+          "aliases": [
+            "학사운영실",
+            "문과대학 학사운영실",
+            "이과대학 학사운영실"
+          ],
+          "services": [],
+          "source_refs": [
+            "map-01-floor",
+            "liberal-office",
+            "science-office"
+          ],
+          "location_detail": "156호"
+        },
+        {
+          "id": "mj-lounge",
+          "name": "명진라운지",
+          "floor": "1층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "map-01-floor",
+            "map-01-amenity"
+          ]
+        },
+        {
+          "id": "mj-bank",
+          "name": "신한은행",
+          "floor": "1층",
+          "area": "outdoor",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "map-01-floor"
+          ]
+        },
+        {
+          "id": "mj-post",
+          "name": "우체국",
+          "floor": "1층",
+          "area": "outdoor",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "map-01-floor"
+          ]
+        },
+        {
+          "id": "mj-computer",
+          "name": "공용컴퓨터실",
+          "floor": "2층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "map-01-floor"
+          ]
+        },
+        {
+          "id": "mj-women-2",
+          "name": "여자화장실",
+          "floor": "2층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "map-01-floor",
+            "map-01-amenity"
+          ]
+        },
+        {
+          "id": "mj-men-3",
+          "name": "남자화장실",
+          "floor": "3층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "map-01-floor",
+            "map-01-amenity"
+          ]
+        },
+        {
+          "id": "mj-women-3",
+          "name": "여자화장실",
+          "floor": "3층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "map-01-floor",
+            "map-01-amenity"
+          ]
+        }
+      ]
     },
     {
       "id": "main",
       "name": "본관(남산홀)",
       "map_no": 2,
       "map_point": null,
-      "aliases": ["본관"],
-      "facilities": []
+      "aliases": [
+        "본관"
+      ],
+      "facilities": [
+        {
+          "id": "main-cafe",
+          "name": "카페 ING",
+          "floor": null,
+          "area": "outdoor",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "map-02-floor"
+          ]
+        },
+        {
+          "id": "main-gaon",
+          "name": "가온누리",
+          "floor": null,
+          "area": "outdoor",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "map-02-floor"
+          ]
+        },
+        {
+          "id": "main-health",
+          "name": "건강증진센터",
+          "floor": "1층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "map-02-floor",
+            "map-02-amenity"
+          ]
+        },
+        {
+          "id": "main-admin-2",
+          "name": "교내 주요 행정 부서",
+          "floor": "2층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "map-02-floor"
+          ]
+        },
+        {
+          "id": "main-men-2",
+          "name": "남자화장실",
+          "floor": "2층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "map-02-floor",
+            "map-02-amenity"
+          ]
+        },
+        {
+          "id": "main-women-2",
+          "name": "여자화장실",
+          "floor": "2층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "map-02-floor",
+            "map-02-amenity"
+          ]
+        },
+        {
+          "id": "main-namsan-hall",
+          "name": "남산홀",
+          "floor": "3층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "map-02-floor"
+          ]
+        },
+        {
+          "id": "main-honor",
+          "name": "명예의 전당",
+          "floor": "3층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "map-02-floor"
+          ]
+        },
+        {
+          "id": "main-admin-3",
+          "name": "교내 주요 행정 부서",
+          "floor": "3층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "map-02-floor"
+          ]
+        },
+        {
+          "id": "main-student",
+          "name": "학생서비스센터",
+          "floor": "3층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [
+            "우산 대여",
+            "휴대폰 충전",
+            "팩스",
+            "스캔"
+          ],
+          "source_refs": [
+            "map-02-floor",
+            "map-02-amenity"
+          ]
+        },
+        {
+          "id": "main-men-3",
+          "name": "남자화장실",
+          "floor": "3층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "map-02-floor",
+            "map-02-amenity"
+          ]
+        },
+        {
+          "id": "main-women-3",
+          "name": "여자화장실",
+          "floor": "3층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "map-02-floor",
+            "map-02-amenity"
+          ]
+        },
+        {
+          "id": "main-issuer",
+          "name": "무인발급기",
+          "floor": "3층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "map-02-floor",
+            "map-02-amenity"
+          ],
+          "location_detail": "학생서비스센터"
+        },
+        {
+          "id": "main-admin-4",
+          "name": "교내 주요 행정 부서",
+          "floor": "4층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "map-02-floor"
+          ]
+        },
+        {
+          "id": "main-committee",
+          "name": "건학위원회",
+          "floor": "5층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "map-02-floor"
+          ]
+        }
+      ]
     }
   ]
 }
-
