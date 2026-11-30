@@ -59,3 +59,22 @@ uv run pytest
 ```
 
 수집 결과는 `data/campus_map_snapshot.json`에 저장됩니다. 각 카드에는 학교 ID, 표시 번호, 분류, 좌표, 상세 안내, 사진 링크, 출처 URL이 있습니다. 층·운영시간 등은 학교가 기재한 카드 본문에서 확인할 수 있습니다. 목록 건수와 상세 응답의 ID가 일치하고 모든 카드를 읽은 뒤 파일을 교체합니다. 시설 검색용으로 검수한 항목은 `data/buildings.json`에서 관리합니다.
+
+## 시설 검색 실행
+
+```powershell
+cd C:\gteam
+.\.venv\Scripts\python.exe -m uvicorn dongguk_guide.app:app --host 127.0.0.1 --port 8000
+```
+
+브라우저에서 http://127.0.0.1:8000 을 엽니다. 출력을 검색하면 검수한 시설 위치와 학교 캠퍼스맵 카드를 볼 수 있습니다. 건물 필터는 층별 자료를 정리한 명진관과 본관에 적용됩니다.
+
+### 채팅과 카카오맵
+
+채팅에서는 시설 이름과 등록된 검색 표현을 문장에서 찾아 위치를 안내합니다. 내장 지도는 Kakao Developers의 JavaScript 키 설정에서 `http://127.0.0.1:8000`을 JavaScript SDK 도메인에 추가하고, `C:\gteam\.env`에 `KAKAO_JAVASCRIPT_KEY`를 넣은 뒤 아래와 같이 실행합니다.
+
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn dongguk_guide.app:app --host 127.0.0.1 --port 8000 --env-file .env
+```
+
+학교 카드의 좌표는 시설 핀을, 검수한 층별 결과의 좌표는 건물 핀을 표시합니다.
