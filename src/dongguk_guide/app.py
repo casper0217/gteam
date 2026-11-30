@@ -7,10 +7,12 @@ from urllib.request import Request, urlopen
 
 from fastapi import FastAPI, Query
 from fastapi.responses import HTMLResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 DATA = Path(__file__).resolve().parents[2] / "data"
 app = FastAPI(title="동국길잡이")
+app.mount("/campus_videos", StaticFiles(directory=DATA / "campus_videos"), name="campus_videos")
 
 
 def read(name):
@@ -40,13 +42,17 @@ def floor_guide(start_id, end_id):
     if not best:
         return None
     passage, i, j = best
-    first = passage["waypoints"][i]
+    first, *rest = passage["waypoints"][i:j + 1]
     return {
         "title": passage["title"],
-        "steps": [f"{first['place']}에서 출발합니다."]
-                 + [point["text"] for point in passage["waypoints"][i + 1:j + 1]],
+        "steps": [{"text": text, "photo_url": photo_url(point)} for text, point in
+                  [(f"{first['place']}에서 출발합니다.", first), *((p["text"], p) for p in rest)]],
         "note": passages["note"],
     }
+
+
+def photo_url(item):
+    return "/" + item["photo"] if item.get("photo") else None
 
 
 def normalize(value):

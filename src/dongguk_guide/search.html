@@ -17,6 +17,7 @@ input{min-width:0}
 #map-status{position:absolute;z-index:2;top:14px;left:14px;right:14px;width:fit-content;padding:8px 12px;border-radius:8px;background:#fff;pointer-events:none}
 @media(max-width:700px){main{height:auto;grid-template-columns:1fr}.map-panel{grid-row:1;height:44dvh}.chat{height:56dvh;border-right:0;padding:12px}}
 .campus-pin{margin:0;padding:3px 8px;border:2px solid white;border-radius:9px;background:#285342;color:white;font-size:13px;box-shadow:0 2px 6px #0005}
+.step-photo{display:block;width:100%;max-width:320px;height:auto;margin:.35rem 0 .6rem;border-radius:6px}
 </style>
 <main><aside class="chat" aria-label="시설 안내 챗봇">
 <h1>동국길잡이</h1>
@@ -200,6 +201,17 @@ routeButton.onclick = async () => {
     routeButton.disabled = false;
   }
 };
+function addPhoto(parent, url, alt) {
+  if (!url) return;
+  const img = document.createElement('img');
+  img.className = 'step-photo';
+  img.src = url;
+  img.alt = alt;
+  img.loading = 'lazy';
+  img.width = 320;
+  img.height = 180;
+  parent.append(img);
+}
 function showFloorGuide(route, parent) {
   parent.querySelector(':scope > .floor-guide')?.remove();
   if (!route.floor_guide) return;
@@ -207,7 +219,7 @@ function showFloorGuide(route, parent) {
   box.className = 'floor-guide';
   add(box, 'h4', '건물·층 이동 안내: ' + route.floor_guide.title);
   const list = document.createElement('ol');
-  for (const step of route.floor_guide.steps) add(list, 'li', step);
+  for (const step of route.floor_guide.steps) addPhoto(add(list, 'li', step.text), step.photo_url, step.text);
   box.append(list);
   add(box, 'small', route.floor_guide.note);
   parent.append(box);
@@ -265,9 +277,7 @@ get('/campus/videos').then(({videos}) => {
       title.textContent = `${route.title} (영상 ${route.start_time}–${route.end_time})`;
       const steps = document.createElement('ol');
       for (const step of route.steps) {
-        const li = document.createElement('li');
-        li.textContent = step.text;
-        steps.append(li);
+        addPhoto(add(steps, 'li', step.text), step.photo && '/' + step.photo, step.text);
       }
       box.append(title, steps);
       article.append(box);

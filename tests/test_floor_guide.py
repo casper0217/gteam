@@ -1,24 +1,35 @@
 from dongguk_guide import app as guide_app
 
 
-def test_passage_building_ids_exist():
+def texts(guide):
+    return [step["text"] for step in guide["steps"]]
+
+
+def test_passage_building_ids_and_photos_exist():
     building_ids = {b["id"] for b in guide_app.snapshot["buildings"]}
     for passage in guide_app.passages["passages"]:
         assert len(passage["waypoints"]) >= 2
         for point in passage["waypoints"]:
             assert point["place"] and point["text"]
             assert point["building_id"] is None or point["building_id"] in building_ids
+            assert (guide_app.DATA / point["photo"]).is_file(), point["photo"]
 
 
 def test_floor_guide_covers_floor_changes_between_buildings():
-    guide = guide_app.floor_guide("B28", "B24")
-    assert guide["steps"][0] == "혜화관 1층 로비에서 출발합니다."
-    assert any("4층" in step for step in guide["steps"])
-    assert any("구름다리" in step for step in guide["steps"])
-    assert "법학관으로 들어갑니다" in guide["steps"][-1]
+    steps = texts(guide_app.floor_guide("B28", "B24"))
+    assert steps[0] == "혜화관 1층 로비에서 출발합니다."
+    assert any("4층" in step for step in steps)
+    assert any("구름다리" in step for step in steps)
+    assert "법학관으로 들어갑니다" in steps[-1]
 
-    library = guide_app.floor_guide("B51", "B46")
-    assert any("9층" in step for step in library["steps"])
+    assert any("9층" in step for step in texts(guide_app.floor_guide("B51", "B46")))
+
+
+def test_floor_guide_photo_urls_point_to_mounted_files():
+    mount = next(route for route in guide_app.app.routes if getattr(route, "name", "") == "campus_videos")
+    for step in guide_app.floor_guide("B28", "B24")["steps"]:
+        assert step["photo_url"].startswith(mount.path + "/")
+        assert (guide_app.DATA / step["photo_url"].lstrip("/")).is_file()
 
 
 def test_floor_guide_only_follows_recorded_direction():
