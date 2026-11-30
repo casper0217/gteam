@@ -4,65 +4,157 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>동국길잡이</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f7f6f2;color:#272923;font:16px/1.55 system-ui,sans-serif}main{max-width:760px;margin:64px auto;padding:0 20px}h1{font-size:clamp(2rem,7vw,3.5rem);margin:0;color:#233b30}form{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0}input,select,button{font:inherit;padding:10px;border:1px solid #a6afa7;border-radius:8px}input{flex:1;min-width:150px}button{cursor:pointer;background:#233b30;color:white}article{background:white;border:1px solid #dfe3dc;border-radius:12px;padding:16px;margin-bottom:10px}h3,p{margin:0 0 6px}a{color:#27543d}article p{white-space:pre-line}
-#map{height:300px;border-radius:14px;margin:12px 0;background:#ecefe8}.bubble{background:#e3ebe3;padding:12px 16px;border-radius:14px;margin:14px 0}.mine{background:#233b30;color:white;margin-left:15%}article button{margin:8px 8px 0 0}
-main{display:grid;grid-template-columns:minmax(320px,390px) minmax(0,1fr);height:100dvh;max-width:none;margin:0;padding:0}
-.chat{display:flex;flex-direction:column;min-height:0;padding:20px;background:#f7f6f2;border-right:1px solid #dfe3dc}
-h1{font-size:1.65rem;margin-bottom:12px}
-#results{flex:1;min-height:0;overflow:auto;overflow-wrap:anywhere}
-form{flex-wrap:nowrap;margin:10px 0 0}
-input{min-width:0}
-.map-panel{position:relative;min-width:0;background:#e8eee7}
-#map{position:absolute;inset:0;height:100%;margin:0;border-radius:0}
-#map-status{position:absolute;z-index:2;top:14px;left:14px;right:14px;width:fit-content;padding:8px 12px;border-radius:8px;background:#fff;pointer-events:none}
-@media(max-width:700px){main{height:auto;grid-template-columns:1fr}.map-panel{grid-row:1;height:44dvh}.chat{height:56dvh;border-right:0;padding:12px}}
-.campus-pin{margin:0;padding:3px 8px;border:2px solid white;border-radius:9px;background:#285342;color:white;font-size:13px;box-shadow:0 2px 6px #0005}
+*{box-sizing:border-box}
+body{margin:0;background:#f7f6f2;color:#272923;font:15px/1.55 system-ui,sans-serif}
+main{display:grid;grid-template-columns:minmax(340px,420px) minmax(0,1fr);height:100dvh}
+.chat{display:flex;flex-direction:column;min-height:0;padding:18px;background:#f7f6f2;border-right:1px solid #dfe3dc}
+.chat-header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+h1{font-size:1.5rem;margin:0;color:#233b30}
+.secondary-btn{background:white;color:#233b30;border:1px solid #a6afa7;border-radius:8px;padding:6px 10px;font:inherit;font-size:.86rem;cursor:pointer}
+.quick-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.quick-chips button{background:#eef3ee;color:#233b30;border:1px solid #cfd9cf;border-radius:999px;padding:5px 10px;font-size:.82rem;cursor:pointer}
+.quick-chips button:hover{background:#dfeadf}
+#results{flex:1;min-height:0;overflow:auto;overflow-wrap:anywhere;padding-right:4px}
+.bubble{background:#e3ebe3;padding:11px 14px;border-radius:14px;margin:10px 0;white-space:pre-line}
+.mine{background:#233b30;color:white;margin-left:16%}
+.route-card{background:white;border:1px solid #d5ddd4;border-radius:12px;padding:14px;margin:8px 0}
+.route-card h3{margin:0 0 6px;font-size:1rem}
+.route-card .route-summary{margin:0 0 6px;font-size:.9rem}
+.route-card.indoor{border-left:4px solid #9a4d00}
+.route-card.outdoor{border-left:4px solid #1f5bd2}
+.route-card.indoor ol{padding-left:20px;margin:8px 0;font-size:.9rem}
+.route-card.indoor li + li{margin-top:4px}
+.route-step{padding:8px 0;border-bottom:1px solid #eef1ec}
+.route-step:last-child{border-bottom:0;padding-bottom:0}
+.step-phase{display:inline-block;font-size:.78rem;font-weight:700;color:#1f4e3d;background:#e6f0ea;padding:2px 8px;border-radius:6px;margin-bottom:4px}
+.step-text{margin:0;white-space:pre-line;font-size:.92rem}
+.candidates{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
+.candidates button{background:white;color:#233b30;border:1px solid #233b30;border-radius:8px;padding:8px 12px;cursor:pointer}
+article{background:white;border:1px solid #dfe3dc;border-radius:12px;padding:14px;margin-bottom:10px}
+article h3,article p{margin:0 0 6px}
+article p{white-space:pre-line}
+form{display:flex;gap:8px;margin:10px 0 0}
+input{flex:1;min-width:0;font:inherit;padding:10px 12px;border:1px solid #a6afa7;border-radius:10px}
+form button{cursor:pointer;background:#233b30;color:white;border:0;border-radius:10px;padding:10px 16px;font:inherit}
+.visual-panel{display:flex;flex-direction:column;min-width:0;min-height:0;background:#e8eee7}
+.map-wrap{position:relative;flex:1;min-height:0}
+#map{position:absolute;inset:0}
+#map-source{position:absolute;z-index:3;left:12px;bottom:32px;background:white;color:#264135;font-size:.76rem;padding:4px 8px;border-radius:5px}
+.route-options{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.route-options button[aria-pressed="true"]{background:#233b30;color:white}
+.route-source{font-size:.82rem;color:#264135}
+#map-status{position:absolute;z-index:2;top:12px;left:12px;max-width:calc(100% - 48px);padding:7px 12px;border-radius:8px;background:#fff;box-shadow:0 2px 8px #0002;font-size:.88rem;pointer-events:none}
+.map-view-toggle{position:absolute;z-index:3;right:12px;bottom:14px;border:1px solid #274536;border-radius:8px;padding:7px 12px;background:#fff;color:#274536;font:inherit;font-size:.86rem;cursor:pointer;box-shadow:0 2px 8px #0003}
+.map-view-toggle[aria-pressed="true"]{background:#224938;color:white}
+.campus-pin{margin:0;padding:3px 7px;border:2px solid white;border-radius:8px;background:#285342;color:white;font-size:12px;cursor:pointer;box-shadow:0 2px 6px #0005}
+.route-badge{margin:0;padding:4px 9px;border:2px solid white;border-radius:999px;color:white;font-size:12px;font-weight:700;box-shadow:0 2px 8px #0006;white-space:nowrap}
+.route-badge.start{background:#1b7a43}
+.route-badge.end{background:#c0392b}
+#roadview-panel{display:flex;flex-direction:column;height:42%;min-height:220px;border-top:2px solid #cfd8cf;background:#1d2420}
+#roadview-panel[hidden]{display:none}
+.rv-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;background:#233b30;color:white;flex-wrap:wrap}
+.rv-pills{display:flex;gap:6px;flex-wrap:wrap}
+.rv-pills button{background:#355949;color:white;border:1px solid #59826f;border-radius:999px;padding:4px 10px;font-size:.82rem;cursor:pointer}
+.rv-pills button.active{background:white;color:#233b30;font-weight:700}
+.rv-body{position:relative;flex:1;min-height:0}
+#roadview{position:absolute;inset:0}
+#rv-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#e7eee8;font-size:.92rem;padding:16px;text-align:center}
+@media(max-width:760px){
+  main{grid-template-columns:1fr;height:auto}
+  .visual-panel{grid-row:1;height:52dvh}
+  .chat{height:48dvh;border-right:0;padding:12px}
+}
 </style>
-<main><aside class="chat" aria-label="시설 안내 챗봇">
-<h1>동국길잡이</h1>
-<details>
-<summary>건물 간 길찾기</summary>
-<p><select id="route-start" aria-label="출발 건물"></select> <select id="route-end" aria-label="도착 건물"></select></p>
-<button id="route-button" type="button">경로 확인</button>
-<p id="route-status" role="status"></p>
-</details>
-<section id="results" aria-label="대화" aria-live="polite">
-<p class="bubble">어떤 시설을 찾으세요? “명진관에서 출력 어디서 해?”처럼 물어보세요.</p>
-</section>
-<form>
-<label for="q" hidden>시설 검색어</label><input id="q" placeholder="예: 출력, 우산 대여, 여자화장실" maxlength="100">
-
-<button>보내기</button>
-</form>
-<p id="status" role="status"></p>
-
+<main>
+<aside class="chat" aria-label="동국길잡이 챗봇">
+  <div class="chat-header">
+    <h1>동국길잡이</h1>
+    <button id="reset-button" class="secondary-btn" type="button">다시 시작</button>
+  </div>
+  <div class="quick-chips" aria-label="예시 질문">
+    <button type="button" data-q="혜화관 4층에서 만해관 정각교로 가는 길">혜화관 → 정각교 → 만해관</button>
+    <button type="button" data-q="문화관 3층에서 경영관 2층 가는 길">문화관 3층 → 경영관 2층</button>
+    <button type="button" data-q="명진관에서 출력 어디서 해?">명진관 출력</button>
+    <button type="button" data-q="학술관에서 상록원 식당에 밥 먹으러 가고 싶어">학술관 → 상록원 식당</button>
+    <button type="button" data-q="경영관에서 학술관까지 비 피해서 실내 위주로 갈래">비 피해서 학술관 가기</button>
+  </div>
+  <section id="results" aria-label="대화" aria-live="polite">
+    <p class="bubble">출발 위치와 목적지를 편하게 적어 주세요.
+예: “사회과학관 2층에 있는데 만해광장 가고싶어”</p>
+  </section>
+  <form>
+    <label for="q" hidden>질문 입력</label>
+    <input id="q" placeholder="예: 사회과학관 2층인데 만해광장 가고싶어" maxlength="100" autocomplete="off">
+    <button>보내기</button>
+  </form>
 </aside>
-<section class="map-panel" aria-label="서울캠퍼스 지도">
-<div id="map" aria-label="캠퍼스 지도" hidden></div>
-<p id="map-status" role="status">카카오맵을 준비하는 중입니다.</p>
+
+<section class="visual-panel" aria-label="지도 및 거리뷰">
+  <div class="map-wrap">
+    <div id="map" aria-label="서울캠퍼스 지도" hidden></div>
+    <button id="map-view-toggle" class="map-view-toggle" type="button" aria-pressed="false" hidden>항공뷰</button>
+    <p id="map-status" role="status">카카오맵을 준비하는 중입니다.</p>
+    <a id="map-source" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" hidden>© OpenStreetMap contributors</a>
+  </div>
+  <div id="roadview-panel" hidden>
+    <div class="rv-bar">
+      <div id="rv-pills" class="rv-pills"></div>
+      <button id="rv-close" class="secondary-btn" type="button">거리뷰 닫기</button>
+    </div>
+    <div class="rv-body">
+      <div id="roadview"></div>
+      <div id="rv-fallback" hidden>이 지점 근처의 카카오 거리뷰를 찾지 못했습니다.</div>
+    </div>
+  </div>
 </section>
 </main>
 <script>
 const form = document.querySelector('form');
 const query = document.querySelector('#q');
-
-const statusLine = document.querySelector('#status');
+const resetButton = document.querySelector('#reset-button');
 const results = document.querySelector('#results');
+const mapBox = document.querySelector('#map');
+const mapStatus = document.querySelector('#map-status');
+const mapSource = document.querySelector('#map-source');
+const rvPanel = document.querySelector('#roadview-panel');
+const rvPills = document.querySelector('#rv-pills');
+const rvClose = document.querySelector('#rv-close');
+const rvBox = document.querySelector('#roadview');
+const rvFallback = document.querySelector('#rv-fallback');
+
 let requestNumber = 0;
+let chatState = null;
+let map = null;
+let roadview = null;
+let roadviewClient = null;
+let routeLines = [];
+let routeMarkers = [];
+
 function add(parent, tag, value) {
   const node = document.createElement(tag);
   node.textContent = value;
   parent.append(node);
   return node;
 }
+
 async function get(url) {
   const response = await fetch(url);
   if (!response.ok) throw new Error('HTTP ' + response.status);
   return response.json();
 }
-let map, marker;
-const mapBox = document.querySelector('#map');
-const mapStatus = document.querySelector('#map-status');
+
+async function postJson(url, payload) {
+  const response = await fetch(url, {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify(payload),
+  });
+  const body = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(body.detail || ('HTTP ' + response.status));
+  return body;
+}
+
+// 카카오맵 + 로드뷰 초기화
 get('/map/config').then(({javascript_key: key}) => {
   if (!key) {
     mapStatus.textContent = '지도는 카카오 JavaScript 키를 설정하면 표시됩니다.';
@@ -70,151 +162,403 @@ get('/map/config').then(({javascript_key: key}) => {
   }
   const script = document.createElement('script');
   script.src = 'https://dapi.kakao.com/v2/maps/sdk.js?autoload=false&appkey=' + encodeURIComponent(key);
-  script.onerror = () => { mapStatus.textContent = '카카오맵을 불러오지 못했습니다. 카카오 콘솔에서 현재 주소의 JavaScript SDK 도메인 등록을 확인해 주세요.'; };
+  script.onerror = () => {
+    mapStatus.textContent = '카카오맵을 불러오지 못했습니다. 도메인 등록을 확인해 주세요.';
+  };
   script.onload = () => {
     if (!window.kakao?.maps?.load) return script.onerror();
     kakao.maps.load(() => {
       mapBox.hidden = false;
-      map = new kakao.maps.Map(mapBox, {center: new kakao.maps.LatLng(37.558, 127), level: 2});
-      mapStatus.textContent = '번호를 누르면 건물 이름을 볼 수 있습니다.';
+      map = new kakao.maps.Map(mapBox, {center: new kakao.maps.LatLng(37.5582, 127.0005), level: 3});
+      roadviewClient = new kakao.maps.RoadviewClient();
+      const aerialToggle = document.querySelector('#map-view-toggle');
+      aerialToggle.hidden = false;
+      aerialToggle.onclick = () => {
+        const aerial = aerialToggle.getAttribute('aria-pressed') !== 'true';
+        map.setMapTypeId(aerial ? kakao.maps.MapTypeId.HYBRID : kakao.maps.MapTypeId.ROADMAP);
+        aerialToggle.setAttribute('aria-pressed', String(aerial));
+      };
+      mapStatus.textContent = '챗봇에 출발지와 목적지를 입력하면 경로와 거리뷰가 자동으로 표시됩니다.';
       get('/campus/pins').then(pins => {
         for (const pin of pins) {
-          if (!pin.latitude || !pin.longitude || !Number.isFinite(+pin.latitude) || !Number.isFinite(+pin.longitude)) continue;
-          const button = document.createElement('button');
-          button.className = 'campus-pin';
-          button.textContent = pin.map_no;
-          button.title = pin.name;
-          button.setAttribute('aria-label', pin.name);
-          button.onclick = () => { mapStatus.textContent = pin.name; };
+          if (!pin.latitude || !pin.longitude) continue;
+          const btn = document.createElement('button');
+          btn.className = 'campus-pin';
+          btn.textContent = pin.map_no;
+          btn.title = pin.name;
+          btn.setAttribute('aria-label', pin.name);
+          btn.onclick = () => {
+            mapStatus.textContent = pin.map_no + ' · ' + pin.name;
+            openRoadviewPoints([{role: '위치', name: pin.name, lat: +pin.latitude, lng: +pin.longitude, label: pin.name + ' 거리뷰'}]);
+          };
           new kakao.maps.CustomOverlay({
-            map, position: new kakao.maps.LatLng(+pin.latitude, +pin.longitude),
-            content: button, clickable: true, yAnchor: 1
+            map,
+            position: new kakao.maps.LatLng(+pin.latitude, +pin.longitude),
+            content: btn,
+            clickable: true,
+            yAnchor: 1,
           });
         }
-      }).catch(() => { mapStatus.textContent = '캠퍼스 번호를 불러오지 못했습니다.'; });
+      }).catch(() => {});
     });
   };
   document.head.append(script);
 }).catch(() => { mapStatus.textContent = '지도 설정을 불러오지 못했습니다.'; });
 
-function card(parent, title, detail, point, startId, mode) {
-  const article = document.createElement('article');
-  add(article, 'h3', title);
-  if (detail) add(article, 'p', detail);
-  const destination = point.building_id || point.id;
-  if (destination) {
-    const origin = document.createElement('select');
-    origin.setAttribute('aria-label', '출발 건물');
-    origin.add(new Option('출발 건물 선택', ''));
-    for (const [id, name] of buildingNames) origin.add(new Option(name, id));
-    origin.value = startId || '';
-    article.append(origin);
-    const button = add(article, 'button', '길찾기');
-    const status = add(article, 'p', '');
-    status.setAttribute('role', 'status');
-    button.onclick = async () => {
-      if (!origin.value) { status.textContent = '출발 건물을 선택해 주세요.'; return; }
-      button.disabled = true;
-      status.textContent = '경로를 찾는 중…';
-      article.querySelector('.route-directions')?.remove();
-      clearRoute();
-      try {
-        const params = new URLSearchParams({start: origin.value, end: destination, mode: mode || 'SHORTEST'});
-        const route = await get('/route/search?' + params);
-        status.textContent = route.message;
-        if (route.paths) showRoute(route, article);
-      } catch {
-        status.textContent = '경로를 불러오지 못했습니다. 다시 시도해 주세요.';
-      } finally {
-        button.disabled = false;
-      }
-    };
-  }
-  parent.append(article);
+function clearRouteVisuals() {
+  mapSource.hidden = true;
+  for (const line of routeLines) line.setMap(null);
+  for (const marker of routeMarkers) marker.setMap(null);
+  routeLines = [];
+  routeMarkers = [];
 }
 
-form.addEventListener('submit', async event => {
-  event.preventDefault();
-  const question = query.value.trim();
-  if (!question) return;
+function addRouteBadge(lat, lng, text, cls) {
+  if (!map || !Number.isFinite(lat) || !Number.isFinite(lng)) return;
+  const tag = document.createElement('div');
+  tag.className = 'route-badge ' + cls;
+  tag.textContent = text;
+  const ov = new kakao.maps.CustomOverlay({
+    map,
+    position: new kakao.maps.LatLng(lat, lng),
+    content: tag,
+    yAnchor: 1.4,
+  });
+  routeMarkers.push(ov);
+}
+
+function showRoadviewAt(lat, lng) {
+  if (!roadviewClient) return;
+  rvFallback.hidden = true;
+  if (!roadview) {
+    roadview = new kakao.maps.Roadview(rvBox);
+  }
+  const pos = new kakao.maps.LatLng(lat, lng);
+  roadviewClient.getNearestPanoId(pos, 100, panoId => {
+    if (!panoId) {
+      rvFallback.hidden = false;
+      return;
+    }
+    rvFallback.hidden = true;
+    roadview.setPanoId(panoId, pos);
+  });
+}
+
+function openRoadviewPoints(points) {
+  if (!roadviewClient || !points?.length) return;
+  rvPanel.hidden = false;
+  if (map) map.relayout();
+  rvPills.replaceChildren();
+  points.forEach((pt, idx) => {
+    const btn = add(rvPills, 'button', pt.label);
+    btn.type = 'button';
+    if (idx === 0) btn.className = 'active';
+    btn.onclick = () => {
+      for (const b of rvPills.querySelectorAll('button')) b.classList.remove('active');
+      btn.classList.add('active');
+      const lat = pt.view_lat ?? pt.lat;
+      const lng = pt.view_lng ?? pt.lng;
+      showRoadviewAt(lat, lng);
+      if (map) map.panTo(new kakao.maps.LatLng(lat, lng));
+    };
+  });
+  rvPills.firstElementChild.click();
+}
+
+rvClose.onclick = () => {
+  rvPanel.hidden = true;
+  if (map) map.relayout();
+};
+
+function renderRouteVisuals(route) {
+  clearRouteVisuals();
+  if (!map) return;
+  const guide = route.campus_guide;
+  const bounds = new kakao.maps.LatLngBounds();
+  const sections = (route.paths || []).filter(points => points.length >= 2);
+  if (sections.length) {
+    const path = sections.map(points => points.map(([lng, lat]) => {
+      const position = new kakao.maps.LatLng(lat, lng);
+      bounds.extend(position);
+      return position;
+    }));
+    const reported = route.reported_route;
+    routeLines.push(new kakao.maps.Polyline({
+      map, path: path.length === 1 ? path[0] : path, strokeWeight: 6,
+      strokeColor: reported ? '#c62e27' : '#1f5bd2', strokeStyle: 'solid', strokeOpacity: 0.94, zIndex: 2,
+    }));
+    const [startLng, startLat] = sections[0][0];
+    const [endLng, endLat] = sections.at(-1).at(-1);
+    const indoor = guide?.using_indoor ? guide.indoor_option : null;
+    const locations = guide?.building_locations || {};
+    const offsets = guide?.access_offsets_m || {};
+    const departure = offsets.start ? '보행선 시작점' : route.start_access === false ? '출발 인근' : '출발';
+    const arrival = offsets.end ? '보행선 종료점' : route.end_access === false ? '도착 인근' : '도착';
+    const startLabel = indoor?.from_label || guide?.start_name || '보행 시작점';
+    const endLabel = indoor?.to_label || guide?.end_name || '보행 끝점';
+
+    if (reported && locations.start) {
+      addRouteBadge(locations.start.lat, locations.start.lng, '출발 건물 · ' + locations.start.name, 'start');
+      bounds.extend(new kakao.maps.LatLng(locations.start.lat, locations.start.lng));
+    } else {
+      addRouteBadge(startLat, startLng, offsets.start ? departure : departure + ' · ' + startLabel, 'start');
+    }
+    addRouteBadge(endLat, endLng, reported ? reported.arrival_access : offsets.end ? arrival : arrival + ' · ' + endLabel, 'end');
+
+    for (const [role, label] of [['start', '출발 건물'], ['end', '도착 건물']]) {
+      const location = locations[role];
+      if (!offsets[role] || !location) continue;
+      addRouteBadge(location.lat, location.lng, label + ' · ' + location.name, role);
+      bounds.extend(new kakao.maps.LatLng(location.lat, location.lng));
+    }
+    if (reported && locations.end) bounds.extend(new kakao.maps.LatLng(locations.end.lat, locations.end.lng));
+
+    map.relayout();
+    map.setBounds(bounds, 56, 56, 56, 56);
+    mapStatus.textContent = (route.source || '도보 경로') + (
+      reported ? ' · 항공뷰 제보 위치' : sections.length > 1 || offsets.start || offsets.end ? ' · 접점 확인 필요' : ''
+    );
+    if (route.attribution) mapSource.hidden = false;
+    return;
+  }
+
+  const locations = Object.entries(guide?.building_locations || {}).filter(([role]) => role === 'start' || route.status !== 'same_building');
+  for (const [role, pt] of locations) {
+    addRouteBadge(pt.lat, pt.lng, '위치 · ' + pt.name, role);
+    bounds.extend(new kakao.maps.LatLng(pt.lat, pt.lng));
+  }
+  if (locations.length === 1) {
+    const [, point] = locations[0];
+    map.setCenter(new kakao.maps.LatLng(point.lat, point.lng));
+    map.setLevel(3);
+  } else if (locations.length > 1) {
+    map.setBounds(bounds, 56, 56, 56, 56);
+  }
+  mapStatus.textContent = ['same_building', 'reference'].includes(route.status)
+    ? '건물 위치 · 실내 연결은 안내 참고' : '지도에 표시할 보행선이 없습니다.';
+}
+
+function renderRouteSteps(parent, route) {
+  const guide = route.campus_guide;
+  if (!guide) return;
+  const indoor = guide.indoor_option;
+  const outdoor = document.createElement('section');
+  outdoor.className = 'route-card outdoor';
+  if (route.status !== 'same_building') {
+    const title = route.reported_route ? '남쪽 교내 동선 · 제보'
+      : route.status === 'ok' ? '선택된 보행 경로'
+      : route.status === 'reference' ? '교내 연결 동선 · 현장 확인 필요' : '보행 경로 조회';
+    add(outdoor, 'h3', title);
+    add(outdoor, 'p', route.message).className = 'route-summary';
+    if (route.reported_route) {
+      add(outdoor, 'p', '항공뷰에 표시된 동선을 옮긴 참고선이에요. 실제 출입문과 층 연결은 확인이 필요해요.').className = 'route-summary';
+    }
+  }
+  for (const step of guide.steps) {
+    if (step.phase === '건물 연결 통로' && !guide.using_indoor) continue;
+    const row = document.createElement('div');
+    row.className = 'route-step';
+    add(row, 'span', step.phase).className = 'step-phase';
+    add(row, 'p', step.text).className = 'step-text';
+    outdoor.append(row);
+  }
+  if (route.attribution) {
+    const source = add(outdoor, 'a', '© OpenStreetMap contributors');
+    source.href = 'https://www.openstreetmap.org/copyright';
+    source.target = '_blank';
+    source.rel = 'noopener noreferrer';
+    source.className = 'route-source';
+  }
+  if (!route.reported_route && guide.roadview_points?.length) {
+    const roadviewButton = add(outdoor, 'button', '주변 거리뷰 보기');
+    roadviewButton.className = 'secondary-btn';
+    roadviewButton.type = 'button';
+    roadviewButton.onclick = () => openRoadviewPoints(guide.roadview_points);
+  }
+
+  if (outdoor.childElementCount) parent.append(outdoor);
+  if (route.reported_route?.indoor_reference) {
+    const reference = route.reported_route.indoor_reference;
+    const card = document.createElement('section');
+    card.className = 'route-card indoor';
+    add(card, 'h3', '건물 연결과 층 이동 참고');
+    add(card, 'p', reference.title).className = 'route-summary';
+    add(card, 'p', reference.text).className = 'route-summary';
+    parent.append(card);
+  }
+  for (const walk of guide.documented_walks || []) {
+    const card = document.createElement('section');
+    card.className = 'route-card indoor';
+    add(card, 'h3', '학교 자료의 이동 안내');
+    add(card, 'p', walk.title).className = 'route-summary';
+    add(card, 'p', walk.text).className = 'route-summary';
+    if (walk.sources?.length) {
+      add(card, 'p', '자료 · ' + walk.sources.map(source => source.title).join(' / ')).className = 'route-summary';
+    }
+    parent.append(card);
+  }
+  if (!indoor || guide.using_indoor) return;
+  const bridge = document.createElement('section');
+  bridge.className = 'route-card indoor';
+  add(bridge, 'h3', indoor.restricted ? '건물 연결 통로 · 출입 제한' : '건물 연결 통로 참고');
+  add(bridge, 'p', indoor.label).className = 'route-summary';
+  const details = document.createElement('ol');
+  for (const direction of indoor.directions) {
+    if (direction !== indoor.label) add(details, 'li', direction);
+  }
+  bridge.append(details);
+  if (indoor.sources?.length) {
+    add(bridge, 'p', '자료 · ' + indoor.sources.map(source => source.title).join(' / ')).className = 'route-summary';
+  }
+  parent.append(bridge);
+}
+
+function showSelectableRoute(parent, route, currentReq) {
+  const options = [route, ...(route.alternatives || [])];
+  const panel = document.createElement('div');
+  const recommendation = route.ai_recommendation;
+  const denyDefault = recommendation?.status === 'used' && !recommendation.chosen;
+  if (recommendation?.status === 'used') {
+    const ai = document.createElement('section');
+    ai.className = 'route-card indoor';
+    add(ai, 'h3', recommendation.chosen ? 'AI 경로 추천' : 'AI 경로 검토');
+    add(ai, 'p', recommendation.reason).className = 'route-summary';
+    for (const evidence of recommendation.evidence || []) {
+      const sources = (evidence.sources || []).map(source => source.title || source.label).filter(Boolean);
+      add(ai, 'p', evidence.title + (sources.length ? ' · ' + sources.join(' / ') : '')).className = 'route-summary';
+    }
+    parent.append(ai);
+  } else if (recommendation?.status === 'unavailable') {
+    add(parent, 'p', 'AI 추천을 불러오지 못했어요. 아래 경로 후보를 확인할 수 있어요.').className = 'bubble';
+  }
+
+  if (options.length === 1 && !denyDefault) {
+    parent.append(panel);
+    renderRouteSteps(panel, route);
+    renderRouteVisuals(route);
+    return;
+  }
+
+  const buttons = document.createElement('div');
+  buttons.className = 'route-options';
+  buttons.setAttribute('role', 'group');
+  buttons.setAttribute('aria-label', '보행 경로 선택');
+  parent.append(buttons, panel);
+  options.forEach((option, index) => {
+    const label = option.source || '조회 결과';
+    const distance = option.distance_m == null ? '' : ' ' + option.distance_m + 'm';
+    const button = add(buttons, 'button', label + distance);
+    button.type = 'button';
+    button.className = 'secondary-btn';
+    button.setAttribute('aria-pressed', String(index === 0 && !denyDefault));
+    button.onclick = () => {
+      if (currentReq !== requestNumber) return;
+      for (const child of buttons.children) child.setAttribute('aria-pressed', String(child === button));
+      panel.replaceChildren();
+      renderRouteSteps(panel, option);
+      renderRouteVisuals(option);
+    };
+  });
+  if (denyDefault) {
+    clearRouteVisuals();
+    if (map) mapStatus.textContent = '비교할 경로를 선택해 주세요.';
+  } else {
+    renderRouteSteps(panel, route);
+    renderRouteVisuals(route);
+  }
+}
+
+async function sendChat(question, selectedId = null, routeToId = null) {
+  const currentReq = ++requestNumber;
+  clearRouteVisuals();
+  if (!rvPanel.hidden) rvClose.onclick();
   add(results, 'p', question).className = 'bubble mine';
   const reply = document.createElement('div');
   results.append(reply);
-  const caption = add(reply, 'p', '찾는 중…');
+  const caption = add(reply, 'p', '경로와 캠퍼스 정보를 찾는 중…');
   caption.className = 'bubble';
   results.scrollTop = results.scrollHeight;
-  query.value = '';
   try {
-    const response = await fetch('/chat/ask', {
-      method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({query: question})
-    });
-    if (!response.ok) throw new Error('search failed');
-    const {facilities, campus_map_cards: cards, message, route, start_id: startId, mode} = await response.json();
-    caption.textContent = message || (facilities.length || cards.length
-      ? '시설 안내를 찾았습니다.' : '등록된 결과를 찾지 못했습니다. 시설 이름이나 서비스 이름으로 다시 물어보세요.');
-    for (const f of facilities) {
-      const location = [f.building_name, f.floor, f.area === 'outdoor' ? '야외' : '', f.location_detail].filter(Boolean);
-      card(reply, f.name, location.join(' · ') + (f.services.length ? '\n' + f.services.join(' · ') : ''), f, startId, mode);
+    const payload = {query: question, state: chatState};
+    if (selectedId) payload.selected_id = selectedId;
+    if (routeToId) payload.route_to_id = routeToId;
+    const data = await postJson('/chat/ask', payload);
+    if (currentReq !== requestNumber) return;
+    chatState = data.state || null;
+    const {facilities = [], campus_map_cards: cards = [], message, route, clarification} = data;
+    caption.textContent = message || '안내를 찾았습니다.';
+
+    if (clarification?.candidates?.length) {
+      const box = document.createElement('div');
+      box.className = 'candidates';
+      for (const candidate of clarification.candidates) {
+        const btn = add(box, 'button', candidate.label);
+        btn.type = 'button';
+        btn.onclick = () => sendChat(candidate.label, candidate.id);
+      }
+      reply.append(box);
     }
-    if (route?.status === 'ok') showRoute(route, reply);
-    if (cards.length && !facilities.length) add(reply, 'h3', '목적지 후보');
-    for (const f of cards) card(reply, f.name, f.category + (f.description ? '\n' + f.description : ''), f, startId, mode);
+
+    if (route) showSelectableRoute(reply, route, currentReq);
+
+    for (const f of facilities) {
+      const article = document.createElement('article');
+      add(article, 'h3', f.name);
+      const loc = [
+        f.building_name,
+        f.floor || (f.area === 'outdoor' ? '옥외' : ''),
+        f.floor && f.area === 'outdoor' ? '야외' : '',
+        f.location_detail,
+      ].filter(Boolean);
+      add(article, 'p', loc.join(' · ') + (f.services?.length ? '\n' + f.services.join(' · ') : ''));
+      if (!route) {
+        const button = add(article, 'button', '길찾기');
+        button.type = 'button';
+        button.className = 'secondary-btn';
+        button.onclick = () => sendChat([f.building_name, f.floor, f.name, '길찾기'].filter(Boolean).join(' '), null, f.id);
+      }
+      reply.append(article);
+    }
+
+    for (const c of cards) {
+      const article = document.createElement('article');
+      add(article, 'h3', c.name);
+      add(article, 'p', [c.category, c.description].filter(Boolean).join('\n'));
+      if (!route && c.id) {
+        const button = add(article, 'button', '길찾기');
+        button.type = 'button';
+        button.className = 'secondary-btn';
+        button.onclick = () => sendChat(c.name + ' 길찾기', null, c.id);
+      }
+      reply.append(article);
+    }
+    results.scrollTop = results.scrollHeight;
   } catch {
-    caption.textContent = '시설 안내를 불러오지 못했습니다. 다시 시도해 주세요.';
+    if (currentReq !== requestNumber) return;
+    caption.textContent = '안내를 불러오지 못했습니다. 다시 시도해 주세요.';
   }
+}
+
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  const question = query.value.trim();
+  if (!question) return;
+  query.value = '';
+  sendChat(question);
 });
-const routeStart = document.querySelector('#route-start');
-const routeEnd = document.querySelector('#route-end');
-const routeStatus = document.querySelector('#route-status');
-const routeButton = document.querySelector('#route-button');
-routeButton.disabled = true;
-const buildingNames = new Map();
-get('/campus/pins').then(items => {
-  for (const item of items) {
-    buildingNames.set(item.id, item.name);
-    routeStart.add(new Option(item.name, item.id));
-    routeEnd.add(new Option(item.name, item.id));
-  }
-  if (items.length > 1) routeEnd.selectedIndex = 1;
-  routeButton.disabled = !items.length;
-}).catch(() => { routeStatus.textContent = '건물 목록을 불러오지 못했습니다.'; });
-routeButton.onclick = async () => {
-  routeButton.disabled = true;
-  routeStatus.textContent = '확인 중…';
-  try {
-    const params = new URLSearchParams({start: routeStart.value, end: routeEnd.value});
-    const route = await get('/route/search?' + params);
-    routeStatus.textContent = route.message;
-    clearRoute();
-    if (route.paths) showRoute(route, routeStatus.parentNode);
-  } catch {
-    routeStatus.textContent = '경로 조회에 실패했습니다.';
-  } finally {
-    routeButton.disabled = false;
-  }
-};
-let routeLines = [];
-function clearRoute() {
-  for (const line of routeLines) line.setMap(null);
-  routeLines = [];
+
+for (const chip of document.querySelectorAll('.quick-chips button')) {
+  chip.onclick = () => sendChat(chip.dataset.q);
 }
-function showRoute(route, parent) {
-  if (parent === routeStatus.parentNode) parent.querySelector('.route-directions')?.remove();
-  const list = document.createElement('ol');
-  list.className = 'route-directions';
-  for (const instruction of route.guidance) add(list, 'li', instruction);
-  parent.append(list);
-  if (!map) return;
-  for (const line of routeLines) line.setMap(null);
-  routeLines = [];
-  const bounds = new kakao.maps.LatLngBounds();
-  for (const points of route.paths) {
-    if (points.length < 2) continue;
-    const path = points.map(([x,y]) => new kakao.maps.LatLng(y,x));
-    for (const point of path) bounds.extend(point);
-    routeLines.push(new kakao.maps.Polyline({map, path, strokeWeight: 6, strokeColor: route.status === 'reference_line' ? '#a95817' : '#235bd2', strokeStyle: route.status === 'reference_line' ? 'shortdash' : 'solid', strokeOpacity: .9}));
-  }
-  if (routeLines.length) map.setBounds(bounds);
-}
+
+resetButton.addEventListener('click', () => {
+  requestNumber++;
+  chatState = null;
+  clearRouteVisuals();
+  rvPanel.hidden = true;
+  if (map) map.relayout();
+  results.replaceChildren();
+  add(results, 'p', '대화를 처음부터 다시 시작할게요. 출발 위치와 목적지를 편하게 적어 주세요.').className = 'bubble';
+});
 </script>
 </html>
