@@ -21,6 +21,32 @@ catalog = read("buildings.json")
 sources = {item["id"]: item for item in read("sources.json")["sources"]}
 snapshot = read("campus_map_snapshot.json")
 videos = read("campus_video_sources.json")
+passages = read("building_passages.json")
+
+
+def floor_guide(start_id, end_id):
+    """영상에서 확인한 건물 간 이동 순서 중 출발→도착 구간을 층 정보와 함께 반환합니다."""
+    best = None
+    for passage in passages["passages"]:
+        points = passage["waypoints"]
+        ids = [point["building_id"] for point in points]
+        if start_id not in ids:
+            continue
+        # 출발 건물에 처음 들어선 지점부터 안내해야 건물 안 층 이동이 빠지지 않습니다.
+        i = ids.index(start_id)
+        j = next((k for k in range(i + 1, len(ids)) if ids[k] == end_id), None)
+        if j is not None and (best is None or j - i < best[2] - best[1]):
+            best = (passage, i, j)
+    if not best:
+        return None
+    passage, i, j = best
+    first = passage["waypoints"][i]
+    return {
+        "title": passage["title"],
+        "steps": [f"{first['place']}에서 출발합니다."]
+                 + [point["text"] for point in passage["waypoints"][i + 1:j + 1]],
+        "note": passages["note"],
+    }
 
 
 def normalize(value):
@@ -191,6 +217,14 @@ def route_search(start: str, end: str, mode: str = "SHORTEST"):
         return {"status": "unknown", "message": "출발지와 목적지 좌표를 확인해 주세요."}
     if origin["id"] == destination["id"]:
         return {"status": "same_building", "message": "출발지와 목적지가 같은 건물입니다."}
+    result = walk_route(origin, destination, mode)
+    guide = floor_guide(origin["id"], destination["id"])
+    if guide:
+        result["floor_guide"] = guide
+    return result
+
+
+def walk_route(origin, destination, mode):
     key = os.getenv("KAKAO_REST_API_KEY", "").strip()
     if not key:
         return {"status": "missing_key", "message": "도보 경로 조회를 위해 .env에 KAKAO_REST_API_KEY를 설정해 주세요."}

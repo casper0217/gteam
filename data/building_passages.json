@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "source_video_id": "youtube-H4RunOoAoYI",
+  "note": "2019년 동국대학교 공식 채널 영상 기준입니다. 현재 통행 가능 여부와 엘리베이터 운영은 확인되지 않았습니다.",
+  "passages": [
+    {
+      "id": "dongdae-ipgu-to-paljeongdo",
+      "title": "오르막 없이 동대입구에서 팔정도까지",
+      "waypoints": [
+        {
+          "building_id": "B33", "place": "문화관 앞 입구", "floor": null, "time": "1:30",
+          "text": "동대입구 방면 입구로 들어와 문화관 쪽으로 쭉 걸어갑니다."
+        },
+        {
+          "building_id": null, "place": "문화관 옆 엘리베이터", "floor": null, "time": "1:33",
+          "text": "문화관을 지나면 오른쪽에 숨어 있는 엘리베이터를 탑니다."
+        },
+        {
+          "building_id": null, "place": "엘리베이터 3층 출구", "floor": "3층", "time": "1:35",
+          "text": "엘리베이터를 3층에서 내립니다. 내리면 사회과학관 앞으로 나옵니다."
+        },
+        {
+          "building_id": "B28", "place": "혜화관 1층 로비", "floor": "1층", "time": "1:39",
+          "text": "사회과학관 바로 앞에 보이는 혜화관으로 들어갑니다. 들어간 곳이 혜화관 1층 로비입니다."
+        },
+        {
+          "building_id": "B28", "place": "혜화관 4층", "floor": "4층", "time": "1:42",
+          "text": "혜화관 1층 로비 안쪽 엘리베이터를 타고 4층으로 올라갑니다."
+        },
+        {
+          "building_id": "B28", "place": "혜화관 4층 구름다리 입구", "floor": "4층", "time": "1:47",
+          "text": "혜화관 4층에서 내려 왼쪽으로 꺾은 뒤 U턴하면 구름다리 입구가 나옵니다."
+        },
+        {
+          "building_id": "B24", "place": "법학관 구름다리 연결층", "floor": null, "time": "1:50",
+          "text": "혜화관 4층과 법학관을 잇는 구름다리를 건너 법학관으로 들어갑니다. 법학관 쪽 층 번호는 영상에 나오지 않습니다."
+        },
+        {
+          "building_id": "B24", "place": "법학관 정문", "floor": null, "time": "1:53",
+          "text": "계단이나 엘리베이터 없이 강의실 복도를 쭉 지나 법학관 정문으로 나갑니다."
+        },
+        {
+          "building_id": null, "place": "팔정도", "floor": "지상", "time": "1:56",
+          "text": "법학관 정문을 나서면 바로 팔정도입니다."
+        }
+      ]
+    },
+    {
+      "id": "chungmuro-to-central-library",
+      "title": "충무로에서 중앙도서관까지",
+      "waypoints": [
+        {
+          "building_id": null, "place": "충무로역 1번 출구", "floor": "지상", "time": "1:59",
+          "text": "충무로역 1번 출구로 나옵니다."
+        },
+        {
+          "building_id": null, "place": "첫 번째 골목", "floor": "지상", "time": "2:02",
+          "text": "첫 번째로 보이는 골목에서 오른쪽으로 꺾습니다."
+        },
+        {
+          "building_id": null, "place": "인도", "floor": "지상", "time": "2:05",
+          "text": "인도를 따라 쭉 직진합니다."
+        },
+        {
+          "building_id": null, "place": "부리또 가게 골목", "floor": "지상", "time": "2:09",
+          "text": "부리또 가게와 카페를 끼고 있는 골목으로 들어갑니다."
+        },
+        {
+          "building_id": "B50", "place": "남산학사(기숙사) 입구", "floor": "지상", "time": "2:15",
+          "text": "길을 따라 남산학사(기숙사) 입구까지 걸어갑니다."
+        },
+        {
+          "building_id": "B50", "place": "남산학사–신공학관 통로", "floor": null, "time": "2:16",
+          "text": "남산학사와 신공학관으로 이어지는 통로로 들어갑니다."
+        },
+        {
+          "building_id": "B51", "place": "신공학관 1층 입구", "floor": "1층", "time": "2:18",
+          "text": "학생식당, 카페, 편의점을 지나 신공학관 입구로 들어갑니다. 엘리베이터 앞 층 표시 기준 1층입니다."
+        },
+        {
+          "building_id": "B51", "place": "신공학관 9층", "floor": "9층", "time": "2:27",
+          "text": "신공학관 엘리베이터를 타고 9층까지 올라갑니다."
+        },
+        {
+          "building_id": "B51", "place": "신공학관 9층 정문", "floor": "9층", "time": "2:31",
+          "text": "9층에서 엘리베이터를 내리면 바로 보이는 신공학관 정문으로 나갑니다. 9층 정문이 바깥과 바로 이어집니다."
+        },
+        {
+          "building_id": "B46", "place": "중앙도서관", "floor": null, "time": "2:33",
+          "text": "신공학관 정문으로 나가면 중앙도서관에 도착합니다."
+        }
+      ]
+    },
+    {
+      "id": "munhwa-to-hakrim",
+      "title": "문화관에서 학림관까지",
+      "waypoints": [
+        {
+          "building_id": "B33", "place": "문화관", "floor": "지상", "time": "2:37",
+          "text": "문화관 앞에서 출발합니다."
+        },
+        {
+          "building_id": "B60", "place": "혜화문(중문)", "floor": "지상", "time": "2:39",
+          "text": "혜화문(중문)을 지나 바깥 길을 따라 쭉 걸어갑니다."
+        },
+        {
+          "building_id": null, "place": "앰배서더 호텔 앞 골목", "floor": "지상", "time": "2:45",
+          "text": "앰배서더 호텔이 보이면 골목으로 꺾어 들어갑니다."
+        },
+        {
+          "building_id": null, "place": "주차장 오른편 샛길", "floor": "지상", "time": "2:51",
+          "text": "주차장 오른편의 샛길로 들어갑니다."
+        },
+        {
+          "building_id": null, "place": "오르막길", "floor": "지상", "time": "2:57",
+          "text": "약간의 오르막길을 오른 뒤 골목길을 따라 나갑니다."
+        },
+        {
+          "building_id": null, "place": "전산원 쪽 계단", "floor": "지상", "time": "3:02",
+          "text": "전산원과 통하는 계단이 보이면 계단을 끝까지 올라갑니다."
+        },
+        {
+          "building_id": "B29", "place": "학림관", "floor": null, "time": "3:09",
+          "text": "계단을 오르면 학림관에 도착합니다. 영상 기준 문화관에서 약 5분 걸립니다."
+        }
+      ]
+    }
+  ]
+}
