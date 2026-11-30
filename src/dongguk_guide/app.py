@@ -2,11 +2,13 @@ import json
 import math
 import os
 import re
+import sqlite3
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import closing
 from pathlib import Path
 from typing import Any
-from urllib.parse import urlencode, urlsplit
-from urllib.request import Request, urlopen
+from urllib.parse import urlsplit
+from uuid import UUID
 
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.responses import HTMLResponse
@@ -15,7 +17,8 @@ from pydantic import BaseModel, Field
 from . import route_advisor
 from .campus_courses import reference_courses
 from .graph import find_shortest_route
-from .osm_walk import CampusWalkNetwork
+from .osm_walk import CampusWalkNetwork, distance_m
+from .unified_graph import UnifiedCampusGraph
 
 DATA = Path(__file__).resolve().parents[2] / "data"
 app = FastAPI(title="동국길잡이")
@@ -34,6 +37,16 @@ osm_network = CampusWalkNetwork(osm_data) if osm_data else None
 access_survey = read("campus_access_survey.json")
 corridor_survey = read("campus_corridor_survey.json")
 indoor_access_data = read("indoor_access.json")
+pedestrian_bridges_data = (
+    read("campus_pedestrian_bridges.json")
+    if (DATA / "campus_pedestrian_bridges.json").exists()
+    else None
+)
+unified_graph = (
+    UnifiedCampusGraph(snapshot, osm_data, indoor_access_data, access_survey, pedestrian_bridges_data)
+    if osm_data
+    else None
+)
 building_route_data = read("campus_building_routes.json")
 campus_intel = read("campus_intelligence.json")
 access_by_building = {row["building_id"]: row for row in access_survey["records"]}
@@ -47,6 +60,7 @@ VALID_ROUTE_MODES = {"SHORTEST", "ACCESSIBLE", "BROAD_FIRST", "CAMPUS"}
 CAMPUS_MODE_TERMS = ("교내길", "교내보행", "교내통로", "정각교로", "구름다리로", "연결통로로")
 RESET_PHRASES = {"다시시작", "초기화", "처음부터", "리셋"}
 ROUTE_KEYWORDS = ("가는길", "길찾기", "어떻게가", "경로", "길알려", "가고싶", "가려고", "까지가", "가려면")
+INDOOR_ROUTE_TERMS = ("실내위주로", "비피해서", "비안맞고")
 NEAREST_KEYWORDS = ("가까운", "가장가까이", "제일가까운")
 CORRECTION_PREFIXES = ("아니", "아니요", "아니오", "출발지", "출발은", "출발건물")
 
@@ -269,6 +283,9 @@ class Question(BaseModel):
     state: ChatState | None = None
     selected_id: str | None = None
     route_to_id: str | None = Field(default=None, max_length=100)
+    latitude: float | None = Field(default=None, ge=37.54, le=37.58)
+    longitude: float | None = Field(default=None, ge=126.98, le=127.02)
+    prompt_floor_if_unknown: bool = False
 
 
 class RouteRequest(BaseModel):
@@ -304,7 +321,7 @@ def _validate_state(raw: ChatState | None) -> ChatState:
     )
     fac_id = raw.facility_id if raw.facility_id in FACILITIES_BY_ID else None
     candidates = [cid for cid in raw.candidate_ids if cid in known_places]
-    pending = raw.pending_slot if raw.pending_slot in {"place_candidate", "current_building_id", None} else None
+    pending = raw.pending_slot if raw.pending_slot in {"place_candidate", "current_building_id", "start_floor", None} else None
     if pending == "place_candidate" and not candidates:
         pending = None
     intent = raw.intent if raw.intent in {"facility_lookup", "route_search", "nearest_facility", None} else None
@@ -805,8 +822,8 @@ def _enrich_route_with_campus_intel(
             "distance_m": indoor["distance_m"], "guidance": [],
             "message": f"{indoor['label']} · {indoor['distance_m']:g}m",
         }
-    if route.get("status") in {"route_unavailable", "provider_error"} and (indoor or documented_walks):
-        route = {**route, "message": "지도 경로를 조회하지 못했어요. 아래 학교 자료에서 연결 통로와 이동 동선을 확인할 수 있어요."}
+    if route.get("status") == "route_unavailable" and (indoor or documented_walks):
+        route = {**route, "message": route["message"] + " 아래에 학교 자료의 연결 동선을 정리했어요."}
     has_outdoor_route = route.get("status") == "ok" and not using_indoor and not reported
     if reported:
         if start_floor:
@@ -897,6 +914,28 @@ def _enrich_route_with_campus_intel(
             meters = round(_distance_m(location["lat"], location["lng"], point[1], point[0]))
             if meters >= 30:
                 access_offsets[role] = meters
+    missing_access = [
+        building_locations[role]["name"] for role in ("start", "end")
+        if role in building_locations and route.get(f"{role}_access") is False
+    ]
+    if route.get("status") == "route_unavailable" and mode != "ACCESSIBLE":
+        steps.insert(0, {"phase": "동선 조사", "text": (
+            "인도·계단·연결 통로가 양쪽 출입구까지 이어지는지 확인이 필요해요."
+        )})
+    for role, intel in (("start", start_intel), ("end", end_intel)):
+        if not intel or (route.get(f"{role}_access") is not False and route.get("status") != "route_unavailable"):
+            continue
+        survey = access_by_building.get(intel["id"]) or {}
+        observation = survey.get("approach_observation")
+        if observation:
+            date = survey.get("capture_month_as_displayed")
+            label = f"{intel['name']} 거리뷰" + (f" ({date} 촬영)" if date else "")
+            notes = survey.get("access_notes")
+            steps.append({"phase": "출입구 주변 조사", "text": f"{label} · {observation}" + (f" {notes}" if notes else "")})
+    if missing_access:
+        steps.insert(0, {"phase": "출입구 연결 확인", "text": (
+            f"{'·'.join(missing_access)}에서 표시된 보행선까지 이어지는 출입구와 실제 연결로가 필요해요."
+        )})
     if access_offsets:
         parts = []
         for role, meters in access_offsets.items():
@@ -904,7 +943,16 @@ def _enrich_route_with_campus_intel(
             parts.append(f"{building_locations[role]['name']}의 지도 위치와 보행선 {label}점이 약 {meters}m 떨어져 있어요.")
         steps.insert(0, {"phase": "출입구 접근 확인", "text": " ".join(parts) + " 건물과 보행선 사이 연결은 확인 필요."})
     roadview_points = []
-    if s_pt:
+    if reported and path_sections:
+        checkpoints = [(f"구간 {index + 1} 시작", section[0]) for index, section in enumerate(path_sections)]
+        arrival = reported.get("arrival_reference")
+        if arrival:
+            checkpoints.append(("상록원 임시 도착점", arrival))
+        roadview_points = [
+            _route_roadview_point("조사 지점", label, point[1], point[0], label + " 주변 거리뷰", None)
+            for label, point in checkpoints
+        ]
+    if s_pt and not reported:
         roadview_points.append(_route_roadview_point(
             "출발", start_name, s_pt[0], s_pt[1], f"출발 · {start_name} ({s_pt[2]})", start_intel,
         ))
@@ -913,7 +961,7 @@ def _enrich_route_with_campus_intel(
             "주변", lm["name"], lm["latitude"], lm["longitude"], f"주변 · {lm['name']}",
             intel_by_id.get(lm["id"]),
         ))
-    if e_pt and (route.get("status") != "same_building" or not s_pt):
+    if e_pt and not reported and (route.get("status") != "same_building" or not s_pt):
         roadview_points.append(_route_roadview_point(
             "도착", end_name, e_pt[0], e_pt[1], f"도착 · {end_name} ({e_pt[2]})", end_intel,
         ))
@@ -950,20 +998,22 @@ def _reported_campus_route(
         if (reported["from_building_id"], reported["to_building_id"]) != (start_pin["id"], end_pin["id"]):
             continue
         geometry = reported["geometry"]
-        path = geometry.get("coordinates")
-        if geometry.get("type") != "LineString" or not _valid_line(path):
+        coordinates = geometry.get("coordinates")
+        paths = coordinates if geometry.get("type") == "MultiLineString" else [coordinates]
+        if not paths or not all(_valid_line(path) for path in paths):
             continue
         target = end_pin["name"] if not destination else f"{end_pin['name']} {destination['floor']} {destination['name']}"
         return {
-            "status": "ok", "source": reported["name"], "building_ids": [start, end], "edge_ids": [],
-            "distance_m": None, "geometry": geometry, "paths": [path], "guidance": [],
+            "status": "reference", "source": reported["name"], "building_ids": [start, end], "edge_ids": [],
+            "distance_m": None, "geometry": geometry, "paths": paths, "guidance": [],
             "destination": destination, "data_version": catalog["data_version"],
-            "message": f"{start_pin['name']} → {target} · 항공뷰 제보 경로",
+            "message": f"{start_pin['name']} → {target} · 항공뷰·공개 보행망 접근 참고",
             "reported_route": {
                 **{key: reported[key] for key in (
                     "id", "status", "depart_access", "arrival_access", "geometry_method", "field_verified",
                     "step_free", "stages", "indoor_reference", "usage_report",
                 )},
+                "arrival_reference": reported.get("arrival_reference"),
                 "sources": [building_route_data["sources"][key] for key in reported["source_refs"]],
             },
         }
@@ -981,20 +1031,20 @@ def _route_with_campus_guide(
     strict_errors: bool = False,
     prefer_reported: bool = True,
 ) -> dict[str, Any]:
-    route = _compute_route(start, end, facility_id=facility_id, mode=mode, strict_errors=strict_errors)
+    floor_options = {"start_floor": _extract_floor(start_floor or ""), "end_floor": _extract_floor(end_floor or "")}
+    route = _compute_route(
+        start, end, facility_id=facility_id, mode=mode, strict_errors=strict_errors, **floor_options,
+    )
     if route["status"] in {"unknown", "invalid_mode"}:
         return route
-    floor_options = {"start_floor": _extract_floor(start_floor or ""), "end_floor": _extract_floor(end_floor or "")}
     alternatives = list(route.get("alternatives", ()))
     route = {key: value for key, value in route.items() if key != "alternatives"}
     if prefer_reported and mode in {"SHORTEST", "CAMPUS"}:
         reported = _reported_campus_route(start, end, route.get("destination"))
         if reported:
-            if route["status"] == "ok":
-                alternatives.insert(0, route)
-            route = reported
+            alternatives.append(reported)
     endpoints = [_building_name(start), _building_name(end)]
-    if mode == "SHORTEST" and facility_id is None and set(endpoints) == {"혜화관", "만해관"}:
+    if not route.get("edge_ids") and mode == "SHORTEST" and facility_id is None and set(endpoints) == {"혜화관", "만해관"}:
         hyehwa_index = endpoints.index("혜화관")
         floors = (floor_options["start_floor"], floor_options["end_floor"])
         if floors[hyehwa_index] == "4층" and not floors[1 - hyehwa_index]:
@@ -1010,7 +1060,86 @@ def _route_with_campus_guide(
         _enrich_route_with_campus_intel(alt, start, end, mode=mode, **floor_options, allow_indoor_switch=False)
         for alt in alternatives
     ]
+    if primary["status"] != "same_building" and mode != "ACCESSIBLE":
+        guide = primary["campus_guide"]
+        for course in reference_courses(indoor_access_data, guide["start_name"], guide["end_name"]):
+            paths = [item["path"] for item in course["evidence"] if _valid_line(item.get("path"))]
+            if not paths and len(course["evidence"]) == 1 and (guide.get("indoor_shortcut") or {}).get("id") == course["evidence"][0]["id"]:
+                continue
+            note = " · 통로 개방과 건물 내 층 이동 확인 필요"
+            if len(course["evidence"]) == 1 and paths:
+                note = " · 저장된 통로 위치, 현재 개방 여부 확인 필요"
+            primary["alternatives"].append({
+                "status": "reference", "source": "교내 연결 동선 참고",
+                "message": course["title"] + note,
+                "distance_m": None, "paths": paths, "guidance": [], "geometry": _route_geometry(paths),
+                "destination": primary.get("destination"), "course_evidence": course["evidence"],
+                "campus_guide": {
+                    **guide,
+                    "steps": [
+                        *course["steps"],
+                        *(step for step in guide["steps"] if step["phase"] == "건물 연결 통로"),
+                    ],
+                },
+            })
+    if mode != "ACCESSIBLE" and primary["status"] == "route_unavailable":
+        candidates = primary.pop("alternatives")
+        partial = next((candidate for candidate in candidates if candidate["paths"]), None)
+        if partial is not None:
+            merged = {**partial, "alternatives": [candidate for candidate in candidates if candidate is not partial]}
+            if primary.get("unified_route"):
+                merged["unified_route"] = primary["unified_route"]
+            return merged
+        locations = primary["campus_guide"]["building_locations"]
+        if osm_network and {"start", "end"} <= locations.keys() and start != end:
+            origin, target = locations["start"], locations["end"]
+            start_pin = SNAPSHOT_BY_ID.get(start) or SNAPSHOT_BY_NAME.get(origin["name"])
+            end_pin = SNAPSHOT_BY_ID.get(end) or SNAPSHOT_BY_NAME.get(target["name"])
+            if start_pin and end_pin:
+                paths = osm_network.partial_paths(
+                    start_pin["id"], end_pin["id"], (origin["lng"], origin["lat"]), (target["lng"], target["lat"]),
+                )
+                if paths:
+                    primary.update(
+                        status="reference", source="공개 보행망 일부 구간", paths=paths, geometry=_route_geometry(paths),
+                        message=f"{origin['name']} → {target['name']} · 확인된 보행 구간만 표시했어요. 끊긴 구간은 현장 확인이 필요해요.",
+                        attribution={"label": osm_data["attribution"], "url": osm_data["source_url"]},
+                    )
+        primary["alternatives"] = candidates
     return primary
+
+
+def _unified_chat_text(unified: dict[str, Any] | None, start_id: str, end_id: str) -> str | None:
+    """통합 보행 그래프 결과를 챗봇 말풍선용으로 간결하게 요약합니다."""
+    if not unified or unified.get("status") != "continuous" or not unified.get("directions"):
+        return None
+    start_floor = unified.get("start_floor")
+    end_floor = unified.get("end_floor")
+    head = (
+        f"{_building_name(start_id)}{' ' + start_floor if start_floor and start_floor != '야외' else ''} → "
+        f"{_building_name(end_id)}{' ' + end_floor if end_floor and end_floor != '야외' else ''} · "
+        f"약 {unified['distance_m']}m · 도보 약 {unified['walk_minutes']}분"
+    )
+    highlights: list[str] = []
+    for step in unified["directions"]:
+        kind = step["kind"]
+        if kind == "elevator":
+            highlights.append("승강기 이동")
+        elif kind in {"skybridge", "indoor_passage"}:
+            short = step["text"].split(" · ")[0]
+            highlights.append(short)
+        elif kind == "outdoor_stairs":
+            highlights.append("야외 계단")
+        elif kind == "campus_road":
+            highlights.append(f"교내 도로 {step['distance_m']}m")
+    # 중복 제거하되 순서 유지
+    highlights = list(dict.fromkeys(highlights))
+    lines = [head]
+    if highlights:
+        lines.append("주요 구간 · " + " → ".join(highlights[:5]))
+    if unified.get("caveats"):
+        lines.append(f"참고 · 확인 필요 {len(unified['caveats'])}건 (아래 상세 카드 참고)")
+    return "\n".join(lines)
 
 
 def _execute_route_for_chat(state: ChatState) -> dict[str, Any]:
@@ -1026,6 +1155,11 @@ def _execute_route_for_chat(state: ChatState) -> dict[str, Any]:
     )
     fac_list = [dict(FACILITIES_BY_ID[state.facility_id])] if state.facility_id else []
     message = enriched_route["message"]
+    unified_text = _unified_chat_text(
+        enriched_route.get("unified_route"), state.current_building_id, state.destination_building_id,
+    )
+    if unified_text:
+        message = unified_text
     return chat_response(
         message,
         state=state,
@@ -1138,6 +1272,115 @@ def campus_corridor_survey(building_id: str | None = None):
         corridor for corridor in corridor_survey["corridors"]
         if row["building_id"] in corridor["building_ids"]
     ]}
+
+
+class SurveyPoint(BaseModel):
+    id: UUID
+    latitude: float = Field(ge=-90, le=90)
+    longitude: float = Field(ge=-180, le=180)
+    memo: str = Field(min_length=1, max_length=500)
+    path: list[tuple[float, float]] | None = Field(default=None, min_length=2, max_length=200)
+
+
+def survey_points_db() -> sqlite3.Connection:
+    connection = sqlite3.connect(DATA / "campus_survey_points.sqlite3")
+    connection.row_factory = sqlite3.Row
+    connection.execute("""
+        CREATE TABLE IF NOT EXISTS survey_points (
+            id TEXT NOT NULL UNIQUE,
+            latitude REAL NOT NULL,
+            longitude REAL NOT NULL,
+            memo TEXT NOT NULL
+        )
+    """)
+    connection.execute("""
+        CREATE TABLE IF NOT EXISTS survey_lines (
+            point_id TEXT PRIMARY KEY,
+            path TEXT NOT NULL
+        )
+    """)
+    return connection
+
+
+SURVEY_POINT_QUERY = """
+    SELECT p.id, p.latitude, p.longitude, p.memo, l.path
+    FROM survey_points p LEFT JOIN survey_lines l ON l.point_id = p.id
+"""
+
+
+def survey_point_record(row: sqlite3.Row) -> dict[str, Any]:
+    record = dict(row)
+    path = record.pop("path")
+    if path:
+        record["path"] = json.loads(path)
+    return record
+
+
+def _load_user_survey_points() -> list[dict[str, Any]]:
+    merged: dict[str, dict[str, Any]] = {}
+    json_path = DATA / "campus_user_paths.json"
+    if json_path.exists():
+        data = json.loads(json_path.read_text(encoding="utf-8"))
+        for rec in data.get("records", []):
+            merged[str(rec["id"])] = rec
+    db_path = DATA / "campus_survey_points.sqlite3"
+    if db_path.exists():
+        with closing(survey_points_db()) as connection:
+            for row in connection.execute(SURVEY_POINT_QUERY + " ORDER BY p.rowid"):
+                rec = survey_point_record(row)
+                merged[str(rec["id"])] = rec
+    return list(merged.values())
+
+
+def _reload_unified_graph() -> None:
+    global unified_graph
+    if not osm_data:
+        return
+    unified_graph = UnifiedCampusGraph(
+        snapshot,
+        osm_data,
+        indoor_access_data,
+        access_survey,
+        pedestrian_bridges_data,
+        user_survey_points=_load_user_survey_points(),
+    )
+
+
+_reload_unified_graph()
+
+
+@app.get("/campus/survey-points")
+def list_survey_points():
+    with closing(survey_points_db()) as connection:
+        return [survey_point_record(row) for row in connection.execute(SURVEY_POINT_QUERY + " ORDER BY p.rowid")]
+
+
+@app.post("/campus/survey-points")
+def save_survey_point(point: SurveyPoint):
+    memo = point.memo.strip()
+    if not memo:
+        raise HTTPException(status_code=422, detail="지점 메모를 입력해 주세요.")
+    if point.path is not None and (
+        not _valid_line(point.path) or point.path[0] != (point.longitude, point.latitude)
+    ):
+        raise HTTPException(status_code=422, detail="통로의 시작점과 끝점을 지도에서 지정해 주세요.")
+    with closing(survey_points_db()) as connection, connection:
+        connection.execute("""
+            INSERT INTO survey_points (id, latitude, longitude, memo) VALUES (?, ?, ?, ?)
+            ON CONFLICT(id) DO UPDATE SET memo = excluded.memo
+        """, (str(point.id), point.latitude, point.longitude, memo))
+        if point.path is not None:
+            connection.execute("""
+                INSERT INTO survey_lines (point_id, path)
+                SELECT id, ? FROM survey_points
+                WHERE id = ? AND longitude = ? AND latitude = ?
+                ON CONFLICT(point_id) DO NOTHING
+            """, (json.dumps(point.path), str(point.id), point.longitude, point.latitude))
+        saved = connection.execute(
+            SURVEY_POINT_QUERY + " WHERE p.id = ?", (str(point.id),),
+        ).fetchone()
+    _reload_unified_graph()
+    return survey_point_record(saved)
 
 
 @app.get("/campus/access-survey")
@@ -1337,12 +1580,51 @@ def _facility_term(text: str, building: dict[str, Any] | None) -> str | None:
     return min(matches, key=lambda term: (-len(normalize(term)), term), default=None)
 
 
-def _begin_route(state: ChatState, destination_id: str, facility_id: str | None = None) -> dict[str, Any]:
+def _nearest_building_from_coords(latitude: float, longitude: float, max_distance_m: float = 120.0) -> str | None:
+    if not unified_graph:
+        return None
+    best: tuple[float, str] | None = None
+    for bid, info in unified_graph.buildings.items():
+        d = distance_m((longitude, latitude), info["point"])
+        if d <= max_distance_m and (best is None or d < best[0]):
+            best = (d, bid)
+    return _canonical_building_id(best[1]) if best else None
+
+
+def _building_floors(building_id: str) -> list[str]:
+    if not unified_graph:
+        return []
+    pin = SNAPSHOT_BY_ID.get(building_id) or SNAPSHOT_BY_NAME.get(_building_name(building_id))
+    bid = pin["id"] if pin else building_id
+    info = unified_graph.buildings.get(bid)
+    return list(info["floors"]) if info else []
+
+
+def _begin_route(
+    state: ChatState,
+    destination_id: str,
+    facility_id: str | None = None,
+    *,
+    prompt_floor_if_unknown: bool = False,
+) -> dict[str, Any]:
     state.intent = "route_search"
     state.destination_building_id = _canonical_building_id(destination_id)
     state.facility_id = facility_id
     state.candidate_ids = []
     if state.current_building_id:
+        if prompt_floor_if_unknown and not state.start_floor:
+            floors = _building_floors(state.current_building_id)
+            if len(floors) > 1:
+                state.pending_slot = "start_floor"
+                return chat_response(
+                    f"현재 {_building_name(state.current_building_id)} 몇 층에 계신가요?",
+                    state=state, intent="route_search",
+                    clarification={
+                        "slot": "start_floor",
+                        "candidates": [{"id": fl, "label": fl} for fl in floors],
+                    },
+                    mode=state.route_mode,
+                )
         state.pending_slot = None
         return _execute_route_for_chat(state)
     state.pending_slot = "current_building_id"
@@ -1364,6 +1646,23 @@ def _ask_local(question: Question):
             state=ChatState(),
         )
 
+    gps_origin_used = False
+    if question.latitude is not None and question.longitude is not None and not state.current_building_id:
+        gps_bid = _nearest_building_from_coords(question.latitude, question.longitude)
+        if gps_bid:
+            state.current_building_id = gps_bid
+            gps_origin_used = True
+
+    if state.pending_slot == "start_floor" and state.current_building_id:
+        picked_floor = _extract_floor(question.selected_id or "") or _extract_floor(phrase)
+        if picked_floor:
+            state.start_floor = picked_floor
+            state.pending_slot = None
+            if state.destination_building_id:
+                return _execute_route_for_chat(state)
+
+    ask_floor = question.prompt_floor_if_unknown or gps_origin_used
+
     if question.route_to_id:
         place_id = question.route_to_id
         facility = FACILITIES_BY_ID.get(place_id)
@@ -1383,7 +1682,10 @@ def _ask_local(question: Question):
     start_floor = _extract_floor(start_text)
     target_floor = _extract_floor(target_text)
     target_is_building = _building_only(target_text, target)
-    is_route = any(word in phrase for word in ROUTE_KEYWORDS) or bool(start and target_is_building)
+    indoor_requested = bool((start or state.current_building_id) and target and any(
+        word in target_text for word in INDOOR_ROUTE_TERMS
+    ))
+    is_route = any(word in phrase for word in ROUTE_KEYWORDS) or bool(start and target_is_building) or indoor_requested
     is_nearest = any(word in phrase for word in NEAREST_KEYWORDS)
     stair_free_asked = any(term in phrase for term in ("계단없이", "계단피", "무계단", "휠체어"))
     mode = "SHORTEST"
@@ -1471,7 +1773,7 @@ def _ask_local(question: Question):
 
     facility_text = target_text
     if is_route:
-        for word in (*ROUTE_KEYWORDS, *CAMPUS_MODE_TERMS):
+        for word in (*ROUTE_KEYWORDS, *CAMPUS_MODE_TERMS, *INDOOR_ROUTE_TERMS):
             facility_text = facility_text.replace(word, "")
     term = None if target_is_building else _facility_term(facility_text, target)
     target_id = _canonical_building_id(target["id"]) if target else None
@@ -1482,16 +1784,16 @@ def _ask_local(question: Question):
     if default_meal_id and meal_requested and (is_route or (origin_id and not facility_information)):
         is_route = True
         if not target_floor and (term is None or normalize(term) in {"식당", "교내식당", "상록원식당"}):
-            return _begin_route(new_state, target_id, default_meal_id)
+            return _begin_route(new_state, target_id, default_meal_id, prompt_floor_if_unknown=ask_floor)
 
     if is_route and target_id and (not term or target_is_building):
         new_state.end_floor = target_floor
-        return _begin_route(new_state, target_id)
+        return _begin_route(new_state, target_id, prompt_floor_if_unknown=ask_floor)
 
     if is_route and target_id and term:
         facilities = search(term, building_id=target_id, floor=target_floor)["facilities"]
         if len(facilities) == 1:
-            return _begin_route(new_state, target_id, facilities[0]["id"])
+            return _begin_route(new_state, target_id, facilities[0]["id"], prompt_floor_if_unknown=ask_floor)
         if facilities:
             new_state.intent = "route_search"
             new_state.pending_slot = "place_candidate"
@@ -1615,24 +1917,6 @@ def _add_ai_route_recommendation(question: str, response: dict[str, Any]) -> Non
         return
 
     routes = [{key: value for key, value in selected.items() if key != "alternatives"}, *selected["alternatives"]]
-    mapped_connections = {
-        option["campus_guide"]["indoor_shortcut"].get("id")
-        for option in routes if option.get("campus_guide", {}).get("using_indoor")
-        and option["campus_guide"].get("indoor_shortcut")
-    }
-    for course in reference_courses(indoor_access_data, start, end):
-        if len(course["evidence"]) == 1 and course["evidence"][0]["id"] in mapped_connections:
-            continue
-        routes.append({
-            "status": "reference", "source": "교내 연결 동선 참고",
-            "message": course["title"] + " · 통로 개방과 건물 내 층 이동 확인 필요",
-            "distance_m": None, "paths": [], "guidance": [], "geometry": None,
-            "destination": selected.get("destination"), "course_evidence": course["evidence"],
-            "campus_guide": {
-                "start_name": start, "end_name": end, "building_locations": guide.get("building_locations", {}),
-                "steps": course["steps"],
-            },
-        })
 
     candidates = {
         f"route-{i}": option for i, option in enumerate(routes, 1)
@@ -1734,6 +2018,8 @@ def _compute_route(
     facility_id: str | None = None,
     mode: str = "SHORTEST",
     strict_errors: bool = False,
+    start_floor: str | None = None,
+    end_floor: str | None = None,
 ) -> dict[str, Any]:
     if mode not in VALID_ROUTE_MODES:
         if strict_errors:
@@ -1789,8 +2075,15 @@ def _compute_route(
         else:
             destination_info = _facility_summary(fac)
 
-    # 1. Same building check
+    if destination_info and not end_floor:
+        end_floor = _extract_floor(destination_info["floor"] or "")
+    campus_result = _campus_route(
+        start_canon, end_canon, destination_info, start_floor=start_floor, end_floor=end_floor,
+        step_free=mode == "ACCESSIBLE",
+    )
     if start_canon == end_canon:
+        if campus_result:
+            return campus_result
         suffix = (
             f" {destination_info['name']}은(는) {destination_info['floor'] or '옥외'}에 있어요."
             if destination_info
@@ -1809,39 +2102,56 @@ def _compute_route(
             "message": f"출발지와 목적지가 같은 건물({_building_name(start_canon)})입니다.{suffix}",
         }
 
-    campus_result = _campus_route(start_canon, end_canon, destination_info) if mode in {"SHORTEST", "CAMPUS"} else None
-    osm_result = _osm_campus_route(start, end, destination_info) if mode in {"SHORTEST", "CAMPUS"} else None
-    provider_mode = "SHORTEST" if mode == "CAMPUS" else mode
+    unified_info = None
+    if unified_graph:
+        start_pin = SNAPSHOT_BY_ID.get(start_canon) or SNAPSHOT_BY_NAME.get(_building_name(start_canon))
+        end_pin = SNAPSHOT_BY_ID.get(end_canon) or SNAPSHOT_BY_NAME.get(_building_name(end_canon))
+        if start_pin and end_pin:
+            unified_info = unified_graph.find_route(
+                start_pin["id"],
+                end_pin["id"],
+                start_floor=start_floor,
+                end_floor=end_floor,
+                step_free=mode == "ACCESSIBLE",
+                include_documented_indoor=True,
+                allow_road_fallback=True,
+            )
 
-    # 3. Try external walking route providers (TMAP pedestrian for ACCESSIBLE / fallback, Kakao walk)
-    if mode == "ACCESSIBLE" and os.getenv("TMAP_APP_KEY", "").strip():
-        tmap = tmap_route(start, end, mode, destination_info=destination_info)
-        if tmap["status"] == "ok":
-            return tmap
+    candidates = []
+    if mode != "ACCESSIBLE":
+        candidates = [
+            route for route in (
+                _campus_route(start_canon, end_canon, destination_info),
+                _osm_campus_route(start_canon, end_canon, destination_info),
+            ) if route
+        ]
+    if candidates:
+        result = {**candidates[0], "alternatives": candidates[1:]}
+        if unified_info:
+            result["unified_route"] = unified_info
+        return result
 
-    kakao = kakao_route(start, end, provider_mode, destination_info=destination_info)
+    message = (
+        "출입구부터 도착지까지 확인된 무계단 경로가 아직 없어요."
+        if mode == "ACCESSIBLE"
+        else f"{_building_name(start_canon)}에서 {_building_name(end_canon)}까지 이어지는 인도·계단·교내 통로를 아직 확보하지 못했어요."
+    )
+    result = {
+        "status": "route_unavailable", "building_ids": [start_canon, end_canon],
+        "edge_ids": [], "distance_m": None, "geometry": None, "paths": [],
+        "guidance": [], "destination": destination_info, "data_version": catalog["data_version"],
+        "message": message,
+    }
+    if unified_info:
+        result["unified_route"] = unified_info
+    return result
 
-    if kakao["status"] != "ok" and os.getenv("TMAP_APP_KEY", "").strip():
-        tmap = tmap_route(start, end, provider_mode, destination_info=destination_info)
-        if tmap["status"] == "ok":
-            kakao = tmap
 
-    selected = kakao
-    if campus_result and (
-        mode == "CAMPUS" or kakao["status"] != "ok" or kakao["distance_m"] is None
-        or campus_result["distance_m"] <= kakao["distance_m"]
-    ):
-        selected = campus_result
-    if osm_result and selected is not campus_result:
-        if mode == "CAMPUS":
-            selected = osm_result
-        elif osm_result["mapped_access"] and kakao["status"] != "ok":
-            selected = osm_result
-    alternatives = [
-        candidate for candidate in (campus_result, osm_result, kakao)
-        if candidate and candidate is not selected and candidate["status"] == "ok"
-    ]
-    return {**selected, "alternatives": alternatives} if alternatives else selected
+@app.get("/campus/coverage")
+def campus_coverage(include_documented_indoor: bool = False):
+    if not unified_graph:
+        raise HTTPException(status_code=503, detail="보행망 데이터가 로드되지 않았습니다.")
+    return unified_graph.audit_coverage(include_documented_indoor=include_documented_indoor)
 
 
 def _osm_campus_route(start: str, end: str, destination: dict[str, Any] | None) -> dict[str, Any] | None:
@@ -1884,50 +2194,82 @@ def _campus_route(
     start: str,
     end: str,
     destination: dict[str, Any] | None,
+    *,
+    start_floor: str | None = None,
+    end_floor: str | None = None,
+    step_free: bool = False,
 ) -> dict[str, Any] | None:
-    result = find_shortest_route(campus_graph, start, end)
+    edges = {}
+    for edge in campus_graph["edges"]:
+        geometry = edge.get("geometry") or {}
+        points = geometry.get("coordinates")
+        if edge.get("currently_open") is False or edge.get("access") == "restricted":
+            continue
+        if step_free and (edge.get("step_free") is not True or not edge.get("from_floor") or not edge.get("to_floor")):
+            continue
+        if geometry.get("type") == "LineString" and _valid_line(points):
+            edges[edge["id"]] = edge
+
+    transitions = []
+    for transition in campus_graph["verified_transitions"]:
+        incoming = edges.get(transition["incoming_edge_id"])
+        outgoing = edges.get(transition["outgoing_edge_id"])
+        if not incoming or not outgoing:
+            continue
+        arrival = incoming["geometry"]["coordinates"][-1 if transition["incoming_direction"] == "forward" else 0]
+        departure = outgoing["geometry"]["coordinates"][0 if transition["outgoing_direction"] == "forward" else -1]
+        if _same_route_point(arrival, departure):
+            transitions.append(transition)
+
+    arrivals = {}
+    departures = {}
+    for edge_id, edge in edges.items():
+        coordinates = edge["geometry"]["coordinates"]
+        directions = [("forward", "from", "to", coordinates)]
+        if edge.get("bidirectional") is True:
+            directions.append(("reverse", "to", "from", coordinates[::-1]))
+        for direction, origin, target, points in directions:
+            for endpoints, role, point in ((departures, origin, points[0]), (arrivals, target, points[-1])):
+                junction = edge.get(role + "_junction")
+                floor = edge.get(role + "_floor")
+                if junction and floor:
+                    endpoints.setdefault((edge[role], floor, junction), []).append((edge_id, direction, point))
+
+    for key, incoming_legs in arrivals.items():
+        for incoming_id, incoming_direction, arrival in incoming_legs:
+            for outgoing_id, outgoing_direction, departure in departures.get(key, ()):
+                if incoming_id != outgoing_id and _same_route_point(arrival, departure):
+                    transitions.append({
+                        "incoming_edge_id": incoming_id, "incoming_direction": incoming_direction,
+                        "via_building_id": key[0],
+                        "outgoing_edge_id": outgoing_id, "outgoing_direction": outgoing_direction,
+                    })
+
+    result = find_shortest_route(
+        {**campus_graph, "edges": list(edges.values()), "verified_transitions": transitions},
+        start, end, start_floor=start_floor, end_floor=end_floor,
+    )
     if not result or result["status"] != "ok":
         return None
 
-    edges = {edge["id"]: edge for edge in campus_graph["edges"]}
     sections = []
     guidance = []
-    distance = 0.0
-    uses_road = False
     for edge_id, direction in zip(result["edge_ids"], result["directions"], strict=True):
         edge = edges[edge_id]
-        road_points = edge.get("road_points")
-        if road_points is not None:
-            if not _valid_line(road_points) or len(road_points) > 7:
-                return None
-            anchors = road_points if direction == "forward" else road_points[::-1]
-            try:
-                road = _kakao_walk(anchors, "SHORTEST")
-            except (OSError, ValueError):
-                return None
-            if (
-                not road or len(road["paths"]) != 1
-                or not _same_route_point(anchors[0], road["paths"][0][0])
-                or not _same_route_point(anchors[-1], road["paths"][0][-1])
-            ):
-                return None
-            sections.extend(road["paths"])
-            guidance.extend(road["guidance"])
-            distance += road["distance_m"]
-            uses_road = True
-        else:
-            geometry = edge.get("geometry") or {}
-            points = geometry.get("coordinates") if geometry.get("type") == "LineString" else None
-            if not _valid_line(points):
-                return None
-            sections.append(points if direction == "forward" else points[::-1])
-            distance += edge["distance_m"]
+        points = edge["geometry"]["coordinates"]
+        sections.append(points if direction == "forward" else points[::-1])
+        if edge.get("label"):
+            first, last = ("from", "to") if direction == "forward" else ("to", "from")
+            origin = " ".join(filter(None, (_building_name(edge[first]), edge.get(first + "_floor"))))
+            target = " ".join(filter(None, (_building_name(edge[last]), edge.get(last + "_floor"))))
+            guidance.append(f"{origin} → {target} · {edge['label']}")
 
     paths = _join_route_paths(sections)
     if len(paths) != 1:
         return None
     sequence = " → ".join(_building_name(v) for v in result["vertices"])
-    source = "교내 통로 · 카카오 도보" if uses_road else "캠퍼스 보행 경로"
+    source = "검증된 캠퍼스 보행 경로"
+    distance = result["distance_m"]
     return {
         "status": "ok", "source": source, "building_ids": result["vertices"],
         "edge_ids": result["edge_ids"], "distance_m": distance, "paths": paths,
@@ -1996,207 +2338,3 @@ def route_search(
     return _route_with_campus_guide(
         start, end, facility_id=facility_id, mode=mode, start_floor=start_floor, end_floor=end_floor,
     )
-
-
-def kakao_route(
-    start: str,
-    end: str,
-    mode: str,
-    *,
-    destination_info: dict[str, Any] | None = None,
-) -> dict[str, Any]:
-    pins = {p["id"]: p for p in snapshot["buildings"]}
-    pins.update({p["id"]: p for p in snapshot["facilities"]})
-    pins.update({b["id"]: SNAPSHOT_BY_NAME.get(b["name"]) for b in catalog["buildings"]})
-    origin, destination = pins.get(start), pins.get(end)
-
-    base = {
-        "building_ids": [_canonical_building_id(start), _canonical_building_id(end)],
-        "edge_ids": [],
-        "distance_m": None,
-        "geometry": None,
-        "paths": [],
-        "guidance": [],
-        "destination": destination_info,
-        "data_version": catalog["data_version"],
-    }
-
-    if not origin or not destination:
-        return {**base, "status": "route_unavailable", "message": "출발지와 목적지 좌표를 확인해 주세요."}
-
-    key = os.getenv("KAKAO_REST_API_KEY", "").strip()
-    if not key:
-        fac_prefix = (
-            f"{destination_info['name']}은(는) {_building_name(_canonical_building_id(end))} {destination_info['floor'] or '옥외'}이에요. "
-            if destination_info
-            else ""
-        )
-        return {
-            **base,
-            "status": "route_unavailable",
-            "message": f"{fac_prefix}두 건물 사이 경로는 아직 등록되지 않았어요.",
-        }
-
-    best_o = _best_building_point(start)
-    best_d = _best_building_point(end)
-    start_lat = best_o[0] if best_o else origin.get("latitude")
-    start_lng = best_o[1] if best_o else origin.get("longitude")
-    end_lat = best_d[0] if best_d else destination.get("latitude")
-    end_lng = best_d[1] if best_d else destination.get("longitude")
-
-    if not all((start_lng, start_lat, end_lng, end_lat)):
-        return {**base, "status": "route_unavailable", "message": "학교 자료에 출발지 또는 목적지 좌표가 없습니다."}
-
-    try:
-        walk = _kakao_walk([[start_lng, start_lat], [end_lng, end_lat]], mode)
-    except (OSError, ValueError):
-        return {
-            **base, "status": "provider_error",
-            "message": "카카오 도보 경로 요청에 실패했습니다. 키와 카카오맵 사용 설정을 확인해 주세요.",
-        }
-    if not walk:
-        return {**base, "status": "route_unavailable", "message": "두 건물 사이의 확인된 도보 경로를 찾지 못했습니다."}
-
-    distance = walk["distance_m"]
-    seconds = walk["seconds"]
-    return {
-        **base, **walk, "status": "ok", "source": "카카오 도보",
-        "geometry": _route_geometry(walk["paths"]),
-        "message": f"{origin['name']} → {destination['name']} · {distance:g}m · 약 {max(1, (seconds + 30) // 60)}분",
-    }
-
-
-def _kakao_walk(points: list[list[float]], mode: str) -> dict[str, Any] | None:
-    key = os.getenv("KAKAO_REST_API_KEY", "").strip()
-    if not key:
-        return None
-    params = {
-        "start_x": points[0][0], "start_y": points[0][1],
-        "end_x": points[-1][0], "end_y": points[-1][1],
-        "route_mode": mode,
-    }
-    if len(points) > 2:
-        params["via_x"] = ",".join(str(point[0]) for point in points[1:-1])
-        params["via_y"] = ",".join(str(point[1]) for point in points[1:-1])
-    request = Request(
-        "https://dapi.kakao.com/v2/routing/walk?" + urlencode(params),
-        headers={"Authorization": "KakaoAK " + key},
-    )
-    with urlopen(request, timeout=8) as response:
-        data = json.load(response)
-    if data.get("status") != "OK":
-        return None
-
-    route = data["route"]
-    distance = route["properties"].get("totalDistance")
-    seconds = route["properties"].get("totalTime")
-    steps = [step for leg in route["legs"] for step in leg["steps"]]
-    paths = _join_route_paths([step.get("path", {}).get("points", []) for step in steps])
-    if not paths or not _positive_distance(distance) or type(seconds) is not int or seconds < 0:
-        return None
-    return {
-        "distance_m": distance, "seconds": seconds, "paths": paths,
-        "guidance": [step["properties"]["guidance"] for step in steps if step["properties"].get("guidance")],
-    }
-
-
-def tmap_route(
-    start: str,
-    end: str,
-    mode: str,
-    *,
-    destination_info: dict[str, Any] | None = None,
-) -> dict[str, Any]:
-    """SK Open API TMAP 보행자 경로(계단 제외 옵션 포함) 조회."""
-    pins = {p["id"]: p for p in snapshot["buildings"]}
-    pins.update({p["id"]: p for p in snapshot["facilities"]})
-    pins.update({b["id"]: SNAPSHOT_BY_NAME.get(b["name"]) for b in catalog["buildings"]})
-    origin, destination = pins.get(start), pins.get(end)
-
-    base = {
-        "building_ids": [_canonical_building_id(start), _canonical_building_id(end)],
-        "edge_ids": [],
-        "distance_m": None,
-        "geometry": None,
-        "paths": [],
-        "guidance": [],
-        "destination": destination_info,
-        "data_version": catalog["data_version"],
-    }
-
-    key = os.getenv("TMAP_APP_KEY", "").strip()
-    if not key or not origin or not destination:
-        return {**base, "status": "route_unavailable", "message": "TMAP 보행자 경로를 조회할 수 없습니다."}
-    best_o = _best_building_point(start)
-    best_d = _best_building_point(end)
-    start_lat = best_o[0] if best_o else origin.get("latitude")
-    start_lng = best_o[1] if best_o else origin.get("longitude")
-    end_lat = best_d[0] if best_d else destination.get("latitude")
-    end_lng = best_d[1] if best_d else destination.get("longitude")
-
-    if not all((start_lng, start_lat, end_lng, end_lat)):
-        return {**base, "status": "route_unavailable", "message": "학교 자료에 출발지 또는 목적지 좌표가 없습니다."}
-
-    # TMAP searchOption: "30" = 최단거리 + 계단 제외, "0" = 추천
-    search_option = "30" if mode == "ACCESSIBLE" else "0"
-    payload = json.dumps({
-        "startX": float(start_lng),
-        "startY": float(start_lat),
-        "endX": float(end_lng),
-        "endY": float(end_lat),
-        "reqCoordType": "WGS84GEO",
-        "resCoordType": "WGS84GEO",
-        "startName": origin["name"],
-        "endName": destination["name"],
-        "searchOption": search_option,
-    }).encode("utf-8")
-
-    try:
-        request = Request(
-            "https://apis.openapi.sk.com/tmap/routes/pedestrian?version=1",
-            data=payload,
-            headers={
-                "appKey": key,
-                "Content-Type": "application/json",
-                "Accept": "application/json",
-            },
-            method="POST",
-        )
-        with urlopen(request, timeout=8) as response:
-            data = json.load(response)
-    except (OSError, ValueError):
-        return {**base, "status": "provider_error", "message": "TMAP 보행자 경로 요청에 실패했습니다."}
-
-    features = data.get("features") or []
-    paths: list[list[list[float]]] = []
-    guidance: list[str] = []
-    distance = None
-    seconds = None
-    for feat in features:
-        props = feat.get("properties") or {}
-        geom = feat.get("geometry") or {}
-        if distance is None and props.get("totalDistance") is not None:
-            distance = props["totalDistance"]
-            seconds = props.get("totalTime", 0)
-        if geom.get("type") == "LineString" and geom.get("coordinates"):
-            paths.append(geom["coordinates"])
-        elif geom.get("type") == "Point" and props.get("description"):
-            guidance.append(props["description"])
-
-    if not paths or distance is None:
-        return {**base, "status": "route_unavailable", "message": "TMAP에서 두 지점 사이의 도보 경로를 찾지 못했습니다."}
-
-    paths = _join_route_paths(paths)
-    if not paths:
-        return {**base, "status": "route_unavailable", "message": "TMAP 보행 경로 좌표를 확인할 수 없습니다."}
-    mode_tag = " · 계단 제외 우선(TMAP)" if mode == "ACCESSIBLE" else " · TMAP"
-    return {
-        **base,
-        "status": "ok",
-        "distance_m": distance,
-        "geometry": _route_geometry(paths),
-        "source": "TMAP 보행자",
-        "message": f"{origin['name']} → {destination['name']} · {distance}m · 약 {max(1, (int(seconds or 0) + 30) // 60)}분{mode_tag}",
-        "paths": paths,
-        "guidance": guidance,
-    }

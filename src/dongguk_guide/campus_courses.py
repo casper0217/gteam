@@ -16,6 +16,8 @@ def reference_courses(data: dict[str, Any], start: str, end: str) -> list[dict[s
         if connection.get("access") == "restricted" or connection.get("currently_open") is False:
             continue
         usable_connections.add(connection["id"])
+        geometry = connection.get("survey_geometry") or {}
+        path = geometry.get("coordinates") if geometry.get("type") == "LineString" else None
         for a, b in (("from", "to"), ("to", "from")):
             floor_a, floor_b = connection[a + "_floor"], connection[b + "_floor"]
             label_a = f"{connection[a]} {floor_a or '(연결층 확인 필요)'}"
@@ -24,6 +26,7 @@ def reference_courses(data: dict[str, Any], start: str, end: str) -> list[dict[s
                 "id": connection["id"], "title": f"{label_a} → {label_b}",
                 "kind": connection["kind"], "notes": connection.get("notes", []),
                 "from_floor": floor_a, "to_floor": floor_b,
+                "path": (path if a == "from" else path[::-1]) if path else None,
                 "sources": [registry[key] for key in connection.get("source_refs", []) if key in registry],
             })
     for walk in data.get("documented_walks", []):
