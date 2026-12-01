@@ -102,6 +102,8 @@ form button{cursor:pointer;background:#233b30;color:white;border:0;border-radius
     <button type="button" data-q="명진관에서 출력 어디서 해?">명진관 출력</button>
     <button type="button" data-q="학술관에서 상록원 식당에 밥 먹으러 가고 싶어">학술관 → 상록원 식당</button>
     <button type="button" data-q="경영관에서 학술관까지 비 피해서 실내 위주로 갈래">비 피해서 학술관 가기</button>
+    <button type="button" data-q="내가 학술관 2층인데 프린터 하고싶어">학술관 2층 가까운 프린터</button>
+    <button type="button" data-q="오늘 학식 뭐야?">오늘 학식 식단</button>
   </div>
   <section id="results" aria-label="대화" aria-live="polite">
     <p class="bubble">출발 위치와 목적지를 편하게 적어 주세요.
@@ -763,6 +765,71 @@ function renderRouteSteps(parent, route) {
   parent.append(bridge);
 }
 
+function renderFloorGuideCard(parent, floorGuide) {
+  const card = document.createElement('section');
+  card.className = 'route-card indoor';
+  add(card, 'h3', '현장 사진·영상 이동 가이드');
+  for (const passage of floorGuide.passages || []) {
+    add(card, 'p', passage.title || passage.summary || '').className = 'route-summary';
+    if (passage.video) {
+      const videoUrl = passage.video.startsWith('/') ? '/classic' + passage.video : passage.video;
+      const link = add(card, 'a', '구간 안내 영상 보기');
+      link.href = videoUrl;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.className = 'route-source';
+    }
+    if (passage.steps?.length) {
+      const details = document.createElement('details');
+      details.className = 'caveats';
+      add(details, 'summary', `단계별 현장 안내 ${passage.steps.length}개 보기`);
+      for (const s of passage.steps) {
+        add(details, 'div', '· ' + (s.text || s.title || ''));
+      }
+      card.append(details);
+    }
+  }
+  parent.append(card);
+}
+
+function renderMenuCards(parent, menuList) {
+  for (const m of menuList) {
+    const card = document.createElement('section');
+    card.className = 'route-card indoor';
+    add(card, 'h3', m.name || m.source || '학식 식단');
+    if (m.period) add(card, 'p', '기간 · ' + m.period).className = 'route-summary';
+    if (m.kind === 'text') {
+      const meals = m.today_meals || [];
+      if (meals.length) {
+        const list = document.createElement('ol');
+        for (const meal of meals) {
+          const text = [meal.corner, meal.time, (meal.items || []).join(', ')].filter(Boolean).join(' · ');
+          add(list, 'li', text);
+        }
+        card.append(list);
+      } else {
+        add(card, 'p', '오늘 등록된 식단이 없습니다.').className = 'route-summary';
+      }
+    } else if (m.image_url) {
+      const img = document.createElement('img');
+      img.src = m.image_url;
+      img.alt = m.title || m.name || '식단표';
+      img.style.maxWidth = '100%';
+      img.style.borderRadius = '8px';
+      img.style.marginTop = '6px';
+      card.append(img);
+    }
+    if (m.source_url) {
+      const link = add(card, 'a', '공식 식단 페이지 보기');
+      link.href = m.source_url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.className = 'route-source';
+    }
+    parent.append(card);
+  }
+}
+
 function showSelectableRoute(parent, route, currentReq) {
   const unifiedList = (route.unified_routes || []).filter(r => r.status === 'continuous' && r.directions?.length);
   if (unifiedList.length) {
@@ -817,6 +884,9 @@ function showSelectableRoute(parent, route, currentReq) {
       button.onclick = () => selectOption(unified, button, true);
     });
     selectOption(unifiedList[0], buttons.children[0], false);
+    if (route.floor_guide?.passages?.length) {
+      renderFloorGuideCard(parent, route.floor_guide);
+    }
     return;
   }
 
@@ -958,8 +1028,10 @@ async function sendChat(question, selectedId = null, routeToId = null) {
     const data = await postJson('/chat/ask', payload);
     if (currentReq !== requestNumber) return;
     chatState = data.state || null;
-    const {facilities = [], campus_map_cards: cards = [], message, route, clarification} = data;
+    const {facilities = [], nearby_facilities: nearbyFacilities = [], menus: menuList = [], campus_map_cards: cards = [], message, route, clarification} = data;
     caption.textContent = message || '안내를 찾았습니다.';
+
+    if (menuList.length) renderMenuCards(reply, menuList);
 
     if (clarification?.candidates?.length) {
       const box = document.createElement('div');
@@ -979,9 +1051,12 @@ async function sendChat(question, selectedId = null, routeToId = null) {
       showDestinationServices(reply, data.destination_services);
     }
 
-    for (const f of facilities) {
+    const appendFacilityCard = (f, allowRouteButton) => {
       const article = document.createElement('article');
-      add(article, 'h3', f.name);
+      const distBadge = f.walk_distance_m != null
+        ? ` (약 ${f.walk_distance_m}m${f.walk_minutes ? ' · 도보 ' + f.walk_minutes + '분' : ''})`
+        : '';
+      add(article, 'h3', f.name + distBadge);
       const loc = [
         f.building_name,
         f.floor || (f.area === 'outdoor' ? '옥외' : ''),
@@ -989,13 +1064,20 @@ async function sendChat(question, selectedId = null, routeToId = null) {
         f.location_detail,
       ].filter(Boolean);
       add(article, 'p', loc.join(' · ') + (f.services?.length ? '\n' + f.services.join(' · ') : ''));
-      if (!route) {
+      if (allowRouteButton) {
         const button = add(article, 'button', '길찾기');
         button.type = 'button';
         button.className = 'secondary-btn';
         button.onclick = () => sendChat([f.building_name, f.floor, f.name, '길찾기'].filter(Boolean).join(' '), null, f.id);
       }
       reply.append(article);
+    };
+
+    facilities.forEach((f, idx) => appendFacilityCard(f, !route || idx > 0));
+    if (nearbyFacilities.length) {
+      const heading = add(reply, 'p', '주변 건물 후보');
+      heading.className = 'bubble';
+      nearbyFacilities.forEach(f => appendFacilityCard(f, true));
     }
 
     for (const c of cards) {

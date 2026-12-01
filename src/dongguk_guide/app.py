@@ -14,9 +14,10 @@ from fastapi import FastAPI, HTTPException, Query
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, Field
 
-from . import menus, route_advisor
+from . import menus, route_advisor, shortcuts
 from .campus_courses import reference_courses
-from .classic_app import app as classic_app, card_menu
+from .classic_app import app as classic_app
+from .classic_app import card_menu, floor_guide as classic_floor_guide
 from .graph import find_shortest_route
 from .osm_walk import CampusWalkNetwork, distance_m
 from .unified_graph import UnifiedCampusGraph
@@ -64,6 +65,7 @@ RESET_PHRASES = {"다시시작", "초기화", "처음부터", "리셋"}
 ROUTE_KEYWORDS = ("가는길", "길찾기", "어떻게가", "경로", "길알려", "가고싶", "가려고", "까지가", "가려면")
 INDOOR_ROUTE_TERMS = ("실내위주로", "비피해서", "비안맞고")
 NEAREST_KEYWORDS = ("가까운", "가장가까이", "제일가까운")
+MENU_KEYWORDS = ("학식", "식단", "오늘메뉴", "오늘밥", "상록원메뉴", "기숙사메뉴", "기숙사식당메뉴", "dflex메뉴", "디플렉스메뉴")
 CORRECTION_PREFIXES = ("아니", "아니요", "아니오", "출발지", "출발은", "출발건물")
 
 
@@ -413,7 +415,7 @@ def _destination_service_reply(query: str, state: ChatState) -> dict[str, Any] |
     term = _facility_term(phrase, None)
     if any(word in phrase for word in ("프린트", "프린터", "인쇄", "출력")):
         term = "프린터기"
-    elif any(word in phrase for word in ("학식", "식당", "식단")):
+    elif any(word in phrase for word in ("학식", "식당", "식단", "오늘메뉴", "오늘밥")):
         term = "식당"
     if not term:
         return None
@@ -1294,6 +1296,63 @@ def _sort_local_facilities(facilities: list[dict[str, Any]], start_floor: str | 
     return sorted(facilities, key=rank) if current else facilities
 
 
+def _route_walk_metric(route: dict[str, Any]) -> tuple[float, int | None] | None:
+    unified = route.get("unified_route")
+    if unified and unified.get("status") == "continuous" and unified.get("distance_m") is not None:
+        return float(unified["distance_m"]), unified.get("walk_minutes")
+    if route.get("status") == "ok" and route.get("distance_m") is not None and route.get("mapped_access") is not False:
+        dist = float(route["distance_m"])
+        return dist, max(1, round(dist / 66.0))
+    return None
+
+
+def _rank_surrounding_facilities(
+    term: str, origin_id: str, state: ChatState, *, limit: int = 5,
+) -> list[tuple[float, int | None, dict[str, Any], dict[str, Any]]]:
+    data = search(term)
+    origin = _best_building_point(origin_id)
+    candidates_by_distance: dict[str, tuple[float, dict[str, Any]]] = {}
+    if origin:
+        for facility in data["facilities"] or data["campus_map_cards"]:
+            dest_id = facility.get("building_id") or facility["id"]
+            if dest_id in candidates_by_distance or dest_id == origin_id:
+                continue
+            point = _best_building_point(dest_id)
+            if point:
+                distance = _distance_m(origin[0], origin[1], point[0], point[1])
+                candidates_by_distance[dest_id] = (distance, facility)
+    candidates = [
+        facility for _, facility in sorted(candidates_by_distance.values(), key=lambda item: item[0])[:limit]
+    ]
+    if not candidates:
+        return []
+
+    def route_to(facility: dict[str, Any]) -> dict[str, Any]:
+        dest_id = facility.get("building_id") or facility["id"]
+        return _route_with_campus_guide(
+            origin_id, dest_id, facility_id=facility["id"] if "building_id" in facility else None,
+            start_floor=state.start_floor, mode=state.route_mode, prefer_reported=False,
+        )
+
+    with ThreadPoolExecutor(max_workers=min(5, len(candidates))) as pool:
+        choices = list(zip(candidates, pool.map(route_to, candidates), strict=True))
+
+    ranked: list[tuple[float, int | None, int, dict[str, Any], dict[str, Any]]] = []
+    for index, (facility, route) in enumerate(choices):
+        metric = _route_walk_metric(route)
+        if metric is None:
+            continue
+        dist, walk_min = metric
+        enriched_facility = {
+            **facility,
+            "walk_distance_m": round(dist),
+            "walk_minutes": walk_min,
+        }
+        ranked.append((dist, walk_min, index, enriched_facility, route))
+    ranked.sort(key=lambda item: (item[0], item[2]))
+    return [(dist, walk_min, fac, route) for dist, walk_min, _, fac, route in ranked]
+
+
 def _handle_nearest(term: str, state: ChatState) -> dict[str, Any]:
     origin_id = state.current_building_id
     if not origin_id:
@@ -1308,55 +1367,44 @@ def _handle_nearest(term: str, state: ChatState) -> dict[str, Any]:
     nearby = _sort_local_facilities(search(term, building_id=origin_id)["facilities"], state.start_floor)
     if nearby:
         same_floor = state.start_floor and normalize_floor(state.start_floor) == normalize_floor(nearby[0]["floor"])
-        detail = (
-            f"{_building_name(origin_id)} {state.start_floor}에 등록된 시설을 먼저 보여드려요."
-            if same_floor else f"{_building_name(origin_id)}에 등록된 시설입니다."
-        )
-        return chat_response(
+        origin_label = f"{_building_name(origin_id)} {state.start_floor}" if state.start_floor else _building_name(origin_id)
+        surrounding = _rank_surrounding_facilities(term, origin_id, state, limit=3)
+        nearby_alternatives = [fac for _, _, fac, _ in surrounding]
+        if same_floor:
+            detail = f"{origin_label}에 등록된 시설을 먼저 보여드려요."
+        else:
+            top = nearby[0]
+            top_loc = _format_location(top)
+            detail = f"{origin_label} 기준으로 같은 건물 내 {top_loc}이(가) 가장 가까워요."
+            if nearby_alternatives:
+                alt = nearby_alternatives[0]
+                alt_loc = _format_location(alt) if "building_id" in alt else alt["name"]
+                detail += f" 주변 건물 중에서는 {alt_loc}(약 {alt['walk_distance_m']}m · 도보 {alt['walk_minutes']}분)도 있어요."
+        resp = chat_response(
             detail, state=state, facilities=nearby, start_id=origin_id,
+        )
+        if nearby_alternatives:
+            resp["nearby_facilities"] = nearby_alternatives
+        return resp
+
+    ranked = _rank_surrounding_facilities(term, origin_id, state, limit=5)
+    if ranked:
+        distance, walk_min, facility, route = ranked[0]
+        structured_list = [fac for _, _, fac, _ in ranked if "building_id" in fac]
+        card_list = [fac for _, _, fac, _ in ranked if "building_id" not in fac]
+        structured = "building_id" in facility
+        place = _format_location(facility) if structured else facility["name"]
+        origin_label = f"{_building_name(origin_id)} {state.start_floor}" if state.start_floor else _building_name(origin_id)
+        min_text = f" · 도보 약 {walk_min}분" if walk_min else ""
+        return chat_response(
+            f"{origin_label} 기준 주변 {len(ranked)}곳 중 가장 가까운 곳은 {place} (약 {round(distance)}m{min_text})입니다.",
+            state=state, intent="nearest_facility",
+            facilities=structured_list if structured else [],
+            campus_map_cards=[] if structured else card_list,
+            route=route, start_id=origin_id,
         )
 
     data = search(term)
-    origin = _best_building_point(origin_id)
-    candidates_by_distance: dict[str, tuple[float, dict[str, Any]]] = {}
-    if origin:
-        for facility in data["facilities"] or data["campus_map_cards"]:
-            dest_id = facility.get("building_id") or facility["id"]
-            if dest_id in candidates_by_distance or dest_id == origin_id:
-                continue
-            point = _best_building_point(dest_id)
-            if point:
-                distance = _distance_m(origin[0], origin[1], point[0], point[1])
-                candidates_by_distance[dest_id] = (distance, facility)
-    candidates = [
-        facility for _, facility in sorted(candidates_by_distance.values(), key=lambda item: item[0])[:3]
-    ]
-
-    def route_to(facility: dict[str, Any]) -> dict[str, Any]:
-        dest_id = facility.get("building_id") or facility["id"]
-        return _route_with_campus_guide(
-            origin_id, dest_id, facility_id=facility["id"] if "building_id" in facility else None,
-            start_floor=state.start_floor, mode=state.route_mode, prefer_reported=False,
-        )
-
-    if candidates:
-        with ThreadPoolExecutor(max_workers=3) as pool:
-            choices = list(zip(candidates, pool.map(route_to, candidates), strict=True))
-        ranked = [
-            (route["distance_m"], index, facility, route)
-            for index, (facility, route) in enumerate(choices)
-            if route["status"] == "ok" and route["distance_m"] is not None and route.get("mapped_access") is not False
-        ]
-        if ranked:
-            distance, _, facility, route = min(ranked)
-            structured = "building_id" in facility
-            place = _format_location(facility) if structured else facility["name"]
-            return chat_response(
-                f"주변 후보 {len(candidates)}곳 중 도보 거리를 확인한 {len(ranked)}곳에서 가장 가까워요. {place} · {distance:g}m",
-                state=state, intent="nearest_facility", facilities=[facility] if structured else [],
-                campus_map_cards=[] if structured else [facility], route=route, start_id=origin_id,
-            )
-
     found = bool(data["facilities"] or data["campus_map_cards"])
     return chat_response(
         "현재 건물에 등록된 시설이 없어 교내 다른 위치를 안내해요. 도보 거리는 확인 필요."
@@ -1837,10 +1885,15 @@ def _ask_local(question: Question):
             if state.intent == "nearest_facility" and state.facility_query:
                 return _handle_nearest(state.facility_query, state)
 
-    if not start and not target and not is_route and not is_nearest:
+    # "학식"은 상록원 별칭이기도 하지만 경로 안내 직후에는 서비스 요청으로 해석합니다.
+    generic_meal_request = phrase.rstrip(".!?") in {"학식", "학식메뉴", "식당", "식단", "오늘메뉴", "오늘밥"}
+    if not start and (not target or generic_meal_request) and not is_route and not is_nearest:
         service_reply = _destination_service_reply(question.query, state)
         if service_reply is not None:
             return service_reply
+
+    if any(word in phrase for word in MENU_KEYWORDS) and not is_route:
+        return _handle_menu_query(phrase, state)
 
     walk = _documented_walk_for_text(phrase)
     if walk:
@@ -2215,10 +2268,12 @@ def _compute_route(
 
     unified_info = None
     unified_routes: list[dict[str, Any]] = []
+    route_floor_guide = None
     if unified_graph:
         start_pin = SNAPSHOT_BY_ID.get(start_canon) or SNAPSHOT_BY_NAME.get(_building_name(start_canon))
         end_pin = SNAPSHOT_BY_ID.get(end_canon) or SNAPSHOT_BY_NAME.get(_building_name(end_canon))
         if start_pin and end_pin:
+            route_floor_guide = classic_floor_guide(start_pin["id"], end_pin["id"])
             unified_routes = unified_graph.find_routes(
                 start_pin["id"],
                 end_pin["id"],
@@ -2229,6 +2284,9 @@ def _compute_route(
                 allow_road_fallback=True,
                 max_routes=4,
             )
+            shortcut_candidate = _shortcut_to_unified_route(start_pin, end_pin)
+            if shortcut_candidate and (mode != "ACCESSIBLE" or shortcut_candidate["step_free"]):
+                unified_routes.append(shortcut_candidate)
             if unified_routes:
                 unified_routes = _rank_unified_routes(start_canon, end_canon, unified_routes)
                 unified_info = unified_routes[0]
@@ -2257,6 +2315,8 @@ def _compute_route(
             result["unified_route"] = unified_info
         if unified_routes:
             result["unified_routes"] = unified_routes
+        if route_floor_guide:
+            result["floor_guide"] = route_floor_guide
         return result
 
     message = (
@@ -2274,6 +2334,8 @@ def _compute_route(
         result["unified_route"] = unified_info
     if unified_routes:
         result["unified_routes"] = unified_routes
+    if route_floor_guide:
+        result["floor_guide"] = route_floor_guide
     return result
 
 
@@ -2442,6 +2504,141 @@ def route_preview(start: str, end: str, shape: str = "straight"):
         "paths": [points],
         "message": f"{origin['name']} → {destination['name']} · {label} 참고선. 실제 통행로는 확인되지 않았습니다.",
     }
+
+def _handle_menu_query(phrase: str, state: ChatState) -> dict[str, Any]:
+    targets: list[tuple[str, str]] = []
+    if "기숙사" in phrase or "남산학사" in phrase:
+        targets = [("F3", "남산학사 기숙사식당")]
+    elif "dflex" in phrase or "디플렉스" in phrase or "경영관" in phrase or "웰스토리" in phrase:
+        targets = [("F242", "경영관 D-Flex")]
+    elif "1층" in phrase or "솥앤누들" in phrase:
+        targets = [("F90", "상록원 1층 식당(솥앤누들)")]
+    elif "2층" in phrase:
+        targets = [("F89", "상록원 2층 식당")]
+    elif "3층" in phrase:
+        targets = [("F2", "상록원 3층 식당")]
+    else:
+        targets = [
+            ("F90", "상록원 1층 식당"),
+            ("F89", "상록원 2층 식당"),
+            ("F2", "상록원 3층 식당"),
+            ("F3", "남산학사 기숙사식당"),
+            ("F242", "경영관 D-Flex"),
+        ]
+
+    menu_items: list[dict[str, Any]] = []
+    summaries: list[str] = []
+    for card_id, fallback_name in targets:
+        try:
+            info = menus.menu_for_card(card_id)
+        except (OSError, ValueError):
+            info = None
+        if not info:
+            continue
+        item = {"card_id": card_id, "name": info.get("restaurant") or fallback_name, **info}
+        if item.get("image_url") and item["image_url"].startswith("/menus/"):
+            item["image_url"] = "/classic" + item["image_url"]
+        menu_items.append(item)
+        if info.get("kind") == "text":
+            today_meals = info.get("today_meals") or []
+            if today_meals:
+                corners = ", ".join(
+                    f"{m.get('corner', '')}: {' / '.join(m.get('items', [])[:2])}".strip(": ")
+                    for m in today_meals[:2]
+                )
+                summaries.append(f"{item['name']}({corners})")
+            else:
+                summaries.append(f"{item['name']}(오늘 등록 식단 없음)")
+        else:
+            summaries.append(f"{item['name']}({info.get('period', '주간 식단표 이미지')})")
+
+    if menu_items:
+        msg = "오늘의 교내 식단 안내입니다. " + " · ".join(summaries[:3])
+    else:
+        msg = "학교 식단 서버에 연결하지 못했습니다. 상단 '사진·영상 길찾기와 식단' 메뉴에서 다시 확인해 주세요."
+    resp = chat_response(msg, state=state, intent="facility_lookup")
+    resp["menus"] = menu_items
+    return resp
+
+
+def _shortcut_to_unified_route(start_pin: dict[str, Any], end_pin: dict[str, Any]) -> dict[str, Any] | None:
+    if not (start_pin.get("latitude") and start_pin.get("longitude") and end_pin.get("latitude") and end_pin.get("longitude")):
+        return None
+    try:
+        sc = shortcuts.router().route(start_pin, end_pin)
+    except (OSError, ValueError, KeyError):
+        return None
+    if not sc or not sc.get("steps"):
+        return None
+
+    kind_map = {
+        "outdoor": "walk",
+        "walk": "walk",
+        "elevator": "elevator",
+        "stairs": "stairs",
+        "bridge": "skybridge",
+        "indoor": "indoor_passage",
+    }
+    directions = []
+    segments = []
+    floor_transitions = []
+    for step in sc["steps"]:
+        skind = kind_map.get(step.get("kind", "walk"), "walk")
+        coords = [step["from_point"], step["to_point"]]
+        directions.append({
+            "kind": skind,
+            "text": step["text"],
+            "distance_m": step.get("meters", 0),
+            "coordinates": coords,
+            "verified": True,
+        })
+        from_fl = str(step.get("from_floor") or "야외")
+        to_fl = str(step.get("to_floor") or "야외")
+        segments.append({
+            "type": skind,
+            "floor": "야외" if skind == "walk" else from_fl,
+            "from_floor": from_fl,
+            "to_floor": to_fl,
+            "distance_m": float(step.get("meters", 0)),
+            "coordinates": coords,
+            "verification": "verified",
+            "is_road_fallback": False,
+            "label": step["text"],
+        })
+        if skind in {"elevator", "stairs", "skybridge", "indoor_passage"}:
+            floor_transitions.append({
+                "point": step["from_point"],
+                "type": skind,
+                "from_floor": from_fl,
+                "to_floor": to_fl,
+                "label": step["text"],
+            })
+
+    has_stairs = any(s["kind"] == "stairs" for s in directions)
+    return {
+        "status": "continuous",
+        "route_key": f"shortcut-{start_pin['id']}-{end_pin['id']}",
+        "label": "영상 지름길 경로",
+        "tags": ["지름길", "오르막회피"] + ([] if has_stairs else ["무계단"]),
+        "step_free": not has_stairs,
+        "has_stairs": has_stairs,
+        "has_indoor_link": any(s["kind"] in {"skybridge", "indoor_passage"} for s in directions),
+        "confidence": "verified",
+        "distance_m": sc["distance_m"],
+        "walk_minutes": sc["minutes"],
+        "used_road_fallback": False,
+        "road_fallback_m": 0,
+        "start_floor": directions[0]["coordinates"] and (sc["steps"][0].get("from_floor") or None),
+        "end_floor": sc["steps"][-1].get("to_floor") or None,
+        "directions": directions,
+        "caveats": [sc["note"]] if sc.get("note") else [],
+        "segments": segments,
+        "floor_transitions": floor_transitions,
+        "partial_paths": [],
+        "disconnected_reasons": [],
+        "shortcut_sources": sc.get("sources", []),
+    }
+
 
 ROUTE_SELECTIONS_DB_PATH = DATA / "route_selections.sqlite3"
 

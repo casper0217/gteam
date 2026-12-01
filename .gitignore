@@ -20,3 +20,4 @@ $RECYCLE.BIN/
 .pytest_cache/
 
 /data/campus_survey_points.sqlite3*
+/data/route_selections.sqlite3*

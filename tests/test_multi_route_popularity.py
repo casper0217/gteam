@@ -57,3 +57,49 @@ def test_route_select_ranks_popular_route_first(tmp_path: Path, monkeypatch):
     assert ranked[0]["is_popular"] is True
     assert "인기 추천" in ranked[0]["tags"]
     assert body_after["unified_route"]["route_key"] == second["route_key"]
+
+
+def test_nearest_facility_includes_walking_distance_and_surrounding_options():
+    same_bldg = app_module.ask(app_module.Question(query="내가 학술관 2층인데 프린터 하고싶어"))
+    assert same_bldg["facilities"]
+    assert same_bldg["facilities"][0]["building_name"] == "학술관"
+    assert same_bldg.get("nearby_facilities")
+    assert all(f["walk_distance_m"] > 0 for f in same_bldg["nearby_facilities"])
+
+    other_bldg = app_module.ask(app_module.Question(query="내가 학술관 2층인데 카페 가고싶어"))
+    assert len(other_bldg["facilities"]) >= 2
+    distances = [f["walk_distance_m"] for f in other_bldg["facilities"]]
+    assert distances == sorted(distances)
+    assert other_bldg["route"] is not None
+
+
+def test_chatbot_menu_query_uses_menus_module(monkeypatch):
+    def fake_menu(card_id: str):
+        if card_id == "F90":
+            return {
+                "kind": "text",
+                "restaurant": "상록원1층식당(솥앤누들)",
+                "period": "2026.12.01 ~ 2026.12.05",
+                "source_url": "https://dgucoop.dongguk.edu",
+                "today_meals": [{"corner": "솥밥", "time": "중식", "items": ["제육덮밥"]}],
+            }
+        return None
+
+    monkeypatch.setattr(app_module.menus, "menu_for_card", fake_menu)
+    res = app_module.ask(app_module.Question(query="상록원 1층 식단 뭐야?"))
+    assert res["menus"]
+    assert res["menus"][0]["restaurant"] == "상록원1층식당(솥앤누들)"
+    assert "제육덮밥" in res["message"]
+
+
+def test_low_floor_haksul_offers_both_skybridge_and_ground_outdoor_routes():
+    graph = load_unified_graph()
+    haksul = graph.name_to_id["학술관"]
+    biz = graph.name_to_id["경영관"]
+
+    for floor in ("1층", "2층"):
+        routes = graph.find_routes(
+            haksul, biz, start_floor=floor, include_documented_indoor=True, max_routes=4,
+        )
+        assert any(r["has_indoor_link"] is True for r in routes)
+        assert any(r["has_indoor_link"] is False for r in routes)
