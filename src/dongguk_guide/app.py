@@ -14,9 +14,9 @@ from fastapi import FastAPI, HTTPException, Query
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, Field
 
-from . import route_advisor
+from . import menus, route_advisor, shortcuts
 from .campus_courses import reference_courses
-from .classic_app import app as classic_app
+from .classic_app import app as classic_app, floor_guide as classic_floor_guide
 from .graph import find_shortest_route
 from .osm_walk import CampusWalkNetwork, distance_m
 from .unified_graph import UnifiedCampusGraph
@@ -64,6 +64,7 @@ RESET_PHRASES = {"다시시작", "초기화", "처음부터", "리셋"}
 ROUTE_KEYWORDS = ("가는길", "길찾기", "어떻게가", "경로", "길알려", "가고싶", "가려고", "까지가", "가려면")
 INDOOR_ROUTE_TERMS = ("실내위주로", "비피해서", "비안맞고")
 NEAREST_KEYWORDS = ("가까운", "가장가까이", "제일가까운")
+MENU_KEYWORDS = ("학식", "식단", "오늘메뉴", "오늘밥", "상록원메뉴", "기숙사메뉴", "기숙사식당메뉴", "dflex메뉴", "디플렉스메뉴")
 CORRECTION_PREFIXES = ("아니", "아니요", "아니오", "출발지", "출발은", "출발건물")
 
 
@@ -1751,6 +1752,9 @@ def _ask_local(question: Question):
         mode = "CAMPUS"
         is_route = is_route or bool(start and target)
 
+    if any(word in phrase for word in MENU_KEYWORDS) and not is_route:
+        return _handle_menu_query(phrase, state)
+
     if state.pending_slot == "place_candidate" and state.candidate_ids and not start:
         picked = _match_candidate_selection(question.query, question.selected_id, state.candidate_ids)
         if picked:
@@ -2160,10 +2164,12 @@ def _compute_route(
 
     unified_info = None
     unified_routes: list[dict[str, Any]] = []
+    route_floor_guide = None
     if unified_graph:
         start_pin = SNAPSHOT_BY_ID.get(start_canon) or SNAPSHOT_BY_NAME.get(_building_name(start_canon))
         end_pin = SNAPSHOT_BY_ID.get(end_canon) or SNAPSHOT_BY_NAME.get(_building_name(end_canon))
         if start_pin and end_pin:
+            route_floor_guide = classic_floor_guide(start_pin["id"], end_pin["id"])
             unified_routes = unified_graph.find_routes(
                 start_pin["id"],
                 end_pin["id"],
@@ -2174,6 +2180,9 @@ def _compute_route(
                 allow_road_fallback=True,
                 max_routes=4,
             )
+            shortcut_candidate = _shortcut_to_unified_route(start_pin, end_pin)
+            if shortcut_candidate and (mode != "ACCESSIBLE" or shortcut_candidate["step_free"]):
+                unified_routes.append(shortcut_candidate)
             if unified_routes:
                 unified_routes = _rank_unified_routes(start_canon, end_canon, unified_routes)
                 unified_info = unified_routes[0]
@@ -2202,6 +2211,8 @@ def _compute_route(
             result["unified_route"] = unified_info
         if unified_routes:
             result["unified_routes"] = unified_routes
+        if route_floor_guide:
+            result["floor_guide"] = route_floor_guide
         return result
 
     message = (
@@ -2219,6 +2230,8 @@ def _compute_route(
         result["unified_route"] = unified_info
     if unified_routes:
         result["unified_routes"] = unified_routes
+    if route_floor_guide:
+        result["floor_guide"] = route_floor_guide
     return result
 
 
@@ -2387,6 +2400,141 @@ def route_preview(start: str, end: str, shape: str = "straight"):
         "paths": [points],
         "message": f"{origin['name']} → {destination['name']} · {label} 참고선. 실제 통행로는 확인되지 않았습니다.",
     }
+
+def _handle_menu_query(phrase: str, state: ChatState) -> dict[str, Any]:
+    targets: list[tuple[str, str]] = []
+    if "기숙사" in phrase or "남산학사" in phrase:
+        targets = [("F3", "남산학사 기숙사식당")]
+    elif "dflex" in phrase or "디플렉스" in phrase or "경영관" in phrase or "웰스토리" in phrase:
+        targets = [("F242", "경영관 D-Flex")]
+    elif "1층" in phrase or "솥앤누들" in phrase:
+        targets = [("F90", "상록원 1층 식당(솥앤누들)")]
+    elif "2층" in phrase:
+        targets = [("F89", "상록원 2층 식당")]
+    elif "3층" in phrase:
+        targets = [("F2", "상록원 3층 식당")]
+    else:
+        targets = [
+            ("F90", "상록원 1층 식당"),
+            ("F89", "상록원 2층 식당"),
+            ("F2", "상록원 3층 식당"),
+            ("F3", "남산학사 기숙사식당"),
+            ("F242", "경영관 D-Flex"),
+        ]
+
+    menu_items: list[dict[str, Any]] = []
+    summaries: list[str] = []
+    for card_id, fallback_name in targets:
+        try:
+            info = menus.menu_for_card(card_id)
+        except (OSError, ValueError):
+            info = None
+        if not info:
+            continue
+        item = {"card_id": card_id, "name": info.get("restaurant") or fallback_name, **info}
+        if item.get("image_url") and item["image_url"].startswith("/menus/"):
+            item["image_url"] = "/classic" + item["image_url"]
+        menu_items.append(item)
+        if info.get("kind") == "text":
+            today_meals = info.get("today_meals") or []
+            if today_meals:
+                corners = ", ".join(
+                    f"{m.get('corner', '')}: {' / '.join(m.get('items', [])[:2])}".strip(": ")
+                    for m in today_meals[:2]
+                )
+                summaries.append(f"{item['name']}({corners})")
+            else:
+                summaries.append(f"{item['name']}(오늘 등록 식단 없음)")
+        else:
+            summaries.append(f"{item['name']}({info.get('period', '주간 식단표 이미지')})")
+
+    if menu_items:
+        msg = "오늘의 교내 식단 안내입니다. " + " · ".join(summaries[:3])
+    else:
+        msg = "학교 식단 서버에 연결하지 못했습니다. 상단 '사진·영상 길찾기와 식단' 메뉴에서 다시 확인해 주세요."
+    resp = chat_response(msg, state=state, intent="facility_lookup")
+    resp["menus"] = menu_items
+    return resp
+
+
+def _shortcut_to_unified_route(start_pin: dict[str, Any], end_pin: dict[str, Any]) -> dict[str, Any] | None:
+    if not (start_pin.get("latitude") and start_pin.get("longitude") and end_pin.get("latitude") and end_pin.get("longitude")):
+        return None
+    try:
+        sc = shortcuts.router().route(start_pin, end_pin)
+    except (OSError, ValueError, KeyError):
+        return None
+    if not sc or not sc.get("steps"):
+        return None
+
+    kind_map = {
+        "outdoor": "walk",
+        "walk": "walk",
+        "elevator": "elevator",
+        "stairs": "stairs",
+        "bridge": "skybridge",
+        "indoor": "indoor_passage",
+    }
+    directions = []
+    segments = []
+    floor_transitions = []
+    for step in sc["steps"]:
+        skind = kind_map.get(step.get("kind", "walk"), "walk")
+        coords = [step["from_point"], step["to_point"]]
+        directions.append({
+            "kind": skind,
+            "text": step["text"],
+            "distance_m": step.get("meters", 0),
+            "coordinates": coords,
+            "verified": True,
+        })
+        from_fl = str(step.get("from_floor") or "야외")
+        to_fl = str(step.get("to_floor") or "야외")
+        segments.append({
+            "type": skind,
+            "floor": "야외" if skind == "walk" else from_fl,
+            "from_floor": from_fl,
+            "to_floor": to_fl,
+            "distance_m": float(step.get("meters", 0)),
+            "coordinates": coords,
+            "verification": "verified",
+            "is_road_fallback": False,
+            "label": step["text"],
+        })
+        if skind in {"elevator", "stairs", "skybridge", "indoor_passage"}:
+            floor_transitions.append({
+                "point": step["from_point"],
+                "type": skind,
+                "from_floor": from_fl,
+                "to_floor": to_fl,
+                "label": step["text"],
+            })
+
+    has_stairs = any(s["kind"] == "stairs" for s in directions)
+    return {
+        "status": "continuous",
+        "route_key": f"shortcut-{start_pin['id']}-{end_pin['id']}",
+        "label": "영상 지름길 경로",
+        "tags": ["지름길", "오르막회피"] + ([] if has_stairs else ["무계단"]),
+        "step_free": not has_stairs,
+        "has_stairs": has_stairs,
+        "has_indoor_link": any(s["kind"] in {"skybridge", "indoor_passage"} for s in directions),
+        "confidence": "verified",
+        "distance_m": sc["distance_m"],
+        "walk_minutes": sc["minutes"],
+        "used_road_fallback": False,
+        "road_fallback_m": 0,
+        "start_floor": directions[0]["coordinates"] and (sc["steps"][0].get("from_floor") or None),
+        "end_floor": sc["steps"][-1].get("to_floor") or None,
+        "directions": directions,
+        "caveats": [sc["note"]] if sc.get("note") else [],
+        "segments": segments,
+        "floor_transitions": floor_transitions,
+        "partial_paths": [],
+        "disconnected_reasons": [],
+        "shortcut_sources": sc.get("sources", []),
+    }
+
 
 ROUTE_SELECTIONS_DB_PATH = DATA / "route_selections.sqlite3"
 

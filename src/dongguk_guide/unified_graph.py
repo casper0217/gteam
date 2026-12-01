@@ -710,6 +710,7 @@ class UnifiedCampusGraph:
         step_free: bool,
         include_documented_indoor: bool,
         allow_road_fallback: bool = False,
+        allow_indoor_links: bool = True,
         endpoint_ids: frozenset[str] = frozenset(),
     ) -> nx.DiGraph:
         def edge_ok(u: str, v: str) -> bool:
@@ -717,6 +718,8 @@ class UnifiedCampusGraph:
             if step_free and data.get("step_free") is not True:
                 return False
             if not include_documented_indoor and data.get("verification") == "documented":
+                return False
+            if not allow_indoor_links and data.get("type") in {"skybridge", "indoor_passage"} and data.get("floor") != "야외":
                 return False
             if not allow_road_fallback and data.get("is_road_fallback") is True:
                 return False
@@ -751,6 +754,7 @@ class UnifiedCampusGraph:
         step_free: bool,
         include_documented_indoor: bool,
         allow_road_fallback: bool,
+        allow_indoor_links: bool = True,
         endpoint_ids: frozenset[str] = frozenset(),
         weight: Any = "weight",
     ) -> list[str] | None:
@@ -758,6 +762,7 @@ class UnifiedCampusGraph:
             step_free=step_free,
             include_documented_indoor=include_documented_indoor,
             allow_road_fallback=allow_road_fallback,
+            allow_indoor_links=allow_indoor_links,
             endpoint_ids=endpoint_ids,
         )
         best: tuple[float, list[str]] | None = None
@@ -871,12 +876,13 @@ class UnifiedCampusGraph:
         end_nodes = set(self._candidate_floor_nodes(end_id, end_floor))
         endpoints = frozenset({start_id, end_id})
 
-        def _search(sf: bool, weight: Any = "weight") -> list[str] | None:
+        def _search(sf: bool, weight: Any = "weight", *, allow_indoor_links: bool = True) -> list[str] | None:
             path = self._search_best_path(
                 start_nodes, end_nodes,
                 step_free=sf,
                 include_documented_indoor=include_documented_indoor,
                 allow_road_fallback=False,
+                allow_indoor_links=allow_indoor_links,
                 endpoint_ids=endpoints,
                 weight=weight,
             )
@@ -886,6 +892,7 @@ class UnifiedCampusGraph:
                     step_free=sf,
                     include_documented_indoor=include_documented_indoor,
                     allow_road_fallback=True,
+                    allow_indoor_links=allow_indoor_links,
                     endpoint_ids=endpoints,
                     weight=weight,
                 )
@@ -932,12 +939,17 @@ class UnifiedCampusGraph:
         if not _try_add(shortest, "최단 경로", ["최단"]):
             return []
 
-        # 2. 무계단 경로 (기본 모드가 무계단이 아닌 경우)
+        # 2. 야외 보행로 전용 경로 (구름다리·실내 연결통로를 타지 않고 1층/지상 출입구로 이동)
+        if len(selected_paths) < max_routes:
+            outdoor_path = _search(step_free, allow_indoor_links=False)
+            _try_add(outdoor_path, "야외 보행로 경로", ["야외위주"])
+
+        # 3. 무계단 경로 (기본 모드가 무계단이 아닌 경우)
         if not step_free and len(selected_paths) < max_routes:
             sf_path = _search(True)
             _try_add(sf_path, "무계단 경로", ["무계단"])
 
-        # 3. 실내·연결통로 우선 경로
+        # 4. 실내·연결통로 우선 경로
         if include_documented_indoor and len(selected_paths) < max_routes:
             def indoor_weight(_u: str, _v: str, data: dict[str, Any]) -> float:
                 w = float(data.get("weight", 1.0))
@@ -949,17 +961,6 @@ class UnifiedCampusGraph:
 
             indoor_path = _search(step_free, weight=indoor_weight)
             _try_add(indoor_path, "실내·연결통로 우선", ["실내연결"])
-
-        # 4. 야외 보행로 우선 경로
-        if len(selected_paths) < max_routes:
-            def outdoor_weight(_u: str, _v: str, data: dict[str, Any]) -> float:
-                w = float(data.get("weight", 1.0))
-                if data.get("type") in {"skybridge", "indoor_passage"} and data.get("floor") != "야외":
-                    return w * 3.5
-                return w
-
-            outdoor_path = _search(step_free, weight=outdoor_weight)
-            _try_add(outdoor_path, "야외 보행로 우선", ["야외위주"])
 
         # 5. 반복 페널티 기반 대안 경로 탐색
         alt_index = 1
