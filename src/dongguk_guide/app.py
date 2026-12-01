@@ -16,12 +16,14 @@ from pydantic import BaseModel, Field
 
 from . import route_advisor
 from .campus_courses import reference_courses
+from .classic_app import app as classic_app
 from .graph import find_shortest_route
 from .osm_walk import CampusWalkNetwork, distance_m
 from .unified_graph import UnifiedCampusGraph
 
 DATA = Path(__file__).resolve().parents[2] / "data"
 app = FastAPI(title="동국길잡이")
+app.mount("/classic", classic_app)
 
 
 def read(name: str) -> Any:

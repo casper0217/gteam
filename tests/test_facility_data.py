@@ -34,3 +34,37 @@ def test_pilot_facility_locations_and_services():
     assert [(f["name"], f["floor"]) for f in main if "우산 대여" in f["services"]] == [("학생서비스센터", "3층")]
     for records, name, floor in [(mj, "우체국", "1층"), (main, "카페 ING", None)]:
         assert [(f["area"], f["floor"]) for f in records if f["name"] == name] == [("outdoor", floor)]
+
+
+def test_campus_videos_are_official_and_complete():
+    data = read("campus_video_sources.json")
+    assert data["schema_version"] == 1
+    ids = [video["id"] for video in data["videos"]]
+    assert len(ids) == len(set(ids))
+    for video in data["videos"]:
+        for key in ("title", "url", "publisher", "published_on", "description_summary"):
+            assert video[key], key
+        assert video["url"].startswith("https://www.youtube.com/watch?v=")
+        assert video["publisher"].startswith("동국대학교")
+
+
+def test_campus_video_routes_have_photos_and_known_buildings():
+    building_ids = {b["id"] for b in read("campus_map_snapshot.json")["buildings"]}
+
+    def seconds(value):
+        minutes, secs = value.split(":")
+        return int(minutes) * 60 + int(secs)
+
+    for video in read("campus_video_sources.json")["videos"]:
+        items = [*video.get("observations", [])]
+        for route in video.get("routes", []):
+            times = [seconds(step["time"]) for step in route["steps"]]
+            assert times == sorted(times), route["id"]
+            assert [step["order"] for step in route["steps"]] == list(range(1, len(times) + 1))
+            for key in ("start_building_id", "end_building_id"):
+                assert route[key] is None or route[key] in building_ids
+            items += route["steps"]
+        for item in items:
+            assert item["text"]
+            assert set(item["building_ids"]) <= building_ids, item
+            assert (DATA / item["photo"]).is_file(), item["photo"]
