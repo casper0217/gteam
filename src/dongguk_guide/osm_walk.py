@@ -9,6 +9,8 @@ import networkx as nx
 
 NETWORK_DISTANCE_LIMIT_M = 45
 BLOCKED_FACILITIES = {"B50"}
+PEDESTRIAN_WAYS = {"footway", "pedestrian", "path", "steps"}
+RESTRICTED_ACCESS = {"no", "private", "customers", "permit"}
 
 
 def distance_m(first: tuple[float, float], second: tuple[float, float]) -> float:
@@ -27,6 +29,11 @@ class CampusWalkNetwork:
         blocked = set(data["blocked_nodes"])
         for way in data["ways"]:
             tags = way["tags"]
+            # A road with a sidewalk tag still describes the road centerline.
+            if tags["highway"] not in PEDESTRIAN_WAYS:
+                continue
+            if tags.get("foot", tags.get("access")) in RESTRICTED_ACCESS:
+                continue
             oneway = tags.get("oneway:foot")
             for a, b in zip(way["nodes"], way["nodes"][1:]):
                 if a in blocked or b in blocked:
@@ -81,3 +88,30 @@ class CampusWalkNetwork:
             "has_steps": any(edge["steps"] for edge in edges),
             "way_ids": list(dict.fromkeys(edge["way_id"] for edge in edges)),
         }
+
+    def partial_paths(
+        self, start: str, end: str, start_point: tuple[float, float], end_point: tuple[float, float],
+    ) -> list[list[list[float]]]:
+        if {start, end} & BLOCKED_FACILITIES:
+            return []
+        sections = []
+        for origin, point, target, reverse in (
+            (start, start_point, end_point, False), (end, end_point, start_point, True),
+        ):
+            anchors = self._anchors(origin, point)
+            if not anchors:
+                continue
+            # Keep the closest access candidate; searching farther anchors can jump a barrier.
+            node, _ = anchors[0]
+            graph = self.graph.reverse(copy=False) if reverse else self.graph
+            lengths, paths = nx.single_source_dijkstra(graph, node)
+            initial_gap = distance_m(self.nodes[node], target)
+            candidates = [
+                (distance_m(self.nodes[other], target) + 0.2 * length, other)
+                for other, length in lengths.items()
+                if length >= 10 and distance_m(self.nodes[other], target) < initial_gap - 10
+            ]
+            if candidates:
+                path = paths[min(candidates)[1]]
+                sections.append([list(self.nodes[item]) for item in (path[::-1] if reverse else path)])
+        return sections

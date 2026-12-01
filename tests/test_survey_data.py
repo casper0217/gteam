@@ -202,11 +202,13 @@ def test_automated_campus_route_narration_and_indoor_shortcut(monkeypatch):
     assert guide["start_name"] == "사회과학관"
     assert guide["end_name"] == "만해광장"
     assert any("2층" in s["text"] for s in guide["steps"])
-    assert [p["role"] for p in guide["roadview_points"]] == ["출발", "도착"]
+    assert [guide["roadview_points"][i]["role"] for i in (0, -1)] == ["출발", "도착"]
 
     # 문화관 3층 -> 경영관 2층 (실내 구름다리 자동 인식)
     bridge = ask(Question(query="문화관 3층에서 경영관 2층 가는 길"))
     b_guide = bridge["route"]["campus_guide"]
+    assert bridge["route"]["status"] == "reference"
+    assert bridge["route"]["paths"] == [[[127.0029115, 37.5573949], [127.0028888, 37.5573071]]]
     assert b_guide["indoor_shortcut"] is not None
     assert b_guide["indoor_shortcut"]["kind"] == "구름다리"
     assert any(s["phase"] == "건물 연결 통로" for s in b_guide["steps"])
@@ -219,11 +221,11 @@ def test_unmapped_indoor_connection_preserves_outdoor_path_and_floor_context(mon
 
     def outdoor(*args, **kwargs):
         return {
-            "status": "ok", "paths": [outdoor_path], "source": "카카오 도보",
+            "status": "ok", "paths": [outdoor_path], "source": "교내 보행로",
             "distance_m": 237, "message": "야외 237m", "guidance": ["야외 보행 안내"],
         }
 
-    monkeypatch.setattr(app_module, "kakao_route", outdoor)
+    monkeypatch.setattr(app_module, "_osm_campus_route", outdoor)
     monkeypatch.delenv("TMAP_APP_KEY", raising=False)
 
     initial = ask(Question(query="경영관 2층 가는 길"))
@@ -256,9 +258,10 @@ def test_unmapped_indoor_connection_preserves_outdoor_path_and_floor_context(mon
     assert option["preferred"] is False
 
 
-def test_failed_outdoor_lookup_does_not_create_a_straight_path(monkeypatch):
-    monkeypatch.delenv("KAKAO_REST_API_KEY", raising=False)
-    monkeypatch.delenv("TMAP_APP_KEY", raising=False)
+def test_missing_local_walk_does_not_create_a_straight_path(monkeypatch):
+    from dongguk_guide import app as app_module
+
+    monkeypatch.setattr(app_module, "osm_network", None)
     route = ask(Question(query="명진관에서 경영관 가는 길"))["route"]
     assert route["status"] == "route_unavailable"
     assert not route["paths"]
@@ -278,7 +281,7 @@ def test_verified_bridge_can_replace_walking_route_without_overlay(monkeypatch):
         "geometry": {"type": "LineString", "coordinates": bridge_path},
     }
     monkeypatch.setattr(app_module, "indoor_access_data", {"connections": [bridge, *remaining]})
-    monkeypatch.setattr(app_module, "kakao_route", lambda *args, **kwargs: {
+    monkeypatch.setattr(app_module, "_osm_campus_route", lambda *args, **kwargs: {
         "status": "ok", "message": "야외 237m", "paths": [bridge_path[:2]], "distance_m": 237,
     })
     monkeypatch.delenv("TMAP_APP_KEY", raising=False)
@@ -290,7 +293,7 @@ def test_verified_bridge_can_replace_walking_route_without_overlay(monkeypatch):
     assert route["campus_guide"]["using_indoor"] is True
 
 
-def test_campus_route_joins_approved_road_waypoints_without_guessing_crossings(monkeypatch):
+def test_campus_route_requires_stored_geometry_and_continuous_crossings(monkeypatch):
     from dongguk_guide import app as app_module
 
     start = [126.9998, 37.5580]
@@ -313,21 +316,13 @@ def test_campus_route_joins_approved_road_waypoints_without_guessing_crossings(m
     }
     monkeypatch.setattr(app_module, "campus_graph", graph)
 
-    def road_route(anchors, mode):
-        assert anchors == path
-        assert mode == "SHORTEST"
-        return {"paths": [path], "distance_m": 35, "guidance": ["횡단보도를 건너세요."]}
-
-    monkeypatch.setattr(app_module, "_kakao_walk", road_route)
+    assert app_module._campus_route("A", "C", None) is None
+    graph["edges"][1]["geometry"] = {"type": "LineString", "coordinates": path}
     route = app_module._campus_route("A", "C", None)
     assert route["paths"] == [[start, junction, crossing, end]]
-    assert route["distance_m"] == 50
-    assert route["guidance"] == ["횡단보도를 건너세요."]
+    assert route["distance_m"] == 45
 
-    def disconnected_route(anchors, mode):
-        return {"paths": [[crossing, end]], "distance_m": 20, "guidance": []}
-
-    monkeypatch.setattr(app_module, "_kakao_walk", disconnected_route)
+    graph["edges"][1]["geometry"]["coordinates"] = [crossing, end]
     assert app_module._campus_route("A", "C", None) is None
 
 
@@ -361,7 +356,8 @@ def test_school_walks_and_restricted_connections_are_text_references(monkeypatch
     guidance = campus["campus_guide"]["documented_walks"][0]
     assert "정각교 → 만해관 → 법학관" in guidance["title"]
     assert guidance["sources"]
-    assert not campus["paths"]
+    assert campus["status"] == "reference"
+    assert campus["paths"]
 
     dorm = ask(Question(query="신공학관에서 남산학사 가는 길"))["route"]
     option = dorm["campus_guide"]["indoor_option"]
@@ -380,16 +376,10 @@ def test_school_walks_and_restricted_connections_are_text_references(monkeypatch
     assert "6번 출구" not in wrong_exit["message"]
 
 
-def test_academic_sangnok_report_uses_building_anchor_and_student_dining_floor(monkeypatch):
-    from dongguk_guide import app as app_module
-
-    provider_path = [[127.0026, 37.5580], [126.9994, 37.5572]]
-    monkeypatch.setattr(app_module, "kakao_route", lambda *args, **kwargs: {
-        "status": "ok", "source": "카카오 도보", "distance_m": 530, "paths": [provider_path], "message": "카카오 도보",
-        "destination": kwargs.get("destination_info"),
-    })
+def test_academic_sangnok_report_uses_building_anchor_and_student_dining_floor():
     response = ask(Question(query="학술관 3층에서 상록원 식당에 밥 먹으러 가고 싶어"))
     route = response["route"]
+    assert route["status"] == "reference"
     assert route["source"] == "남쪽 교내 동선"
     assert route["reported_route"]["field_verified"] is False
     assert route["reported_route"]["step_free"] is None
@@ -398,15 +388,17 @@ def test_academic_sangnok_report_uses_building_anchor_and_student_dining_floor(m
     assert route["destination"]["floor"] == "2층"
     start = route["campus_guide"]["building_locations"]["start"]
     assert start["name"] == "학술관"
-    assert app_module._distance_m(start["lat"], start["lng"], route["paths"][0][0][1], route["paths"][0][0][0]) < 3
+    bridge_a, bridge_b, roadside, public_walk = route["paths"]
+    assert route["status"] == "reference"
+    assert bridge_a[0] == [127.0034632, 37.5580526]
+    assert bridge_a[-1] != bridge_b[0]
+    assert roadside[-1] != public_walk[0]
+    assert route["reported_route"]["arrival_reference"] != public_walk[-1]
+    assert route["campus_guide"]["roadview_points"][-1]["name"] == "상록원 임시 도착점"
     assert route["campus_guide"]["start_floor"] == "3층"
     assert route["reported_route"]["indoor_reference"]["connection_ids"] == ["culture-academic", "culture-management"]
-    assert any(step["phase"] == "승강기 참고" and "확인 필요" in step["text"] for step in route["campus_guide"]["steps"])
+    assert any(step["phase"] == "출발 쪽 연결" and "확인" in step["text"] for step in route["campus_guide"]["steps"])
 
-    alternative = next(i for i in route["alternatives"] if i["source"] == "카카오 도보")
-    assert alternative["paths"] == [provider_path]
-    assert alternative["campus_guide"]["access_offsets_m"]["start"] > 50
-    assert alternative["campus_guide"]["building_locations"]["start"] == start
 
 
 def test_academic_sangnok_report_does_not_override_explicit_floor_or_accessibility(monkeypatch):
@@ -418,3 +410,81 @@ def test_academic_sangnok_report_does_not_override_explicit_floor_or_accessibili
     assert "reported_route" not in accessible
     reverse = ask(Question(query="상록원에서 학술관 가는 길"))["route"]
     assert "reported_route" not in reverse
+
+
+
+def test_verified_route_combines_bridge_floor_change_and_walk_at_shared_junctions(monkeypatch):
+    from dongguk_guide import app as app_module
+
+    a, bridge, exit_point, b = [[127 + i * 0.0001, 37.558] for i in range(4)]
+    edges = []
+    for id_, start, end, floors, junctions, points, distance in (
+        ("bridge", "B34", "B33", ("3층", "4층"), ("academic", "bridge"), [a, bridge], 30),
+        ("stairs", "B33", "B33", ("4층", "3층"), ("bridge", "exit"), [bridge, exit_point], 20),
+        ("walk", "B33", "B42", ("3층", "2층"), ("exit", "sangnok"), [exit_point, b], 60),
+    ):
+        edges.append({
+            "id": id_, "label": id_, "from": start, "to": end, "verification": "verified",
+            "from_floor": floors[0], "to_floor": floors[1],
+            "from_junction": junctions[0], "to_junction": junctions[1], "distance_m": distance,
+            "geometry": {"type": "LineString", "coordinates": points},
+        })
+    monkeypatch.setattr(app_module, "campus_graph", {
+        "vertices": ["B34", "B33", "B42"], "edges": edges, "verified_transitions": [],
+    })
+    route = app_module.route_search("B34", "B42", start_floor="3층", end_floor="2층")
+    assert route["edge_ids"] == ["bridge", "stairs", "walk"]
+    assert route["paths"] == [[a, bridge, exit_point, b]]
+    assert route["distance_m"] == 110
+    assert "문화관 4층 → 문화관 3층" in route["guidance"][1]
+
+    assert app_module._campus_route("B34", "B42", None, start_floor="1층") is None
+    assert app_module._campus_route("B34", "B42", None, step_free=True) is None
+    edges[1]["to_floor"] = "4층"
+    assert app_module._campus_route("B34", "B42", None, start_floor="3층") is None
+
+
+def test_survey_points_persist_memos_and_retries_update_the_same_point(tmp_path, monkeypatch):
+    from dongguk_guide import app as app_module
+
+    monkeypatch.setattr(app_module, "DATA", tmp_path)
+    assert app_module.list_survey_points() == []
+    point = app_module.SurveyPoint(
+        id="ef18dff0-761c-4e64-9726-55392aa2c6ad",
+        latitude=37.5580864,
+        longitude=127.0035651,
+        memo="학술관 쪽 구름다리 문",
+    )
+    saved = app_module.save_survey_point(point)
+    assert app_module.list_survey_points() == [saved]
+
+    edited = app_module.save_survey_point(point.model_copy(update={"memo": "학술관 3층 구름다리 문"}))
+    assert app_module.list_survey_points() == [edited]
+    assert edited["latitude"] == 37.5580864
+    assert edited["memo"] == "학술관 3층 구름다리 문"
+
+
+def test_survey_line_preserves_order_and_coexists_with_saved_points(tmp_path, monkeypatch):
+    from dongguk_guide import app as app_module
+
+    monkeypatch.setattr(app_module, "DATA", tmp_path)
+    point = app_module.SurveyPoint(
+        id="ef18dff0-761c-4e64-9726-55392aa2c6ad",
+        latitude=37.558,
+        longitude=127.003,
+        memo="학술관 출입구",
+    )
+    saved_point = app_module.save_survey_point(point)
+    line = app_module.SurveyPoint(
+        id="ef18dff0-761c-4e64-9726-55392aa2c6ae",
+        latitude=37.558,
+        longitude=127.003,
+        memo="학술관에서 문화관으로 이어지는 통로",
+        path=[(127.003, 37.558), (127.0029, 37.5579), (127.0028, 37.5579)],
+    )
+    saved_line = app_module.save_survey_point(line)
+    assert saved_line["path"] == [list(point) for point in line.path]
+    assert app_module.list_survey_points() == [saved_point, saved_line]
+    edited = app_module.save_survey_point(line.model_copy(update={"memo": "구름다리"}))
+    assert edited["path"] == saved_line["path"]
+    assert app_module.list_survey_points() == [saved_point, edited]

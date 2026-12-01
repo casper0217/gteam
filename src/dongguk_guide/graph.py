@@ -8,7 +8,7 @@ from typing import Any
 import networkx as nx
 
 
-Arc = tuple[str, str, str, str, float]
+Arc = tuple[str, str, str, str, float, str | None, str | None]
 
 
 def _oriented_arcs(graph: Mapping[str, Any]) -> Iterator[Arc]:
@@ -18,18 +18,22 @@ def _oriented_arcs(graph: Mapping[str, Any]) -> Iterator[Arc]:
             continue
         start, end = edge.get("from"), edge.get("to")
         distance = edge.get("distance_m")
-        if start not in vertices or end not in vertices or start == end:
+        from_floor, to_floor = edge.get("from_floor"), edge.get("to_floor")
+        if start not in vertices or end not in vertices:
+            continue
+        if start == end and (not from_floor or not to_floor or from_floor == to_floor):
             continue
         if not isinstance(distance, (int, float)) or distance < 0:
             continue
         edge_id = edge["id"]
-        yield edge_id, "forward", start, end, float(distance)
+        yield edge_id, "forward", start, end, float(distance), from_floor, to_floor
         if edge.get("bidirectional") is True:
-            yield edge_id, "reverse", end, start, float(distance)
+            yield edge_id, "reverse", end, start, float(distance), to_floor, from_floor
 
 
 def find_shortest_route(
-    graph: Mapping[str, Any], start: str, end: str
+    graph: Mapping[str, Any], start: str, end: str, *,
+    start_floor: str | None = None, end_floor: str | None = None,
 ) -> dict[str, Any] | None:
     """승인된 연속 전환으로만 구성된 최단 경로를 반환합니다.
 
@@ -40,7 +44,7 @@ def find_shortest_route(
     vertices = set(graph.get("vertices", []))
     if start not in vertices or end not in vertices:
         return None
-    if start == end:
+    if start == end and (not start_floor or not end_floor or start_floor == end_floor):
         return {
             "status": "same_building",
             "vertices": [start],
@@ -67,19 +71,19 @@ def find_shortest_route(
     route_graph.add_node(target)
 
     for arc in arcs:
-        edge_id, direction, arc_start, arc_end, distance = arc
+        edge_id, direction, arc_start, arc_end, distance, from_floor, to_floor = arc
         state = (edge_id, direction, arc_start, arc_end)
         route_graph.add_node(state, arc=arc)
-        if arc_start == start:
+        if arc_start == start and (not start_floor or not from_floor or start_floor == from_floor):
             route_graph.add_edge(source, state, weight=distance)
-        if arc_end == end:
+        if arc_end == end and (not end_floor or not to_floor or end_floor == to_floor):
             route_graph.add_edge(state, target, weight=0.0)
 
     for incoming in arcs:
-        in_id, in_direction, _, via, _ = incoming
+        in_id, in_direction, _, via, _, _, arrival_floor = incoming
         for outgoing in arcs:
-            out_id, out_direction, out_start, _, out_distance = outgoing
-            if via != out_start:
+            out_id, out_direction, out_start, _, out_distance, departure_floor, _ = outgoing
+            if via != out_start or (arrival_floor and departure_floor and arrival_floor != departure_floor):
                 continue
             transition = (in_id, in_direction, via, out_id, out_direction)
             if transition not in transitions:

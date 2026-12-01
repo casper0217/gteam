@@ -33,7 +33,8 @@ def test_natural_route_request_can_choose_a_combined_course(monkeypatch):
     response = app.ask(app.Question(query="경영관에서 학술관까지 비 피해서 실내 위주로 갈래"))
     route = response["route"]
     assert route["status"] == "reference"
-    assert route["paths"] == []
+    assert len(route["paths"]) == 2
+    assert route["paths"][0][-1] != route["paths"][1][0]
     assert route["ai_recommendation"]["chosen"]
     assert route["ai_recommendation"]["preference"] == "indoors"
 
@@ -55,6 +56,7 @@ def test_model_failure_preserves_visible_routes(monkeypatch):
     monkeypatch.delenv("TMAP_APP_KEY", raising=False)
     response = app.ask(app.Question(query="학술관에서 상록원"))
     assert response["route"]["paths"]
+    assert response["route"]["status"] == "reference"
     assert response["route"]["ai_recommendation"] == {"status": "unavailable"}
 
 def test_route_followup_reuses_endpoints_and_supplies_new_preference(monkeypatch):

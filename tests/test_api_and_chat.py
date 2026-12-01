@@ -48,7 +48,9 @@ def test_demo_scenario_multiturn_route_and_correction(monkeypatch):
     assert step2["state"]["current_building_id"] == "myeongjin"
     assert step2["state"]["destination_building_id"] == "main"
     assert step2["state"]["pending_slot"] is None
-    assert step2["route"]["status"] == "route_unavailable"
+    assert step2["route"]["status"] == "reference"
+    assert step2["route"]["paths"]
+    assert step2["route"]["distance_m"] is None
 
     # 정정: "아니, 본관에서 출발해" -> 같은 건물(same_building)
     step3 = ask(Question(query="아니, 본관에서 출발해", state=ChatState(**step2["state"])))
@@ -76,11 +78,13 @@ def test_route_search_post_contract_and_errors(monkeypatch):
     assert same["distance_m"] is None
     assert same["destination"]["facility_id"] == "mj-printer"
 
-    # 미등록 경로 -> route_unavailable
+    # 명진관과 본관 사이의 연속 보행선이 미확인
     unavail = route_search_post(
         RouteRequest(start_building_id="myeongjin", end_building_id="main")
     )
-    assert unavail["status"] == "route_unavailable"
+    assert unavail["status"] == "reference"
+    assert unavail["paths"]
+    assert unavail["distance_m"] is None
 
     # 존재하지 않는 건물 ID -> 404
     with pytest.raises(HTTPException) as exc_404:
@@ -155,14 +159,13 @@ def test_print_request_prioritizes_current_floor_and_routes_to_selected_facility
     assert [f["floor"] for f in followup["facilities"]] == ["9층", "3층"]
 
 
-@pytest.mark.parametrize("provider_distance, expected", [(None, "campus"), (100, "campus"), (130, "campus"), (90, "kakao")])
-def test_verified_campus_path_is_compared_with_kakao(provider_distance, expected, monkeypatch):
+def test_verified_campus_path_takes_priority_over_public_walk(monkeypatch):
     from dongguk_guide import app as app_module
 
     campus = {"status": "ok", "distance_m": 100, "source": "campus"}
-    provider = {"status": "ok" if provider_distance is not None else "route_unavailable",
-                "distance_m": provider_distance, "source": "kakao"}
+    public = {"status": "ok", "distance_m": 80, "source": "공개 보행망"}
     monkeypatch.setattr(app_module, "_campus_route", lambda *args, **kwargs: campus)
-    monkeypatch.setattr(app_module, "kakao_route", lambda *args, **kwargs: provider)
-    monkeypatch.delenv("TMAP_APP_KEY", raising=False)
-    assert app_module._compute_route("B31", "B51")["source"] == expected
+    monkeypatch.setattr(app_module, "_osm_campus_route", lambda *args, **kwargs: public)
+    route = app_module._compute_route("B31", "B51")
+    assert route["source"] == "campus"
+    assert route["alternatives"] == [public]

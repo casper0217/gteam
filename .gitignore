@@ -18,3 +18,5 @@ $RECYCLE.BIN/
 .python-install/
 .uv-cache/
 .pytest_cache/
+
+/data/campus_survey_points.sqlite3*

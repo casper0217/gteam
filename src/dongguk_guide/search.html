@@ -46,10 +46,34 @@ form button{cursor:pointer;background:#233b30;color:white;border:0;border-radius
 #map-status{position:absolute;z-index:2;top:12px;left:12px;max-width:calc(100% - 48px);padding:7px 12px;border-radius:8px;background:#fff;box-shadow:0 2px 8px #0002;font-size:.88rem;pointer-events:none}
 .map-view-toggle{position:absolute;z-index:3;right:12px;bottom:14px;border:1px solid #274536;border-radius:8px;padding:7px 12px;background:#fff;color:#274536;font:inherit;font-size:.86rem;cursor:pointer;box-shadow:0 2px 8px #0003}
 .map-view-toggle[aria-pressed="true"]{background:#224938;color:white}
+#survey-panel{position:absolute;z-index:4;left:12px;right:12px;top:70px;max-width:420px;padding:10px;background:white;border:1px solid #a6afa7;border-radius:8px}
+#survey-panel textarea{display:block;width:100%;margin:6px 0;resize:vertical;font:inherit}
+#survey-list{max-height:min(30dvh,240px);overflow:auto;padding-left:26px;margin:6px 0}
+#survey-list:empty{display:none}
+#survey-list button{text-align:left;white-space:pre-wrap;overflow-wrap:anywhere}
+#survey-list li{margin-bottom:4px}
+#survey-list button[aria-pressed="true"]{background:#e6f0ea}
+.survey-coordinates{margin:4px 0;font-size:.82rem}
+#survey-toggle{bottom:14px;right:88px}
 .campus-pin{margin:0;padding:3px 7px;border:2px solid white;border-radius:8px;background:#285342;color:white;font-size:12px;cursor:pointer;box-shadow:0 2px 6px #0005}
 .route-badge{margin:0;padding:4px 9px;border:2px solid white;border-radius:999px;color:white;font-size:12px;font-weight:700;box-shadow:0 2px 8px #0006;white-space:nowrap}
 .route-badge.start{background:#1b7a43}
 .route-badge.end{background:#c0392b}
+.route-badge.transition{background:#9a4d00;font-size:11px}
+.route-card.unified{border-left:4px solid #1b7a43}
+.route-card.unified ol{list-style:none;padding-left:0;margin:8px 0;font-size:.9rem}
+.route-card.unified li{display:flex;align-items:flex-start;gap:6px;padding:4px 0;border-bottom:1px solid #f0f3ef}
+.route-card.unified li:last-child{border-bottom:0}
+.route-card.unified li.estimated{color:#7a5200}
+.zone-tag{flex:0 0 auto;font-size:.72rem;font-weight:700;padding:1px 6px;border-radius:4px;margin-top:2px}
+.zone-tag.indoor{background:#eef1f8;color:#2c4a8a}
+.zone-tag.link{background:#f7ece1;color:#8a4500}
+.zone-tag.outdoor{background:#e6f2ea;color:#1b683b}
+.route-card details.caveats{margin:8px 0 0;padding:7px 10px;background:#fff6e5;border-radius:8px;font-size:.82rem}
+.route-card details.caveats summary{cursor:pointer;font-weight:700;color:#7a4b00}
+.route-card details.caveats div{margin-top:3px}
+.route-legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:.78rem;margin-top:8px}
+.route-legend span::before{content:'';display:inline-block;width:18px;height:4px;margin-right:4px;vertical-align:middle;background:var(--c)}
 #roadview-panel{display:flex;flex-direction:column;height:42%;min-height:220px;border-top:2px solid #cfd8cf;background:#1d2420}
 #roadview-panel[hidden]{display:none}
 .rv-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;background:#233b30;color:white;flex-wrap:wrap}
@@ -92,7 +116,23 @@ form button{cursor:pointer;background:#233b30;color:white;border:0;border-radius
 <section class="visual-panel" aria-label="지도 및 거리뷰">
   <div class="map-wrap">
     <div id="map" aria-label="서울캠퍼스 지도" hidden></div>
-    <button id="map-view-toggle" class="map-view-toggle" type="button" aria-pressed="false" hidden>항공뷰</button>
+    <button id="map-view-toggle" class="map-view-toggle" type="button" aria-pressed="true" hidden>항공뷰</button>
+    <button id="survey-toggle" class="map-view-toggle" type="button" aria-controls="survey-panel" aria-pressed="false" hidden>조사 지점 표시</button>
+    <div id="survey-panel" hidden>
+      <label for="survey-mode">조사 유형</label>
+      <select id="survey-mode"><option value="point">출입구 점</option><option value="line">통로 선</option></select>
+      <p id="survey-hint" class="survey-coordinates">지도에서 출입구 위치를 클릭하세요.</p>
+      <ol id="survey-list" aria-label="조사 지점"></ol>
+      <section id="survey-editor" hidden>
+        <label for="survey-points">선택한 항목 메모</label>
+        <p id="survey-coordinates" class="survey-coordinates"></p>
+        <textarea id="survey-points" rows="2" maxlength="500" placeholder="예: 문화관 4층, 학술관 구름다리 입구"></textarea>
+        <button id="survey-save" class="secondary-btn" type="button">지점 저장</button>
+        <button id="survey-discard" class="secondary-btn" type="button">초안 지우기</button>
+        <button id="survey-undo" class="secondary-btn" type="button" hidden>마지막 꼭짓점 빼기</button>
+      </section>
+      <span id="survey-status" role="status"></span>
+    </div>
     <p id="map-status" role="status">카카오맵을 준비하는 중입니다.</p>
     <a id="map-source" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" hidden>© OpenStreetMap contributors</a>
   </div>
@@ -154,6 +194,181 @@ async function postJson(url, payload) {
   return body;
 }
 
+function initSurveyPoints() {
+  const toggle = document.querySelector('#survey-toggle');
+  const panel = document.querySelector('#survey-panel');
+  const list = document.querySelector('#survey-list');
+  const editor = document.querySelector('#survey-editor');
+  const coordinates = document.querySelector('#survey-coordinates');
+  const notes = document.querySelector('#survey-points');
+  const status = document.querySelector('#survey-status');
+  const save = document.querySelector('#survey-save');
+  const discard = document.querySelector('#survey-discard');
+  const mode = document.querySelector('#survey-mode');
+  const hint = document.querySelector('#survey-hint');
+  const undo = document.querySelector('#survey-undo');
+  mode.onchange = () => {
+    hint.textContent = mode.value === 'line'
+      ? '통로 시작점, 꺾이는 곳, 끝점을 차례로 클릭하세요.'
+      : '지도에서 출입구 위치를 클릭하세요.';
+  };
+  const points = [];
+  let selected = null;
+  let loading = false;
+  let loaded = false;
+  let saving = false;
+
+  function render() {
+    list.replaceChildren();
+    points.forEach((point, index) => {
+      const number = String(index + 1);
+      point.badge.textContent = number;
+      point.badge.title = point.draft || point.memo || '미저장 지점';
+      point.marker.setMap(panel.hidden ? null : map);
+      if (point.line) {
+        point.line.setPath(point.path.map(([lng, lat]) => new kakao.maps.LatLng(lat, lng)));
+        point.line.setMap(!panel.hidden && point.path.length >= 2 ? map : null);
+      }
+      const item = document.createElement('li');
+      const label = (point.line ? '통로 · ' : '출입구 · ') + (point.draft || point.memo || '메모 없음') + (point.saved ? '' : ' · 미저장');
+      const button = add(item, 'button', label);
+      button.type = 'button';
+      button.className = 'secondary-btn';
+      button.setAttribute('aria-pressed', String(point === selected));
+      button.onclick = () => select(point, true);
+      list.append(item);
+    });
+    editor.hidden = !selected;
+    if (!selected) return;
+    coordinates.textContent = selected.line
+      ? '꼭짓점 ' + selected.path.length + '개'
+      : selected.latitude.toFixed(7) + ', ' + selected.longitude.toFixed(7);
+    save.textContent = selected.line ? '통로 저장' : '지점 저장';
+    undo.hidden = !selected.line || selected.saved || selected.path.length < 2;
+    notes.value = selected.draft;
+    discard.hidden = selected.saved;
+  }
+
+  function select(point, pan = false) {
+    if (saving) return;
+    selected = point;
+    if (pan) map.panTo(point.position);
+    render();
+    status.textContent = '';
+  }
+
+  function addPoint(data, saved) {
+    const position = new kakao.maps.LatLng(data.latitude, data.longitude);
+    const badge = document.createElement('button');
+    badge.type = 'button';
+    badge.className = 'route-badge start';
+    const point = {
+      ...data, saved, draft: data.memo, position, badge,
+      marker: new kakao.maps.CustomOverlay({position, content: badge, clickable: true, yAnchor: 1, zIndex: 4}),
+    };
+    if (data.path) {
+      point.line = new kakao.maps.Polyline({
+        strokeColor: '#b05713', strokeWeight: 5, strokeOpacity: 0.95, zIndex: 3,
+      });
+    }
+    badge.onclick = () => select(point);
+    points.push(point);
+    return point;
+  }
+
+  toggle.hidden = false;
+  toggle.onclick = async () => {
+    panel.hidden = !panel.hidden;
+    toggle.setAttribute('aria-pressed', String(!panel.hidden));
+    render();
+    if (panel.hidden || loaded || loading) return;
+    loading = true;
+    status.textContent = '저장된 지점을 불러오는 중…';
+    try {
+      const records = await get('/campus/survey-points');
+      for (const record of records) addPoint(record, true);
+      loaded = true;
+      render();
+      status.textContent = records.length ? '저장된 지점 ' + records.length + '개' : '';
+    } catch {
+      status.textContent = '지점을 불러오지 못했습니다. 패널을 다시 열어 주세요.';
+    } finally {
+      loading = false;
+    }
+  };
+
+  kakao.maps.event.addListener(map, 'click', ({latLng}) => {
+    if (panel.hidden || !loaded || saving) return;
+    const latitude = Number(latLng.getLat().toFixed(7));
+    const longitude = Number(latLng.getLng().toFixed(7));
+    const isLine = mode.value === 'line';
+    if (isLine && selected?.line && !selected.saved) {
+      const [lastLng, lastLat] = selected.path.at(-1);
+      if (lastLng === longitude && lastLat === latitude) return;
+      if (selected.path.length >= 200) {
+        status.textContent = '꼭짓점은 한 통로에 200개까지 추가할 수 있어요.';
+        return;
+      }
+      selected.path.push([longitude, latitude]);
+      render();
+      return;
+    }
+    select(addPoint({
+      id: crypto.randomUUID(), latitude, longitude, memo: '',
+      path: isLine ? [[longitude, latitude]] : null,
+    }, false));
+    if (!isLine) notes.focus({preventScroll: true});
+  });
+  notes.oninput = () => { if (selected) selected.draft = notes.value; };
+  undo.onclick = () => {
+    if (saving || !selected?.line || selected.saved || selected.path.length < 2) return;
+    selected.path.pop();
+    render();
+  };
+  save.onclick = async () => {
+    if (!selected || saving) return;
+    const point = selected;
+    if (point.line && point.path.length < 2) {
+      status.textContent = '통로의 끝점을 지도에 추가해 주세요.';
+      return;
+    }
+    const memo = point.draft.trim();
+    if (!memo) {
+      status.textContent = '지점 메모를 입력해 주세요.';
+      notes.focus();
+      return;
+    }
+    saving = true;
+    save.disabled = notes.disabled = discard.disabled = true;
+    status.textContent = '저장 중…';
+    try {
+      const saved = await postJson('/campus/survey-points', {
+        id: point.id, latitude: point.latitude, longitude: point.longitude, memo, path: point.path,
+      });
+      point.memo = point.draft = saved.memo;
+      point.saved = true;
+      render();
+      status.textContent = point.line
+        ? '통로를 저장하고 길찾기에 바로 반영했습니다.'
+        : '출입구를 저장하고 길찾기에 바로 반영했습니다.';
+    } catch {
+      status.textContent = '저장하지 못했습니다. 다시 시도해 주세요.';
+    } finally {
+      saving = false;
+      save.disabled = notes.disabled = discard.disabled = false;
+    }
+  };
+  discard.onclick = () => {
+    if (!selected || selected.saved || saving) return;
+    selected.marker.setMap(null);
+    selected.line?.setMap(null);
+    points.splice(points.indexOf(selected), 1);
+    selected = null;
+    render();
+    status.textContent = '임시 지점을 지웠습니다.';
+  };
+}
+
 // 카카오맵 + 로드뷰 초기화
 get('/map/config').then(({javascript_key: key}) => {
   if (!key) {
@@ -169,8 +384,11 @@ get('/map/config').then(({javascript_key: key}) => {
     if (!window.kakao?.maps?.load) return script.onerror();
     kakao.maps.load(() => {
       mapBox.hidden = false;
-      map = new kakao.maps.Map(mapBox, {center: new kakao.maps.LatLng(37.5582, 127.0005), level: 3});
+      map = new kakao.maps.Map(mapBox, {
+        center: new kakao.maps.LatLng(37.5582, 127.0005), level: 3, mapTypeId: kakao.maps.MapTypeId.HYBRID,
+      });
       roadviewClient = new kakao.maps.RoadviewClient();
+      initSurveyPoints();
       const aerialToggle = document.querySelector('#map-view-toggle');
       aerialToggle.hidden = false;
       aerialToggle.onclick = () => {
@@ -270,9 +488,83 @@ rvClose.onclick = () => {
   if (map) map.relayout();
 };
 
+const UNIFIED_STYLE = {
+  walk: { color: '#1f5bd2', style: 'solid', label: '보행로' },
+  outdoor_bridge: { color: '#1f5bd2', style: 'solid', label: '교내 다리' },
+  outdoor_stairs: { color: '#7b3fb5', style: 'solid', label: '야외 계단' },
+  campus_road: { color: '#d9822b', style: 'shortdash', label: '교내 도로' },
+  entrance: { color: '#6f7a70', style: 'shortdot', label: '출입구 연결(추정)' },
+  skybridge: { color: '#9a4d00', style: 'solid', label: '구름다리·연결통로' },
+  indoor_passage: { color: '#9a4d00', style: 'solid', label: '구름다리·연결통로' },
+};
+
+function renderUnifiedVisuals(unified, route) {
+  const bounds = new kakao.maps.LatLngBounds();
+  const toLatLng = ([lng, lat]) => {
+    const position = new kakao.maps.LatLng(lat, lng);
+    bounds.extend(position);
+    return position;
+  };
+  const dirs = unified.directions || [];
+  for (const step of dirs) {
+    const coords = (step.coordinates || []).filter((pt, i, arr) => i === 0 || pt[0] !== arr[i - 1][0] || pt[1] !== arr[i - 1][1]);
+    const style = UNIFIED_STYLE[step.kind];
+    if (style && coords.length >= 2) {
+      routeLines.push(new kakao.maps.Polyline({
+        map, path: coords.map(toLatLng), zIndex: 2, strokeOpacity: 0.95,
+        strokeWeight: step.kind === 'skybridge' || step.kind === 'indoor_passage' ? 8 : 6,
+        strokeColor: style.color, strokeStyle: style.style,
+      }));
+    }
+    // 구름다리·연결통로만 다리 중간 지점에 배지 표시 (건물 내 승강기/계단은 출발·도착 배지에 통합해 겹침 방지)
+    if (['skybridge', 'indoor_passage'].includes(step.kind) && coords.length) {
+      const a = coords[0];
+      const b = coords.at(-1);
+      const midLat = (a[1] + b[1]) / 2;
+      const midLng = (a[0] + b[0]) / 2;
+      const shortLabel = step.text.split(' · ')[0];
+      addRouteBadge(midLat, midLng, shortLabel, 'transition');
+      bounds.extend(new kakao.maps.LatLng(midLat, midLng));
+    }
+  }
+  const segments = unified.segments || [];
+  const first = segments[0]?.coordinates?.[0];
+  const last = segments.at(-1)?.coordinates?.at(-1);
+  const guide = route.campus_guide || {};
+  const firstStep = dirs[0];
+  const lastStep = dirs.at(-1);
+  const startIndoorHint = firstStep && ['stairs', 'elevator'].includes(firstStep.kind)
+    ? ` (${firstStep.kind === 'elevator' ? '승강기' : '계단'})` : '';
+  const endIndoorHint = lastStep && ['stairs', 'elevator'].includes(lastStep.kind)
+    ? ` (${lastStep.kind === 'elevator' ? '승강기' : '계단'})` : '';
+  if (first) {
+    addRouteBadge(
+      first[1], first[0],
+      '출발 · ' + (guide.start_name || '') + (unified.start_floor && unified.start_floor !== '야외' ? ' ' + unified.start_floor : '') + startIndoorHint,
+      'start',
+    );
+  }
+  if (last) {
+    addRouteBadge(
+      last[1], last[0],
+      '도착 · ' + (guide.end_name || '') + (unified.end_floor && unified.end_floor !== '야외' ? ' ' + unified.end_floor : '') + endIndoorHint,
+      'end',
+    );
+  }
+  map.relayout();
+  map.setBounds(bounds, 56, 56, 56, 56);
+  mapStatus.textContent = `교내 통합 경로 약 ${unified.distance_m}m · 도보 약 ${unified.walk_minutes}분`
+    + (unified.confidence === 'verified' ? '' : ' · 추정 구간 포함');
+  if (segments.some(seg => seg.type !== 'entrance')) mapSource.hidden = false;
+}
+
 function renderRouteVisuals(route) {
   clearRouteVisuals();
   if (!map) return;
+  if (route.unified_route?.status === 'continuous' && route.unified_route.directions?.length) {
+    renderUnifiedVisuals(route.unified_route, route);
+    return;
+  }
   const guide = route.campus_guide;
   const bounds = new kakao.maps.LatLngBounds();
   const sections = (route.paths || []).filter(points => points.length >= 2);
@@ -285,25 +577,27 @@ function renderRouteVisuals(route) {
     const reported = route.reported_route;
     routeLines.push(new kakao.maps.Polyline({
       map, path: path.length === 1 ? path[0] : path, strokeWeight: 6,
-      strokeColor: reported ? '#c62e27' : '#1f5bd2', strokeStyle: 'solid', strokeOpacity: 0.94, zIndex: 2,
+      strokeColor: route.status === 'reference' ? '#b05713' : '#1f5bd2', strokeStyle: route.status === 'reference' || route.mapped_access === false ? 'shortdash' : 'solid', strokeOpacity: 0.94, zIndex: 2,
     }));
     const [startLng, startLat] = sections[0][0];
     const [endLng, endLat] = sections.at(-1).at(-1);
     const indoor = guide?.using_indoor ? guide.indoor_option : null;
     const locations = guide?.building_locations || {};
     const offsets = guide?.access_offsets_m || {};
-    const departure = offsets.start ? '보행선 시작점' : route.start_access === false ? '출발 인근' : '출발';
-    const arrival = offsets.end ? '보행선 종료점' : route.end_access === false ? '도착 인근' : '도착';
+    const departure = route.status === 'reference' ? '표시 구간 시작' : offsets.start ? '보행선 시작점' : route.start_access === false ? '출발 인근' : '출발';
+    const arrival = route.status === 'reference' ? '표시 구간 끝' : offsets.end ? '보행선 종료점' : route.end_access === false ? '도착 인근' : '도착';
     const startLabel = indoor?.from_label || guide?.start_name || '보행 시작점';
     const endLabel = indoor?.to_label || guide?.end_name || '보행 끝점';
 
-    if (reported && locations.start) {
-      addRouteBadge(locations.start.lat, locations.start.lng, '출발 건물 · ' + locations.start.name, 'start');
-      bounds.extend(new kakao.maps.LatLng(locations.start.lat, locations.start.lng));
+    if (reported) {
+      addRouteBadge(startLat, startLng, reported.depart_access, 'start');
+      if (locations.start) bounds.extend(new kakao.maps.LatLng(locations.start.lat, locations.start.lng));
     } else {
-      addRouteBadge(startLat, startLng, offsets.start ? departure : departure + ' · ' + startLabel, 'start');
+      addRouteBadge(startLat, startLng, offsets.start || route.status === 'reference' ? departure : departure + ' · ' + startLabel, 'start');
     }
-    addRouteBadge(endLat, endLng, reported ? reported.arrival_access : offsets.end ? arrival : arrival + ' · ' + endLabel, 'end');
+    const [arrivalLng, arrivalLat] = reported?.arrival_reference || [endLng, endLat];
+    addRouteBadge(arrivalLat, arrivalLng, reported ? reported.arrival_access : offsets.end || route.status === 'reference' ? arrival : arrival + ' · ' + endLabel, 'end');
+    bounds.extend(new kakao.maps.LatLng(arrivalLat, arrivalLng));
 
     for (const [role, label] of [['start', '출발 건물'], ['end', '도착 건물']]) {
       const location = locations[role];
@@ -316,7 +610,7 @@ function renderRouteVisuals(route) {
     map.relayout();
     map.setBounds(bounds, 56, 56, 56, 56);
     mapStatus.textContent = (route.source || '도보 경로') + (
-      reported ? ' · 항공뷰 제보 위치' : sections.length > 1 || offsets.start || offsets.end ? ' · 접점 확인 필요' : ''
+      route.status === 'reference' ? ' · 참고선 · 개방 및 연결 확인 필요' : sections.length > 1 || route.mapped_access === false || offsets.start || offsets.end ? ' · 접점 확인 필요' : ''
     );
     if (route.attribution) mapSource.hidden = false;
     return;
@@ -338,20 +632,75 @@ function renderRouteVisuals(route) {
     ? '건물 위치 · 실내 연결은 안내 참고' : '지도에 표시할 보행선이 없습니다.';
 }
 
+function renderUnifiedCard(parent, unified, route, onSelectRoute = null) {
+  const card = document.createElement('section');
+  card.className = 'route-card unified';
+  const guide = route.campus_guide || {};
+  const floorText = floor => floor && floor !== '야외' ? ' ' + floor : '';
+  const badge = unified.is_popular ? '★ 인기 추천 · ' : '';
+  const countText = unified.selection_count > 0 ? ` · 선택 ${unified.selection_count}회` : '';
+  add(card, 'h3', badge + (unified.label || '교내 통합 경로') + (unified.confidence === 'verified' ? '' : ' · 추정 구간 포함'));
+  add(card, 'p', `${guide.start_name || '출발'}${floorText(unified.start_floor)} → ${guide.end_name || '도착'}${floorText(unified.end_floor)} · 약 ${unified.distance_m}m · 도보 약 ${unified.walk_minutes}분${countText}`).className = 'route-summary';
+  const list = document.createElement('ol');
+  for (const step of unified.directions) {
+    const item = document.createElement('li');
+    if (!step.verified) item.className = 'estimated';
+    const isIndoor = ['stairs', 'elevator'].includes(step.kind);
+    const isLink = ['skybridge', 'indoor_passage'].includes(step.kind);
+    const tag = add(item, 'span', isIndoor ? '실내' : isLink ? '연결' : '야외');
+    tag.className = 'zone-tag ' + (isIndoor ? 'indoor' : isLink ? 'link' : 'outdoor');
+    add(item, 'span', step.text);
+    list.append(item);
+  }
+  card.append(list);
+  if (unified.caveats?.length) {
+    const box = document.createElement('details');
+    box.className = 'caveats';
+    add(box, 'summary', `확인 필요 ${unified.caveats.length}건 보기`);
+    for (const caveat of unified.caveats) add(box, 'div', '· ' + caveat);
+    card.append(box);
+  }
+  const legend = add(card, 'div', '');
+  legend.className = 'route-legend';
+  const shown = new Set();
+  for (const step of unified.directions) {
+    const style = UNIFIED_STYLE[step.kind];
+    if (!style || shown.has(style.label)) continue;
+    shown.add(style.label);
+    const chip = add(legend, 'span', style.label);
+    chip.style.setProperty('--c', style.color);
+  }
+  if (onSelectRoute && unified.route_key && unified.start_building_id && unified.end_building_id) {
+    const selectBtn = add(card, 'button', '이 경로로 선택하기');
+    selectBtn.type = 'button';
+    selectBtn.className = 'secondary-btn';
+    selectBtn.style.marginTop = '8px';
+    selectBtn.onclick = async () => {
+      selectBtn.disabled = true;
+      selectBtn.textContent = '선택 반영됨';
+      await onSelectRoute(unified);
+    };
+  }
+  parent.append(card);
+}
+
 function renderRouteSteps(parent, route) {
+  if (route.unified_route?.status === 'continuous' && route.unified_route.directions?.length) {
+    renderUnifiedCard(parent, route.unified_route, route);
+  }
   const guide = route.campus_guide;
   if (!guide) return;
   const indoor = guide.indoor_option;
   const outdoor = document.createElement('section');
   outdoor.className = 'route-card outdoor';
   if (route.status !== 'same_building') {
-    const title = route.reported_route ? '남쪽 교내 동선 · 제보'
+    const title = route.reported_route ? '남쪽 교내 동선 · 접근 참고'
       : route.status === 'ok' ? '선택된 보행 경로'
       : route.status === 'reference' ? '교내 연결 동선 · 현장 확인 필요' : '보행 경로 조회';
     add(outdoor, 'h3', title);
     add(outdoor, 'p', route.message).className = 'route-summary';
     if (route.reported_route) {
-      add(outdoor, 'p', '항공뷰에 표시된 동선을 옮긴 참고선이에요. 실제 출입문과 층 연결은 확인이 필요해요.').className = 'route-summary';
+      add(outdoor, 'p', '저장한 구름다리와 항공뷰·공개 보행망의 접근 구간을 표시했어요. 실제로 이어지는지 확인이 필요한 구간은 비워 뒀어요.').className = 'route-summary';
     }
   }
   for (const step of guide.steps) {
@@ -369,7 +718,7 @@ function renderRouteSteps(parent, route) {
     source.rel = 'noopener noreferrer';
     source.className = 'route-source';
   }
-  if (!route.reported_route && guide.roadview_points?.length) {
+  if (guide.roadview_points?.length) {
     const roadviewButton = add(outdoor, 'button', '주변 거리뷰 보기');
     roadviewButton.className = 'secondary-btn';
     roadviewButton.type = 'button';
@@ -414,6 +763,62 @@ function renderRouteSteps(parent, route) {
 }
 
 function showSelectableRoute(parent, route, currentReq) {
+  const unifiedList = (route.unified_routes || []).filter(r => r.status === 'continuous' && r.directions?.length);
+  if (unifiedList.length) {
+    const panel = document.createElement('div');
+    const buttons = document.createElement('div');
+    buttons.className = 'route-options';
+    buttons.setAttribute('role', 'group');
+    buttons.setAttribute('aria-label', '추천 경로 선택 (인기순)');
+    parent.append(buttons, panel);
+
+    const recordedKeys = new Set();
+    const recordSelection = async (unified, btn) => {
+      if (!unified.route_key || !unified.start_building_id || !unified.end_building_id) return;
+      if (recordedKeys.has(unified.route_key)) return;
+      recordedKeys.add(unified.route_key);
+      try {
+        const res = await postJson('/route/select', {
+          start_building_id: unified.start_building_id,
+          end_building_id: unified.end_building_id,
+          route_key: unified.route_key,
+        });
+        if (typeof res.selection_count === 'number') {
+          unified.selection_count = res.selection_count;
+          if (btn) btn.textContent = formatUnifiedButtonLabel(unified);
+        }
+      } catch (_err) {
+        recordedKeys.delete(unified.route_key);
+      }
+    };
+
+    const formatUnifiedButtonLabel = u => {
+      const prefix = u.is_popular ? '★ ' : '';
+      const count = u.selection_count > 0 ? ` · ${u.selection_count}회` : '';
+      return `${prefix}${u.label || '경로'} ${u.distance_m}m (${u.walk_minutes}분)${count}`;
+    };
+
+    const selectOption = (unified, button, shouldRecord) => {
+      if (currentReq !== requestNumber) return;
+      for (const child of buttons.children) child.setAttribute('aria-pressed', String(child === button));
+      panel.replaceChildren();
+      renderUnifiedCard(panel, unified, route, u => recordSelection(u, button));
+      clearRouteVisuals();
+      if (map) renderUnifiedVisuals(unified, route);
+      if (shouldRecord) recordSelection(unified, button);
+    };
+
+    unifiedList.forEach((unified, index) => {
+      const button = add(buttons, 'button', formatUnifiedButtonLabel(unified));
+      button.type = 'button';
+      button.className = 'secondary-btn';
+      button.setAttribute('aria-pressed', String(index === 0));
+      button.onclick = () => selectOption(unified, button, true);
+    });
+    selectOption(unifiedList[0], buttons.children[0], false);
+    return;
+  }
+
   const options = [route, ...(route.alternatives || [])];
   const panel = document.createElement('div');
   const recommendation = route.ai_recommendation;
