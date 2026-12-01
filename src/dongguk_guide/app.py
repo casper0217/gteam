@@ -14,9 +14,9 @@ from fastapi import FastAPI, HTTPException, Query
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, Field
 
-from . import route_advisor
+from . import menus, route_advisor
 from .campus_courses import reference_courses
-from .classic_app import app as classic_app
+from .classic_app import app as classic_app, card_menu
 from .graph import find_shortest_route
 from .osm_walk import CampusWalkNetwork, distance_m
 from .unified_graph import UnifiedCampusGraph
@@ -367,6 +367,90 @@ def buildings():
         {key: value for key, value in item.items() if key != "facilities"}
         for item in catalog["buildings"]
     ]
+
+
+def _destination_services(building_id: str) -> list[dict[str, Any]]:
+    building_id = _canonical_building_id(building_id)
+    if building_id not in _all_known_building_ids():
+        return []
+    building_name = _building_name(building_id)
+    building_names = {building_name, building_name.split("(")[0].strip()}
+    location_prefix = re.compile(
+        r"^(?:" + "|".join(re.escape(name) for name in sorted(building_names, key=len, reverse=True))
+        + r")(?=\s|\(|$)"
+    )
+    services = []
+    for card in snapshot["facilities"]:
+        description = card.get("description") or ""
+        location = re.search(r"^\s*📍?\s*위치\s*:\s*([^\r\n]+)", description, re.MULTILINE)
+        place = location[1].strip() if location else description.split("\n", 1)[0].strip()
+        if location_prefix.match(place) and (location or _extract_floor(place)):
+            name = card["category"] if normalize(card["name"]) == normalize(place) else card["name"]
+            services.append({
+                "id": card["id"], "name": name, "category": card["category"],
+                "location": place, "description": description,
+                "source_url": card["source_url"], "has_menu": card["id"] in menus.CARD_SOURCES,
+            })
+    known_locations = {(normalize(s["name"]), _extract_floor(s["location"])) for s in services}
+    for facility in FACILITIES_BY_ID.values():
+        if facility["building_id"] != building_id:
+            continue
+        if (normalize(facility["name"]), _extract_floor(facility["floor"] or "")) in known_locations:
+            continue
+        services.append({
+            "id": facility["id"], "name": facility["name"], "category": "교내 시설",
+            "location": _format_location(facility), "description": " · ".join(facility["services"]),
+            "source_url": None, "has_menu": False,
+        })
+    return services
+
+
+def _destination_service_reply(query: str, state: ChatState) -> dict[str, Any] | None:
+    building_id = state.destination_building_id
+    if state.intent != "route_search" or state.pending_slot or not building_id:
+        return None
+    phrase = normalize(query)
+    term = _facility_term(phrase, None)
+    if any(word in phrase for word in ("프린트", "프린터", "인쇄", "출력")):
+        term = "프린터기"
+    elif any(word in phrase for word in ("학식", "식당", "식단")):
+        term = "식당"
+    if not term:
+        return None
+    token = normalize(SYNONYM_MAP.get(normalize(term), term))
+    matches = []
+    for service in _destination_services(building_id):
+        facility = FACILITIES_BY_ID.get(service["id"], {})
+        fields = [service["name"], service["category"], *facility.get("aliases", []), *facility.get("services", [])]
+        if any(token in normalize(field or "") for field in fields):
+            matches.append(service)
+    name = _building_name(building_id)
+    if not matches:
+        return chat_response(f"{name}에서 등록된 {term} 정보를 찾지 못했어요.", state=state, intent="facility_lookup")
+    message = f"{name}의 {term} 위치입니다. " + ", ".join(dict.fromkeys(item["location"] for item in matches))
+    if token == "프린터기" and not any(re.search(r"\d[\d,]*\s*원|[￦₩]\s*\d", item["description"]) for item in matches):
+        message += "\n인쇄 가격은 확인된 자료가 없습니다."
+    answer = chat_response(message, state=state, intent="facility_lookup")
+    answer["destination_services"] = {"building_id": building_id, "title": f"{name} {term} 안내", "options": matches}
+    return answer
+
+
+@app.get("/campus/buildings/{building_id}/services/{service_id}")
+def destination_service(building_id: str, service_id: str):
+    selected = next((item for item in _destination_services(building_id) if item["id"] == service_id), None)
+    if selected is None:
+        raise HTTPException(404, "이 건물에 등록된 서비스가 아닙니다.")
+    menu = card_menu(service_id) if selected["has_menu"] else None
+    if menu:
+        menu = dict(menu)
+        if menu.get("image_url"):
+            menu["image_url"] = "/classic" + menu["image_url"]
+        if not menu.get("source_url"):
+            source, _ = menus.CARD_SOURCES[service_id]
+            menu["source_url"] = {
+                "coop": menus.COOP_WEEK_URL, "dorm": menus.DORM_LIST_URL, "dflex": menus.DFLEX_LIST_URL,
+            }[source]
+    return {"service": selected, "menu": menu}
 
 
 @app.get("/facilities/search")
@@ -1170,7 +1254,7 @@ def _execute_route_for_chat(state: ChatState) -> dict[str, Any]:
     )
     if unified_text:
         message = unified_text
-    return chat_response(
+    answer = chat_response(
         message,
         state=state,
         intent="route_search",
@@ -1180,6 +1264,15 @@ def _execute_route_for_chat(state: ChatState) -> dict[str, Any]:
         start_id=state.current_building_id,
         mode=mode,
     )
+    services = _destination_services(state.destination_building_id)
+    if state.destination_building_id in _all_known_building_ids():
+        answer["destination_services"] = {
+            "building_id": state.destination_building_id,
+            "title": f"{_building_name(state.destination_building_id)} 편의시설",
+            "options": services,
+            "question": f"{_building_name(state.destination_building_id)}에서 어떤 편의시설을 이용하고 싶으세요? 예: 프린트, 식당, 편의점",
+        }
+    return answer
 
 
 def _sort_local_facilities(facilities: list[dict[str, Any]], start_floor: str | None) -> list[dict[str, Any]]:
@@ -1744,6 +1837,11 @@ def _ask_local(question: Question):
             if state.intent == "nearest_facility" and state.facility_query:
                 return _handle_nearest(state.facility_query, state)
 
+    if not start and not target and not is_route and not is_nearest:
+        service_reply = _destination_service_reply(question.query, state)
+        if service_reply is not None:
+            return service_reply
+
     walk = _documented_walk_for_text(phrase)
     if walk:
         titles = " · ".join(source["title"] for source in walk["sources"])
@@ -1847,6 +1945,9 @@ def _ask_local(question: Question):
             f"현재 위치를 {_building_name(target_id)}{f' {target_floor}' if target_floor else ''}로 기억할게요. 무엇을 찾으세요?",
             state=new_state,
         )
+
+    if target_is_building and target_id and not target_floor:
+        return _begin_route(new_state, target_id, prompt_floor_if_unknown=ask_floor)
 
     new_state.intent = "facility_lookup"
     new_state.destination_building_id = target_id

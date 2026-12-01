@@ -874,6 +874,73 @@ function showSelectableRoute(parent, route, currentReq) {
   }
 }
 
+async function showDestinationServices(reply, destination) {
+  const section = document.createElement('article');
+  add(section, 'h3', destination.title);
+  const menuPanels = [];
+  for (const option of destination.options) {
+    const facility = document.createElement('section');
+    add(facility, 'h4', option.name);
+    add(facility, 'p', option.description || option.location).style.whiteSpace = 'pre-line';
+    if (option.source_url) {
+      const source = add(facility, 'a', '캠퍼스맵 시설 정보');
+      source.href = option.source_url;
+      source.target = '_blank';
+      source.rel = 'noopener noreferrer';
+    }
+    if (option.has_menu) {
+      const panel = document.createElement('div');
+      panel.setAttribute('aria-live', 'polite');
+      add(panel, 'p', '학교 공식 학식 메뉴를 불러오는 중…');
+      facility.append(panel);
+      menuPanels.push({id: option.id, panel});
+    }
+    section.append(facility);
+  }
+  reply.append(section);
+  for (const {id, panel: details} of menuPanels) {
+    if (!section.isConnected) return;
+    try {
+      const building = encodeURIComponent(destination.building_id);
+      const {menu} = await get('/campus/buildings/' + building + '/services/' + encodeURIComponent(id));
+      details.replaceChildren();
+      if (menu) {
+        add(details, 'h4', '학식 메뉴');
+        if (menu.period) add(details, 'p', menu.period);
+        if (menu.kind === 'text') {
+          add(details, 'p', '오늘 · ' + menu.today);
+          for (const meal of menu.today_meals) {
+            add(details, 'p', [meal.meal, meal.corner, meal.items.join(' · '), meal.price].filter(Boolean).join(' / '));
+          }
+          if (!menu.today_meals.length) add(details, 'p', '오늘 날짜로 등록된 메뉴가 없습니다.');
+        } else if (menu.kind === 'image' && menu.image_url) {
+          const image = document.createElement('img');
+          image.alt = menu.title || '학교 공식 주간 식단표';
+          image.style.maxWidth = '100%';
+          image.onerror = () => image.replaceWith(Object.assign(document.createElement('p'), {
+            textContent: '식단표 이미지를 불러오지 못했습니다. 학교 원문에서 확인할 수 있습니다.',
+          }));
+          image.src = menu.image_url;
+          details.append(image);
+        } else {
+          add(details, 'p', menu.message || '학교 원문에서 주간 식단을 확인할 수 있습니다.');
+        }
+      } else {
+        add(details, 'p', '이 식당은 연결된 공식 학식 메뉴가 없습니다.');
+      }
+      const sourceUrl = menu?.source_url;
+      if (sourceUrl) {
+        const source = add(details, 'a', '학교 공식 식단 원문');
+        source.href = sourceUrl;
+        source.target = '_blank';
+        source.rel = 'noopener noreferrer';
+      }
+    } catch {
+      details.textContent = '학식 메뉴를 불러오지 못했습니다.';
+    }
+  }
+}
+
 async function sendChat(question, selectedId = null, routeToId = null) {
   const currentReq = ++requestNumber;
   clearRouteVisuals();
@@ -906,6 +973,11 @@ async function sendChat(question, selectedId = null, routeToId = null) {
     }
 
     if (route) showSelectableRoute(reply, route, currentReq);
+    if (data.destination_services?.question) {
+      add(reply, 'p', data.destination_services.question).className = 'bubble';
+    } else if (data.destination_services) {
+      showDestinationServices(reply, data.destination_services);
+    }
 
     for (const f of facilities) {
       const article = document.createElement('article');

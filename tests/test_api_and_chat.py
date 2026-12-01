@@ -7,9 +7,66 @@ from dongguk_guide.app import (
     RouteRequest,
     ask,
     buildings,
+    destination_service,
     route_search_post,
     search,
 )
+
+
+def test_destination_only_routes_then_offers_services(monkeypatch):
+    from dongguk_guide import app as guide
+
+    monkeypatch.setattr(guide.route_advisor, "configured", lambda: False)
+    monkeypatch.setattr(guide, "_route_with_campus_guide", lambda *args, **kwargs: {
+        "status": "ok", "message": "상록원으로 안내합니다.",
+    })
+    first = ask(Question(query="상록원"))
+    assert first["state"]["destination_building_id"] == "B42"
+    assert first["clarification"]["slot"] == "current_building_id"
+    reply = ask(Question(query="명진관", state=ChatState(**first["state"])))
+    assert reply["route"]["status"] == "ok"
+    assert reply["destination_services"]["building_id"] == "B42"
+    assert reply["destination_services"]["title"] == "상록원 편의시설"
+    assert "어떤 편의시설" in reply["destination_services"]["question"]
+    services = {item["id"]: item for item in reply["destination_services"]["options"]}
+    assert services["F89"]["has_menu"]
+    assert services["F17"]["location"] == "상록원 1층"
+    assert services["F17"]["description"]
+
+
+def test_followup_service_search_stays_at_the_destination(monkeypatch):
+    from dongguk_guide import app as guide
+
+    monkeypatch.setattr(guide.route_advisor, "configured", lambda: False)
+    state = ChatState(intent="route_search", current_building_id="main", destination_building_id="B33")
+    reply = ask(Question(query="프린트 가격 알려줘", state=state))
+    options = reply["destination_services"]["options"]
+    assert {item["location"] for item in options} == {"문화관 1층"}
+    assert "인쇄 가격은 확인된 자료가 없습니다" in reply["message"]
+    assert "question" not in reply["destination_services"]
+
+    state.destination_building_id = "B42"
+    absent = ask(Question(query="프린트", state=state))
+    assert "상록원에서 등록된 프린터기 정보를 찾지 못했어요" in absent["message"]
+    meal = ask(Question(query="학식", state=state))
+    assert any(item["id"] == "F89" and item["has_menu"] for item in meal["destination_services"]["options"])
+
+
+def test_destination_dining_uses_the_selected_restaurants_source(monkeypatch):
+    from dongguk_guide import app as guide
+
+    monkeypatch.setattr(guide, "card_menu", lambda card_id: (
+        {"kind": "image", "image_url": "/menus/F242/image"} if card_id == "F242"
+        else {"kind": "text", "today_meals": []}
+    ))
+    assert destination_service("B42", "F89")["menu"]["source_url"] == guide.menus.COOP_WEEK_URL
+    dflex = destination_service("B31", "F242")["menu"]
+    assert dflex["source_url"] == guide.menus.DFLEX_LIST_URL
+    assert dflex["image_url"] == "/classic/menus/F242/image"
+    assert destination_service("B42", "F17")["menu"] is None
+    with pytest.raises(HTTPException) as error:
+        destination_service("B42", "F242")
+    assert error.value.status_code == 404
 
 
 def test_floor_normalization_matches_basement_aliases():
