@@ -890,7 +890,7 @@ async function sendChat(question, selectedId = null, routeToId = null) {
     const data = await postJson('/chat/ask', payload);
     if (currentReq !== requestNumber) return;
     chatState = data.state || null;
-    const {facilities = [], campus_map_cards: cards = [], message, route, clarification} = data;
+    const {facilities = [], nearby_facilities: nearbyFacilities = [], campus_map_cards: cards = [], message, route, clarification} = data;
     caption.textContent = message || '안내를 찾았습니다.';
 
     if (clarification?.candidates?.length) {
@@ -906,9 +906,12 @@ async function sendChat(question, selectedId = null, routeToId = null) {
 
     if (route) showSelectableRoute(reply, route, currentReq);
 
-    for (const f of facilities) {
+    const appendFacilityCard = (f, allowRouteButton) => {
       const article = document.createElement('article');
-      add(article, 'h3', f.name);
+      const distBadge = f.walk_distance_m != null
+        ? ` (약 ${f.walk_distance_m}m${f.walk_minutes ? ' · 도보 ' + f.walk_minutes + '분' : ''})`
+        : '';
+      add(article, 'h3', f.name + distBadge);
       const loc = [
         f.building_name,
         f.floor || (f.area === 'outdoor' ? '옥외' : ''),
@@ -916,13 +919,20 @@ async function sendChat(question, selectedId = null, routeToId = null) {
         f.location_detail,
       ].filter(Boolean);
       add(article, 'p', loc.join(' · ') + (f.services?.length ? '\n' + f.services.join(' · ') : ''));
-      if (!route) {
+      if (allowRouteButton) {
         const button = add(article, 'button', '길찾기');
         button.type = 'button';
         button.className = 'secondary-btn';
         button.onclick = () => sendChat([f.building_name, f.floor, f.name, '길찾기'].filter(Boolean).join(' '), null, f.id);
       }
       reply.append(article);
+    };
+
+    facilities.forEach((f, idx) => appendFacilityCard(f, !route || idx > 0));
+    if (nearbyFacilities.length) {
+      const heading = add(reply, 'p', '주변 건물 후보');
+      heading.className = 'bubble';
+      nearbyFacilities.forEach(f => appendFacilityCard(f, true));
     }
 
     for (const c of cards) {

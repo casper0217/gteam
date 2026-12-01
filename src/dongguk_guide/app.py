@@ -1199,6 +1199,63 @@ def _sort_local_facilities(facilities: list[dict[str, Any]], start_floor: str | 
     return sorted(facilities, key=rank) if current else facilities
 
 
+def _route_walk_metric(route: dict[str, Any]) -> tuple[float, int | None] | None:
+    unified = route.get("unified_route")
+    if unified and unified.get("status") == "continuous" and unified.get("distance_m") is not None:
+        return float(unified["distance_m"]), unified.get("walk_minutes")
+    if route.get("status") == "ok" and route.get("distance_m") is not None and route.get("mapped_access") is not False:
+        dist = float(route["distance_m"])
+        return dist, max(1, round(dist / 66.0))
+    return None
+
+
+def _rank_surrounding_facilities(
+    term: str, origin_id: str, state: ChatState, *, limit: int = 5,
+) -> list[tuple[float, int | None, dict[str, Any], dict[str, Any]]]:
+    data = search(term)
+    origin = _best_building_point(origin_id)
+    candidates_by_distance: dict[str, tuple[float, dict[str, Any]]] = {}
+    if origin:
+        for facility in data["facilities"] or data["campus_map_cards"]:
+            dest_id = facility.get("building_id") or facility["id"]
+            if dest_id in candidates_by_distance or dest_id == origin_id:
+                continue
+            point = _best_building_point(dest_id)
+            if point:
+                distance = _distance_m(origin[0], origin[1], point[0], point[1])
+                candidates_by_distance[dest_id] = (distance, facility)
+    candidates = [
+        facility for _, facility in sorted(candidates_by_distance.values(), key=lambda item: item[0])[:limit]
+    ]
+    if not candidates:
+        return []
+
+    def route_to(facility: dict[str, Any]) -> dict[str, Any]:
+        dest_id = facility.get("building_id") or facility["id"]
+        return _route_with_campus_guide(
+            origin_id, dest_id, facility_id=facility["id"] if "building_id" in facility else None,
+            start_floor=state.start_floor, mode=state.route_mode, prefer_reported=False,
+        )
+
+    with ThreadPoolExecutor(max_workers=min(5, len(candidates))) as pool:
+        choices = list(zip(candidates, pool.map(route_to, candidates), strict=True))
+
+    ranked: list[tuple[float, int | None, int, dict[str, Any], dict[str, Any]]] = []
+    for index, (facility, route) in enumerate(choices):
+        metric = _route_walk_metric(route)
+        if metric is None:
+            continue
+        dist, walk_min = metric
+        enriched_facility = {
+            **facility,
+            "walk_distance_m": round(dist),
+            "walk_minutes": walk_min,
+        }
+        ranked.append((dist, walk_min, index, enriched_facility, route))
+    ranked.sort(key=lambda item: (item[0], item[2]))
+    return [(dist, walk_min, fac, route) for dist, walk_min, _, fac, route in ranked]
+
+
 def _handle_nearest(term: str, state: ChatState) -> dict[str, Any]:
     origin_id = state.current_building_id
     if not origin_id:
@@ -1213,55 +1270,44 @@ def _handle_nearest(term: str, state: ChatState) -> dict[str, Any]:
     nearby = _sort_local_facilities(search(term, building_id=origin_id)["facilities"], state.start_floor)
     if nearby:
         same_floor = state.start_floor and normalize_floor(state.start_floor) == normalize_floor(nearby[0]["floor"])
-        detail = (
-            f"{_building_name(origin_id)} {state.start_floor}에 등록된 시설을 먼저 보여드려요."
-            if same_floor else f"{_building_name(origin_id)}에 등록된 시설입니다."
-        )
-        return chat_response(
+        origin_label = f"{_building_name(origin_id)} {state.start_floor}" if state.start_floor else _building_name(origin_id)
+        surrounding = _rank_surrounding_facilities(term, origin_id, state, limit=3)
+        nearby_alternatives = [fac for _, _, fac, _ in surrounding]
+        if same_floor:
+            detail = f"{origin_label}에 등록된 시설을 먼저 보여드려요."
+        else:
+            top = nearby[0]
+            top_loc = _format_location(top)
+            detail = f"{origin_label} 기준으로 같은 건물 내 {top_loc}이(가) 가장 가까워요."
+            if nearby_alternatives:
+                alt = nearby_alternatives[0]
+                alt_loc = _format_location(alt) if "building_id" in alt else alt["name"]
+                detail += f" 주변 건물 중에서는 {alt_loc}(약 {alt['walk_distance_m']}m · 도보 {alt['walk_minutes']}분)도 있어요."
+        resp = chat_response(
             detail, state=state, facilities=nearby, start_id=origin_id,
+        )
+        if nearby_alternatives:
+            resp["nearby_facilities"] = nearby_alternatives
+        return resp
+
+    ranked = _rank_surrounding_facilities(term, origin_id, state, limit=5)
+    if ranked:
+        distance, walk_min, facility, route = ranked[0]
+        structured_list = [fac for _, _, fac, _ in ranked if "building_id" in fac]
+        card_list = [fac for _, _, fac, _ in ranked if "building_id" not in fac]
+        structured = "building_id" in facility
+        place = _format_location(facility) if structured else facility["name"]
+        origin_label = f"{_building_name(origin_id)} {state.start_floor}" if state.start_floor else _building_name(origin_id)
+        min_text = f" · 도보 약 {walk_min}분" if walk_min else ""
+        return chat_response(
+            f"{origin_label} 기준 주변 {len(ranked)}곳 중 가장 가까운 곳은 {place} (약 {round(distance)}m{min_text})입니다.",
+            state=state, intent="nearest_facility",
+            facilities=structured_list if structured else [],
+            campus_map_cards=[] if structured else card_list,
+            route=route, start_id=origin_id,
         )
 
     data = search(term)
-    origin = _best_building_point(origin_id)
-    candidates_by_distance: dict[str, tuple[float, dict[str, Any]]] = {}
-    if origin:
-        for facility in data["facilities"] or data["campus_map_cards"]:
-            dest_id = facility.get("building_id") or facility["id"]
-            if dest_id in candidates_by_distance or dest_id == origin_id:
-                continue
-            point = _best_building_point(dest_id)
-            if point:
-                distance = _distance_m(origin[0], origin[1], point[0], point[1])
-                candidates_by_distance[dest_id] = (distance, facility)
-    candidates = [
-        facility for _, facility in sorted(candidates_by_distance.values(), key=lambda item: item[0])[:3]
-    ]
-
-    def route_to(facility: dict[str, Any]) -> dict[str, Any]:
-        dest_id = facility.get("building_id") or facility["id"]
-        return _route_with_campus_guide(
-            origin_id, dest_id, facility_id=facility["id"] if "building_id" in facility else None,
-            start_floor=state.start_floor, mode=state.route_mode, prefer_reported=False,
-        )
-
-    if candidates:
-        with ThreadPoolExecutor(max_workers=3) as pool:
-            choices = list(zip(candidates, pool.map(route_to, candidates), strict=True))
-        ranked = [
-            (route["distance_m"], index, facility, route)
-            for index, (facility, route) in enumerate(choices)
-            if route["status"] == "ok" and route["distance_m"] is not None and route.get("mapped_access") is not False
-        ]
-        if ranked:
-            distance, _, facility, route = min(ranked)
-            structured = "building_id" in facility
-            place = _format_location(facility) if structured else facility["name"]
-            return chat_response(
-                f"주변 후보 {len(candidates)}곳 중 도보 거리를 확인한 {len(ranked)}곳에서 가장 가까워요. {place} · {distance:g}m",
-                state=state, intent="nearest_facility", facilities=[facility] if structured else [],
-                campus_map_cards=[] if structured else [facility], route=route, start_id=origin_id,
-            )
-
     found = bool(data["facilities"] or data["campus_map_cards"])
     return chat_response(
         "현재 건물에 등록된 시설이 없어 교내 다른 위치를 안내해요. 도보 거리는 확인 필요."
