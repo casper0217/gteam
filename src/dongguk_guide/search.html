@@ -632,13 +632,15 @@ function renderRouteVisuals(route) {
     ? '건물 위치 · 실내 연결은 안내 참고' : '지도에 표시할 보행선이 없습니다.';
 }
 
-function renderUnifiedCard(parent, unified, route) {
+function renderUnifiedCard(parent, unified, route, onSelectRoute = null) {
   const card = document.createElement('section');
   card.className = 'route-card unified';
   const guide = route.campus_guide || {};
   const floorText = floor => floor && floor !== '야외' ? ' ' + floor : '';
-  add(card, 'h3', '교내 통합 경로' + (unified.confidence === 'verified' ? '' : ' · 추정 구간 포함'));
-  add(card, 'p', `${guide.start_name || '출발'}${floorText(unified.start_floor)} → ${guide.end_name || '도착'}${floorText(unified.end_floor)} · 약 ${unified.distance_m}m · 도보 약 ${unified.walk_minutes}분`).className = 'route-summary';
+  const badge = unified.is_popular ? '★ 인기 추천 · ' : '';
+  const countText = unified.selection_count > 0 ? ` · 선택 ${unified.selection_count}회` : '';
+  add(card, 'h3', badge + (unified.label || '교내 통합 경로') + (unified.confidence === 'verified' ? '' : ' · 추정 구간 포함'));
+  add(card, 'p', `${guide.start_name || '출발'}${floorText(unified.start_floor)} → ${guide.end_name || '도착'}${floorText(unified.end_floor)} · 약 ${unified.distance_m}m · 도보 약 ${unified.walk_minutes}분${countText}`).className = 'route-summary';
   const list = document.createElement('ol');
   for (const step of unified.directions) {
     const item = document.createElement('li');
@@ -667,6 +669,17 @@ function renderUnifiedCard(parent, unified, route) {
     shown.add(style.label);
     const chip = add(legend, 'span', style.label);
     chip.style.setProperty('--c', style.color);
+  }
+  if (onSelectRoute && unified.route_key && unified.start_building_id && unified.end_building_id) {
+    const selectBtn = add(card, 'button', '이 경로로 선택하기');
+    selectBtn.type = 'button';
+    selectBtn.className = 'secondary-btn';
+    selectBtn.style.marginTop = '8px';
+    selectBtn.onclick = async () => {
+      selectBtn.disabled = true;
+      selectBtn.textContent = '선택 반영됨';
+      await onSelectRoute(unified);
+    };
   }
   parent.append(card);
 }
@@ -750,6 +763,62 @@ function renderRouteSteps(parent, route) {
 }
 
 function showSelectableRoute(parent, route, currentReq) {
+  const unifiedList = (route.unified_routes || []).filter(r => r.status === 'continuous' && r.directions?.length);
+  if (unifiedList.length) {
+    const panel = document.createElement('div');
+    const buttons = document.createElement('div');
+    buttons.className = 'route-options';
+    buttons.setAttribute('role', 'group');
+    buttons.setAttribute('aria-label', '추천 경로 선택 (인기순)');
+    parent.append(buttons, panel);
+
+    const recordedKeys = new Set();
+    const recordSelection = async (unified, btn) => {
+      if (!unified.route_key || !unified.start_building_id || !unified.end_building_id) return;
+      if (recordedKeys.has(unified.route_key)) return;
+      recordedKeys.add(unified.route_key);
+      try {
+        const res = await postJson('/route/select', {
+          start_building_id: unified.start_building_id,
+          end_building_id: unified.end_building_id,
+          route_key: unified.route_key,
+        });
+        if (typeof res.selection_count === 'number') {
+          unified.selection_count = res.selection_count;
+          if (btn) btn.textContent = formatUnifiedButtonLabel(unified);
+        }
+      } catch (_err) {
+        recordedKeys.delete(unified.route_key);
+      }
+    };
+
+    const formatUnifiedButtonLabel = u => {
+      const prefix = u.is_popular ? '★ ' : '';
+      const count = u.selection_count > 0 ? ` · ${u.selection_count}회` : '';
+      return `${prefix}${u.label || '경로'} ${u.distance_m}m (${u.walk_minutes}분)${count}`;
+    };
+
+    const selectOption = (unified, button, shouldRecord) => {
+      if (currentReq !== requestNumber) return;
+      for (const child of buttons.children) child.setAttribute('aria-pressed', String(child === button));
+      panel.replaceChildren();
+      renderUnifiedCard(panel, unified, route, u => recordSelection(u, button));
+      clearRouteVisuals();
+      if (map) renderUnifiedVisuals(unified, route);
+      if (shouldRecord) recordSelection(unified, button);
+    };
+
+    unifiedList.forEach((unified, index) => {
+      const button = add(buttons, 'button', formatUnifiedButtonLabel(unified));
+      button.type = 'button';
+      button.className = 'secondary-btn';
+      button.setAttribute('aria-pressed', String(index === 0));
+      button.onclick = () => selectOption(unified, button, true);
+    });
+    selectOption(unifiedList[0], buttons.children[0], false);
+    return;
+  }
+
   const options = [route, ...(route.alternatives || [])];
   const panel = document.createElement('div');
   const recommendation = route.ai_recommendation;

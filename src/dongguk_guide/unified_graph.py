@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 import re
@@ -751,6 +752,7 @@ class UnifiedCampusGraph:
         include_documented_indoor: bool,
         allow_road_fallback: bool,
         endpoint_ids: frozenset[str] = frozenset(),
+        weight: Any = "weight",
     ) -> list[str] | None:
         view = self._filtered_view(
             step_free=step_free,
@@ -762,11 +764,235 @@ class UnifiedCampusGraph:
         for sn in start_nodes:
             if sn not in view:
                 continue
-            lengths, paths = nx.single_source_dijkstra(view, sn, weight="weight")
+            lengths, paths = nx.single_source_dijkstra(view, sn, weight=weight)
             for en in end_nodes:
                 if en in lengths and (best is None or lengths[en] < best[0]):
                     best = (lengths[en], paths[en])
         return best[1] if best is not None else None
+
+    def _build_route_result(
+        self,
+        node_path: list[str],
+        *,
+        start_floor: str | None = None,
+        end_floor: str | None = None,
+        label: str | None = None,
+        tags: list[str] | None = None,
+    ) -> dict[str, Any]:
+        edges = [self.graph[u][v] for u, v in zip(node_path, node_path[1:])]
+        segments = []
+        floor_transitions = []
+        real_total_m = 0.0
+        road_fallback_m = 0.0
+        for edge in edges:
+            d = float(edge["distance_m"])
+            real_total_m += d
+            if edge.get("is_road_fallback"):
+                road_fallback_m += d
+            segments.append({
+                "type": edge["type"],
+                "floor": edge["floor"],
+                "from_floor": edge["from_floor"],
+                "to_floor": edge["to_floor"],
+                "distance_m": round(d, 1),
+                "coordinates": edge["coordinates"],
+                "verification": edge["verification"],
+                "is_road_fallback": bool(edge.get("is_road_fallback", False)),
+                "label": edge["label"],
+            })
+            indoor_link = edge["type"] in {"skybridge", "indoor_passage"} and edge["floor"] != "야외"
+            floor_change = edge["type"] in {"stairs", "elevator"} and edge["floor"] != "야외"
+            if indoor_link or floor_change:
+                floor_transitions.append({
+                    "point": edge["coordinates"][0],
+                    "type": edge["type"],
+                    "from_floor": edge["from_floor"],
+                    "to_floor": edge["to_floor"],
+                    "label": edge["label"],
+                })
+
+        directions, caveats = self._build_directions(edges, round(road_fallback_m))
+        floor_changes = sum(1 for e in edges if e["type"] in {"stairs", "elevator"} and e["floor"] != "야외")
+        route_key = hashlib.sha1("|".join(node_path).encode("utf-8")).hexdigest()[:12]
+        is_step_free = all(e.get("step_free") is True for e in edges)
+        has_stairs = any(e.get("steps") is True for e in edges)
+        has_indoor_link = any(
+            e["type"] in {"skybridge", "indoor_passage"} and e["floor"] != "야외"
+            for e in edges
+        )
+        return {
+            "status": "continuous",
+            "route_key": route_key,
+            "label": label or "추천 경로",
+            "tags": list(tags or []),
+            "step_free": is_step_free,
+            "has_stairs": has_stairs,
+            "has_indoor_link": has_indoor_link,
+            "confidence": "estimated" if caveats else "verified",
+            "distance_m": round(real_total_m),
+            "walk_minutes": max(1, round(real_total_m / WALK_M_PER_MIN + floor_changes * FLOOR_CHANGE_MIN)),
+            "used_road_fallback": road_fallback_m > 0,
+            "road_fallback_m": round(road_fallback_m),
+            "start_floor": edges[0]["from_floor"] if edges else start_floor,
+            "end_floor": edges[-1]["to_floor"] if edges else end_floor,
+            "directions": directions,
+            "caveats": caveats,
+            "segments": segments,
+            "floor_transitions": floor_transitions,
+            "partial_paths": [],
+            "disconnected_reasons": [],
+        }
+
+    def find_routes(
+        self,
+        start_id: str,
+        end_id: str,
+        *,
+        start_floor: str | None = None,
+        end_floor: str | None = None,
+        step_free: bool = False,
+        include_documented_indoor: bool = False,
+        allow_road_fallback: bool = True,
+        max_routes: int = 4,
+    ) -> list[dict[str, Any]]:
+        """출발지부터 목적지까지 성격이 다른 다양한 연속 보행 경로를 최대 max_routes개 탐색합니다."""
+        if (
+            start_id in BLOCKED_FACILITIES
+            or end_id in BLOCKED_FACILITIES
+            or start_id not in self.buildings
+            or end_id not in self.buildings
+            or (start_id == end_id and (not start_floor or not end_floor or start_floor == end_floor))
+        ):
+            return []
+
+        self.ensure_floor(start_id, start_floor)
+        self.ensure_floor(end_id, end_floor)
+        start_nodes = self._candidate_floor_nodes(start_id, start_floor)
+        end_nodes = set(self._candidate_floor_nodes(end_id, end_floor))
+        endpoints = frozenset({start_id, end_id})
+
+        def _search(sf: bool, weight: Any = "weight") -> list[str] | None:
+            path = self._search_best_path(
+                start_nodes, end_nodes,
+                step_free=sf,
+                include_documented_indoor=include_documented_indoor,
+                allow_road_fallback=False,
+                endpoint_ids=endpoints,
+                weight=weight,
+            )
+            if path is None and allow_road_fallback:
+                path = self._search_best_path(
+                    start_nodes, end_nodes,
+                    step_free=sf,
+                    include_documented_indoor=include_documented_indoor,
+                    allow_road_fallback=True,
+                    endpoint_ids=endpoints,
+                    weight=weight,
+                )
+            return path
+
+        def _core_edges(path: list[str]) -> set[tuple[str, str]]:
+            return {
+                (u, v) for u, v in zip(path, path[1:])
+                if self.graph[u][v].get("type") != "entrance"
+            }
+
+        def _jaccard(a: set[tuple[str, str]], b: set[tuple[str, str]]) -> float:
+            if not a and not b:
+                return 1.0
+            union = a | b
+            return len(a & b) / len(union) if union else 1.0
+
+        selected_paths: list[tuple[list[str], set[tuple[str, str]], str, list[str]]] = []
+        seen_keys: set[tuple[str, ...]] = set()
+        base_distance: float | None = None
+
+        def _try_add(path: list[str] | None, label: str, tags: list[str], *, require_diverse: bool = False) -> bool:
+            nonlocal base_distance
+            if not path or len(path) < 2:
+                return False
+            key = tuple(path)
+            if key in seen_keys:
+                return False
+            core = _core_edges(path)
+            dist = sum(float(self.graph[u][v]["distance_m"]) for u, v in zip(path, path[1:]))
+            if base_distance is not None and require_diverse:
+                if dist > base_distance * 1.85 + 80.0:
+                    return False
+                if any(_jaccard(core, prev_core) >= 0.72 for _, prev_core, _, _ in selected_paths):
+                    return False
+            seen_keys.add(key)
+            if base_distance is None:
+                base_distance = dist
+            selected_paths.append((path, core, label, tags))
+            return True
+
+        # 1. 최단 경로
+        shortest = _search(step_free)
+        if not _try_add(shortest, "최단 경로", ["최단"]):
+            return []
+
+        # 2. 무계단 경로 (기본 모드가 무계단이 아닌 경우)
+        if not step_free and len(selected_paths) < max_routes:
+            sf_path = _search(True)
+            _try_add(sf_path, "무계단 경로", ["무계단"])
+
+        # 3. 실내·연결통로 우선 경로
+        if include_documented_indoor and len(selected_paths) < max_routes:
+            def indoor_weight(_u: str, _v: str, data: dict[str, Any]) -> float:
+                w = float(data.get("weight", 1.0))
+                if data.get("type") in {"skybridge", "indoor_passage", "elevator"} and data.get("floor") != "야외":
+                    return w * 0.35
+                if data.get("floor") == "야외":
+                    return w * 1.35
+                return w
+
+            indoor_path = _search(step_free, weight=indoor_weight)
+            _try_add(indoor_path, "실내·연결통로 우선", ["실내연결"])
+
+        # 4. 야외 보행로 우선 경로
+        if len(selected_paths) < max_routes:
+            def outdoor_weight(_u: str, _v: str, data: dict[str, Any]) -> float:
+                w = float(data.get("weight", 1.0))
+                if data.get("type") in {"skybridge", "indoor_passage"} and data.get("floor") != "야외":
+                    return w * 3.5
+                return w
+
+            outdoor_path = _search(step_free, weight=outdoor_weight)
+            _try_add(outdoor_path, "야외 보행로 우선", ["야외위주"])
+
+        # 5. 반복 페널티 기반 대안 경로 탐색
+        alt_index = 1
+        penalized: dict[tuple[str, str], float] = {}
+        for attempt in range(max_routes * 2):
+            if len(selected_paths) >= max_routes:
+                break
+            for _, core, _, _ in selected_paths:
+                for edge_pair in core:
+                    penalized[edge_pair] = penalized.get(edge_pair, 1.0) * 2.2
+
+            def penalty_weight(u: str, v: str, data: dict[str, Any]) -> float:
+                w = float(data.get("weight", 1.0))
+                factor = penalized.get((u, v), 1.0)
+                return w * factor
+
+            alt_path = _search(step_free, weight=penalty_weight)
+            if _try_add(alt_path, f"대안 경로 {alt_index}", ["대안"], require_diverse=True):
+                alt_index += 1
+            elif attempt >= 2:
+                break
+
+        results: list[dict[str, Any]] = []
+        for path, _, label, tags in selected_paths[:max_routes]:
+            res = self._build_route_result(
+                path, start_floor=start_floor, end_floor=end_floor, label=label, tags=tags,
+            )
+            if res["step_free"] and "무계단" not in res["tags"]:
+                res["tags"].append("무계단")
+            if res["has_indoor_link"] and "실내연결" not in res["tags"]:
+                res["tags"].append("실내연결")
+            results.append(res)
+        return results
 
     def find_route(
         self,
@@ -838,56 +1064,13 @@ class UnifiedCampusGraph:
             )
 
         if node_path is not None:
-            edges = [self.graph[u][v] for u, v in zip(node_path, node_path[1:])]
-            segments = []
-            floor_transitions = []
-            real_total_m = 0.0
-            road_fallback_m = 0.0
-            for edge in edges:
-                d = float(edge["distance_m"])
-                real_total_m += d
-                if edge.get("is_road_fallback"):
-                    road_fallback_m += d
-                segments.append({
-                    "type": edge["type"],
-                    "floor": edge["floor"],
-                    "from_floor": edge["from_floor"],
-                    "to_floor": edge["to_floor"],
-                    "distance_m": round(d, 1),
-                    "coordinates": edge["coordinates"],
-                    "verification": edge["verification"],
-                    "is_road_fallback": bool(edge.get("is_road_fallback", False)),
-                    "label": edge["label"],
-                })
-                indoor_link = edge["type"] in {"skybridge", "indoor_passage"} and edge["floor"] != "야외"
-                floor_change = edge["type"] in {"stairs", "elevator"} and edge["floor"] != "야외"
-                if indoor_link or floor_change:
-                    floor_transitions.append({
-                        "point": edge["coordinates"][0],
-                        "type": edge["type"],
-                        "from_floor": edge["from_floor"],
-                        "to_floor": edge["to_floor"],
-                        "label": edge["label"],
-                    })
-
-            directions, caveats = self._build_directions(edges, round(road_fallback_m))
-            floor_changes = sum(1 for e in edges if e["type"] in {"stairs", "elevator"} and e["floor"] != "야외")
-            return {
-                "status": "continuous",
-                "confidence": "estimated" if caveats else "verified",
-                "distance_m": round(real_total_m),
-                "walk_minutes": max(1, round(real_total_m / WALK_M_PER_MIN + floor_changes * FLOOR_CHANGE_MIN)),
-                "used_road_fallback": road_fallback_m > 0,
-                "road_fallback_m": round(road_fallback_m),
-                "start_floor": edges[0]["from_floor"] if edges else start_floor,
-                "end_floor": edges[-1]["to_floor"] if edges else end_floor,
-                "directions": directions,
-                "caveats": caveats,
-                "segments": segments,
-                "floor_transitions": floor_transitions,
-                "partial_paths": [],
-                "disconnected_reasons": [],
-            }
+            return self._build_route_result(
+                node_path,
+                start_floor=start_floor,
+                end_floor=end_floor,
+                label="최단 경로",
+                tags=["최단"],
+            )
 
         # 연속 경로 없음 → 끊긴 원인 및 일부 구간(partial) 판별
         reasons = []

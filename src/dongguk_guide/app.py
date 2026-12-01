@@ -297,6 +297,12 @@ class RouteRequest(BaseModel):
     end_floor: str | None = Field(default=None, max_length=24)
 
 
+class RouteSelectRequest(BaseModel):
+    start_building_id: str = Field(min_length=1, max_length=100)
+    end_building_id: str = Field(min_length=1, max_length=100)
+    route_key: str = Field(min_length=1, max_length=64)
+
+
 class EntranceSurveyUpdate(BaseModel):
     building_id: str = Field(min_length=1, max_length=50)
     entrance_latitude: float = Field(ge=37.54, le=37.58)
@@ -1089,6 +1095,8 @@ def _route_with_campus_guide(
             merged = {**partial, "alternatives": [candidate for candidate in candidates if candidate is not partial]}
             if primary.get("unified_route"):
                 merged["unified_route"] = primary["unified_route"]
+            if primary.get("unified_routes"):
+                merged["unified_routes"] = primary["unified_routes"]
             return merged
         locations = primary["campus_guide"]["building_locations"]
         if osm_network and {"start", "end"} <= locations.keys() and start != end:
@@ -2103,11 +2111,12 @@ def _compute_route(
         }
 
     unified_info = None
+    unified_routes: list[dict[str, Any]] = []
     if unified_graph:
         start_pin = SNAPSHOT_BY_ID.get(start_canon) or SNAPSHOT_BY_NAME.get(_building_name(start_canon))
         end_pin = SNAPSHOT_BY_ID.get(end_canon) or SNAPSHOT_BY_NAME.get(_building_name(end_canon))
         if start_pin and end_pin:
-            unified_info = unified_graph.find_route(
+            unified_routes = unified_graph.find_routes(
                 start_pin["id"],
                 end_pin["id"],
                 start_floor=start_floor,
@@ -2115,7 +2124,21 @@ def _compute_route(
                 step_free=mode == "ACCESSIBLE",
                 include_documented_indoor=True,
                 allow_road_fallback=True,
+                max_routes=4,
             )
+            if unified_routes:
+                unified_routes = _rank_unified_routes(start_canon, end_canon, unified_routes)
+                unified_info = unified_routes[0]
+            else:
+                unified_info = unified_graph.find_route(
+                    start_pin["id"],
+                    end_pin["id"],
+                    start_floor=start_floor,
+                    end_floor=end_floor,
+                    step_free=mode == "ACCESSIBLE",
+                    include_documented_indoor=True,
+                    allow_road_fallback=True,
+                )
 
     candidates = []
     if mode != "ACCESSIBLE":
@@ -2129,6 +2152,8 @@ def _compute_route(
         result = {**candidates[0], "alternatives": candidates[1:]}
         if unified_info:
             result["unified_route"] = unified_info
+        if unified_routes:
+            result["unified_routes"] = unified_routes
         return result
 
     message = (
@@ -2144,6 +2169,8 @@ def _compute_route(
     }
     if unified_info:
         result["unified_route"] = unified_info
+    if unified_routes:
+        result["unified_routes"] = unified_routes
     return result
 
 
@@ -2312,6 +2339,97 @@ def route_preview(start: str, end: str, shape: str = "straight"):
         "paths": [points],
         "message": f"{origin['name']} → {destination['name']} · {label} 참고선. 실제 통행로는 확인되지 않았습니다.",
     }
+
+ROUTE_SELECTIONS_DB_PATH = DATA / "route_selections.sqlite3"
+
+
+def route_selections_db() -> sqlite3.Connection:
+    connection = sqlite3.connect(ROUTE_SELECTIONS_DB_PATH)
+    connection.row_factory = sqlite3.Row
+    connection.execute(
+        """
+        CREATE TABLE IF NOT EXISTS route_selections (
+            start_id TEXT NOT NULL,
+            end_id TEXT NOT NULL,
+            route_key TEXT NOT NULL,
+            selection_count INTEGER NOT NULL DEFAULT 0,
+            updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            PRIMARY KEY (start_id, end_id, route_key)
+        )
+        """
+    )
+    return connection
+
+
+def _get_route_selection_counts(start_id: str, end_id: str) -> dict[str, int]:
+    if not ROUTE_SELECTIONS_DB_PATH.exists():
+        return {}
+    with closing(route_selections_db()) as connection:
+        rows = connection.execute(
+            "SELECT route_key, selection_count FROM route_selections WHERE start_id = ? AND end_id = ?",
+            (start_id, end_id),
+        ).fetchall()
+    return {str(row["route_key"]): int(row["selection_count"]) for row in rows}
+
+
+def _record_route_selection(start_id: str, end_id: str, route_key: str) -> int:
+    with closing(route_selections_db()) as connection, connection:
+        connection.execute(
+            """
+            INSERT INTO route_selections (start_id, end_id, route_key, selection_count, updated_at)
+            VALUES (?, ?, ?, 1, CURRENT_TIMESTAMP)
+            ON CONFLICT(start_id, end_id, route_key) DO UPDATE SET
+                selection_count = selection_count + 1,
+                updated_at = CURRENT_TIMESTAMP
+            """,
+            (start_id, end_id, route_key),
+        )
+        row = connection.execute(
+            "SELECT selection_count FROM route_selections WHERE start_id = ? AND end_id = ? AND route_key = ?",
+            (start_id, end_id, route_key),
+        ).fetchone()
+    return int(row["selection_count"]) if row else 1
+
+
+def _rank_unified_routes(
+    start_id: str, end_id: str, routes: list[dict[str, Any]],
+) -> list[dict[str, Any]]:
+    counts = _get_route_selection_counts(start_id, end_id)
+    indexed = []
+    for idx, route in enumerate(routes):
+        key = route.get("route_key") or f"route-{idx}"
+        count = counts.get(key, 0)
+        enriched = {
+            **route,
+            "route_key": key,
+            "selection_count": count,
+            "start_building_id": start_id,
+            "end_building_id": end_id,
+            "is_popular": False,
+        }
+        indexed.append((idx, count, enriched))
+    indexed.sort(key=lambda item: (-item[1], item[0]))
+    ranked = [item[2] for item in indexed]
+    if ranked and ranked[0]["selection_count"] > 0:
+        ranked[0]["is_popular"] = True
+        if "인기 추천" not in ranked[0].get("tags", []):
+            ranked[0]["tags"] = ["인기 추천", *ranked[0].get("tags", [])]
+    return ranked
+
+
+@app.post("/route/select")
+def select_route(req: RouteSelectRequest):
+    start_canon = _canonical_building_id(req.start_building_id)
+    end_canon = _canonical_building_id(req.end_building_id)
+    count = _record_route_selection(start_canon, end_canon, req.route_key)
+    return {
+        "status": "ok",
+        "start_building_id": start_canon,
+        "end_building_id": end_canon,
+        "route_key": req.route_key,
+        "selection_count": count,
+    }
+
 
 @app.post("/route/search")
 def route_search_post(req: RouteRequest):
