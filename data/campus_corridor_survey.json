@@ -1,0 +1,209 @@
+{
+  "schema_version": 1,
+  "sources": {
+    "naver_satellite": {
+      "name": "네이버지도 위성지도",
+      "reference": "사용자 첨부 위성지도 화면",
+      "capture_date": null
+    },
+    "kakao_sky": {
+      "name": "카카오맵 스카이뷰",
+      "url": "https://map.kakao.com/?urlX=499993.0&urlY=1127278.0",
+      "reference": "스카이뷰 최근사진 설정",
+      "capture_date": null
+    },
+    "kakao_roadview": {
+      "name": "카카오맵 로드뷰",
+      "dataset": "campus_access_survey.json"
+    },
+    "school_map": {
+      "name": "동국대학교 서울캠퍼스맵",
+      "url": "https://www.dongguk.edu/campus/map/seoul"
+    }
+  },
+  "corridors": [
+    {
+      "id": "north-campus-spine",
+      "name": "후문·계산관에서 만해광장 방향",
+      "building_ids": [
+        "B61",
+        "B38",
+        "B39",
+        "B30",
+        "B41",
+        "B40",
+        "B45"
+      ],
+      "sources": [
+        "naver_satellite",
+        "kakao_sky",
+        "kakao_roadview"
+      ],
+      "roadview_ids": [
+        "B61",
+        "B38",
+        "B39",
+        "B30",
+        "B41",
+        "B40",
+        "B45"
+      ],
+      "aerial_observation": "후문 인근에서 계산관과 정보문화관 사이를 돌아 만해광장 서쪽으로 이어져 보이는 도로 축입니다.",
+      "ground_observation": "계산관 주변 차로 양쪽에 주차 차량이 보이며, 정보문화관P와 만해광장 쪽 장면에는 붉은 포장 구간과 과속방지턱이 보입니다.",
+      "unresolved": "후문에서 도로 축으로 들어가는 정확한 입구와 전 구간 보도 연결은 미확인입니다.",
+      "status": "survey_candidate",
+      "geometry": null,
+      "usable_for_routing": false
+    },
+    {
+      "id": "western-central-spine",
+      "name": "원흥관·본관 서쪽에서 중앙도서관 방향",
+      "building_ids": [
+        "B26",
+        "B27",
+        "B44",
+        "B1",
+        "B46",
+        "B51"
+      ],
+      "sources": [
+        "naver_satellite",
+        "kakao_sky",
+        "kakao_roadview"
+      ],
+      "roadview_ids": [
+        "B27",
+        "B44",
+        "B1",
+        "B46",
+        "B51"
+      ],
+      "aerial_observation": "본관 서쪽과 원흥관 쪽 사이를 지난 뒤 중앙도서관 주변으로 꺾이는 도로가 항공사진에서 보입니다.",
+      "ground_observation": "본관 인근 횡단 표시와 차로를 확인했습니다. 중앙도서관 인근 장면에는 좁은 차로와 측면 문이 보입니다.",
+      "unresolved": "도서관 방문자 입구·건물별 출입구 연결점과 보행자 전용 여부는 미확인입니다.",
+      "status": "survey_candidate",
+      "geometry": null,
+      "usable_for_routing": false
+    },
+    {
+      "id": "paljeongdo-inner",
+      "name": "본관·명진관·법학관 사이 팔정도",
+      "building_ids": [
+        "B1",
+        "B22",
+        "B24",
+        "B35",
+        "B57",
+        "B58"
+      ],
+      "sources": [
+        "naver_satellite",
+        "kakao_sky",
+        "kakao_roadview",
+        "school_map"
+      ],
+      "roadview_ids": [
+        "B22",
+        "B24",
+        "B35",
+        "B57",
+        "B58"
+      ],
+      "aerial_observation": "팔정도 안쪽의 방사형 보행 공간과 바깥 가장자리를 따라가는 도로 축이 보입니다.",
+      "ground_observation": "명진관 석조 아치 입구에 단차가 보입니다. 다향관 쪽에는 붉은 포장과 횡단 표시가 보입니다.",
+      "unresolved": "어느 횡단 지점에서 각 건물 문까지 계단 없이 이어지는지 미확인입니다.",
+      "status": "survey_candidate",
+      "geometry": null,
+      "usable_for_routing": false
+    },
+    {
+      "id": "main-gate-south-spine",
+      "name": "정문에서 경영관·대운동장 방향",
+      "building_ids": [
+        "B59",
+        "B31",
+        "B48",
+        "B56",
+        "B53"
+      ],
+      "sources": [
+        "naver_satellite",
+        "kakao_sky",
+        "kakao_roadview"
+      ],
+      "roadview_ids": [
+        "B59",
+        "B31",
+        "B48",
+        "B56",
+        "B53"
+      ],
+      "aerial_observation": "동쪽 정문 안쪽 도로가 경영관 남쪽과 대운동장 북쪽 가장자리를 따라 서쪽으로 이어지는 모습이 보입니다.",
+      "ground_observation": "정문에 차량 차단기와 별도 보행 방향 표지가 보입니다. 대운동장 주변 차로에서 울타리와 동국백년비를 확인했습니다.",
+      "unresolved": "정문 계단을 피하는 입구와 운동장 출입 게이트의 접점은 미확인입니다.",
+      "status": "survey_candidate",
+      "geometry": null,
+      "usable_for_routing": false
+    },
+    {
+      "id": "east-gate-arts",
+      "name": "혜화문에서 박물관·문화관·학술관 방향",
+      "building_ids": [
+        "B60",
+        "B37",
+        "B33",
+        "B34",
+        "B32",
+        "B28"
+      ],
+      "sources": [
+        "naver_satellite",
+        "kakao_sky",
+        "kakao_roadview"
+      ],
+      "roadview_ids": [
+        "B60",
+        "B37",
+        "B33",
+        "B34",
+        "B32",
+        "B28"
+      ],
+      "aerial_observation": "혜화문과 장충단공원에 면한 건물군 사이의 포장 축과 건물 뒤편 좁은 통로가 보입니다.",
+      "ground_observation": "혜화문에는 난간이 있는 옆 보행 공간이 보입니다. 학술관 인근 옹벽 쪽에는 외부 계단, 사회과학관 쪽 장면에는 가림막이 보입니다.",
+      "unresolved": "좁은 차로가 각 건물의 주 출입구까지 이어지는지와 가림막 구간 통행 여부는 미확인입니다.",
+      "status": "survey_candidate",
+      "geometry": null,
+      "usable_for_routing": false
+    },
+    {
+      "id": "southwest-science",
+      "name": "명진관·과학관·상록원 높이 차이 구간",
+      "building_ids": [
+        "B22",
+        "B25",
+        "B42",
+        "B47",
+        "B46"
+      ],
+      "sources": [
+        "naver_satellite",
+        "kakao_sky",
+        "kakao_roadview"
+      ],
+      "roadview_ids": [
+        "B22",
+        "B25",
+        "B42",
+        "B47",
+        "B46"
+      ],
+      "aerial_observation": "명진관과 과학관 사이의 포장 띠, 과학관 남쪽 상록원 주변의 건물 옆 포장 공간을 구분할 수 있습니다.",
+      "ground_observation": "과학관 차양 아래 유리문과 상록원 쪽 외부 계단이 보입니다. 두 장면은 촬영 시점이 서로 다릅니다.",
+      "unresolved": "계단 우회 동선, 상록원 방문자 출입구와 현재 연결 상태는 미확인입니다.",
+      "status": "survey_candidate",
+      "geometry": null,
+      "usable_for_routing": false
+    }
+  ]
+}

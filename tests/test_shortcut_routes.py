@@ -1,6 +1,6 @@
 import pytest
 
-from dongguk_guide import app as guide_app
+from dongguk_guide import classic_app as guide_app
 from dongguk_guide.shortcuts import FLOOR_M, router
 
 PALJEONGDO = {"name": "팔정도", "latitude": 37.5582576552459, "longitude": 127.000215037458}

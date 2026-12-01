@@ -1,0 +1,4787 @@
+{
+  "schema_version": 1,
+  "data_version": "campus-20261130-01",
+  "providers_policy": {
+    "enabled": [
+      "kakao",
+      "naver",
+      "tmap",
+      "dongguk_official",
+      "osint_reference"
+    ],
+    "excluded": [
+      "google"
+    ]
+  },
+  "campus_wide_osint": [
+    {
+      "id": "dongguk-univ-station-escalator",
+      "title": "동대입구역 6번 출구 야외 에스컬레이터",
+      "summary": "3호선 동대입구역 방면에서 캠퍼스 고지대로 진입하는 주요 에스컬레이터 동선. 등교 시간대 혼잡 및 우천·점검 시 중단 가능성 있음.",
+      "verification_status": "osint_reference"
+    },
+    {
+      "id": "disability-support-center",
+      "title": "동국대학교 장애학생지원센터 이동편의 지원",
+      "summary": "보행 약자 대상 맞춤형 이동 동선 안내(MAP), 휠체어·목발 등 보조기기 대여, 도서관 도서 배달 서비스 운영.",
+      "verification_status": "osint_reference"
+    }
+  ],
+  "stats": {
+    "total_buildings": 42,
+    "buildings_with_floor_info": 19,
+    "buildings_with_roadview_survey": 42,
+    "buildings_with_indoor_connections": 11,
+    "total_corridors": 6,
+    "kakao_local_matched": 38,
+    "naver_local_matched": 42,
+    "tmap_poi_matched": 35,
+    "documented_connections": 7,
+    "documented_walks": 8,
+    "public_document_survey_areas": 13
+  },
+  "buildings": [
+    {
+      "id": "B22",
+      "catalog_id": "myeongjin",
+      "map_no": 1,
+      "name": "명진관",
+      "aliases": [
+        "명진"
+      ],
+      "point": {
+        "latitude": 37.55772606706203,
+        "longitude": 126.99996604695845
+      },
+      "floors": [
+        {
+          "floor_raw": "B1층",
+          "floor": "B1층",
+          "area": "unspecified",
+          "items": [
+            "남자화장실"
+          ]
+        },
+        {
+          "floor_raw": "1층",
+          "floor": "1층",
+          "area": "unspecified",
+          "items": [
+            "프린터기",
+            "문이과대학 학사운영실",
+            "명진라운지"
+          ]
+        },
+        {
+          "floor_raw": "1층 야외",
+          "floor": "1층",
+          "area": "outdoor",
+          "items": [
+            "신한은행",
+            "우체국"
+          ]
+        },
+        {
+          "floor_raw": "2층",
+          "floor": "2층",
+          "area": "unspecified",
+          "items": [
+            "공용컴퓨터실",
+            "여자화장실"
+          ]
+        },
+        {
+          "floor_raw": "3층",
+          "floor": "3층",
+          "area": "unspecified",
+          "items": [
+            "남녀화장실"
+          ]
+        }
+      ],
+      "amenities": [
+        {
+          "category": "라운지",
+          "detail": "명진라운지 1층"
+        },
+        {
+          "category": "프린터기",
+          "detail": "1층"
+        },
+        {
+          "category": "화장실",
+          "detail": "지하 1층(남자) / 2층(여자) / 3층(남자, 여자)"
+        }
+      ],
+      "indoor_connections": [],
+      "elevators": [],
+      "roadview_survey": {
+        "observation_type": "entrance",
+        "capture_month": "2010-12",
+        "entrance_label": "석조 아치 안쪽 유리 출입문",
+        "entrance_point": null,
+        "approach_observation": "건물 외벽을 따라가는 포장 보행 공간에서 아치 입구로 접근",
+        "access_notes": "문 앞 단차와 내부 계단이 보임. 현재 개방 여부, 정확한 출입문 좌표, 무계단 접근 미확인.",
+        "step_free": null,
+        "currently_open": null,
+        "usable_as_route_node": false,
+        "roadview_url": "https://map.kakao.com/link/roadview/37.55772606706203,126.99996604695845",
+        "evidence_panorama_id": null
+      },
+      "aerial_corridors": [
+        {
+          "id": "paljeongdo-inner",
+          "name": "본관·명진관·법학관 사이 팔정도",
+          "status": "survey_candidate",
+          "usable_for_routing": false,
+          "aerial_observation": "팔정도 안쪽의 방사형 보행 공간과 바깥 가장자리를 따라가는 도로 축이 보입니다.",
+          "ground_observation": "명진관 석조 아치 입구에 단차가 보입니다. 다향관 쪽에는 붉은 포장과 횡단 표시가 보입니다.",
+          "unresolved": "어느 횡단 지점에서 각 건물 문까지 계단 없이 이어지는지 미확인입니다."
+        },
+        {
+          "id": "southwest-science",
+          "name": "명진관·과학관·상록원 높이 차이 구간",
+          "status": "survey_candidate",
+          "usable_for_routing": false,
+          "aerial_observation": "명진관과 과학관 사이의 포장 띠, 과학관 남쪽 상록원 주변의 건물 옆 포장 공간을 구분할 수 있습니다.",
+          "ground_observation": "과학관 차양 아래 유리문과 상록원 쪽 외부 계단이 보입니다. 두 장면은 촬영 시점이 서로 다릅니다.",
+          "unresolved": "계단 우회 동선, 상록원 방문자 출입구와 현재 연결 상태는 미확인입니다."
+        }
+      ],
+      "osint_accessibility": [
+        {
+          "kind": "barrier_note",
+          "note": "노후 석조 건물 특성상 출입구 단차 및 내부 계단이 있어 보행 약자 이동 시 사전 확인 필요.",
+          "verification_status": "osint_reference"
+        }
+      ],
+      "map_links": {
+        "kakao_roadview": "https://map.kakao.com/link/roadview/37.55772606706203,126.99996604695845",
+        "kakao_map": "https://map.kakao.com/link/map/명진관,37.55772606706203,126.99996604695845",
+        "naver_map": "https://map.naver.com/p/?c=126.99996604695845,37.55772606706203,18,0,0,0,dh",
+        "school_detail": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=22"
+      },
+      "external_apis": {
+        "kakao_local": {
+          "place_name": "동국대학교 명진관",
+          "road_address": "서울 중구 필동로1길 30",
+          "address": "서울 중구 필동3가 26-1",
+          "category": "교육,학문 > 학교부속시설",
+          "place_url": "http://place.map.kakao.com/17564459",
+          "latitude": 37.5577098491134,
+          "longitude": 126.999977364644,
+          "distance_from_school_pin_m": 2.1
+        },
+        "naver_local": {
+          "source": "naver_cloud_reverse_geocode",
+          "building_name": "동국대학교",
+          "road_address": "서울특별시 중구 필동로1길30",
+          "area": "서울특별시 중구 필동3가"
+        },
+        "tmap_poi": {
+          "name": "동국대학교 명진관",
+          "front_entrance_point": {
+            "latitude": 37.55814999,
+            "longitude": 126.99974155
+          },
+          "center_point": {
+            "latitude": 37.55776115,
+            "longitude": 126.99965823
+          },
+          "upper_biz": "건물\\/시설",
+          "detail_biz": "기타",
+          "distance_from_school_pin_m": 51.1
+        }
+      },
+      "documented_walks": [],
+      "survey_areas": []
+    },
+    {
+      "id": "B1",
+      "catalog_id": "main",
+      "map_no": 2,
+      "name": "본관(남산홀)",
+      "aliases": [
+        "본관"
+      ],
+      "point": {
+        "latitude": 37.55854822598063,
+        "longitude": 126.9994991871343
+      },
+      "floors": [
+        {
+          "floor_raw": "옥외",
+          "floor": null,
+          "area": "outdoor",
+          "items": [
+            "카페 ING",
+            "가온누리"
+          ]
+        },
+        {
+          "floor_raw": "1층",
+          "floor": "1층",
+          "area": "unspecified",
+          "items": [
+            "건강증진센터"
+          ]
+        },
+        {
+          "floor_raw": "2층",
+          "floor": "2층",
+          "area": "unspecified",
+          "items": [
+            "교내 주요 행정 부서",
+            "남녀화장실"
+          ]
+        },
+        {
+          "floor_raw": "3층",
+          "floor": "3층",
+          "area": "unspecified",
+          "items": [
+            "남산홀",
+            "명예의 전당",
+            "교내 주요 행정 부서",
+            "학생서비스센터",
+            "남녀화장실",
+            "무인발급기"
+          ]
+        },
+        {
+          "floor_raw": "4층",
+          "floor": "4층",
+          "area": "unspecified",
+          "items": [
+            "교내 주요 행정 부서"
+          ]
+        },
+        {
+          "floor_raw": "5층",
+          "floor": "5층",
+          "area": "unspecified",
+          "items": [
+            "건학위원회"
+          ]
+        }
+      ],
+      "amenities": [
+        {
+          "category": "무인발급기",
+          "detail": "3층 학생서비스센터"
+        },
+        {
+          "category": "화장실",
+          "detail": "2층(남자, 여자) / 3층(남자, 여자)"
+        },
+        {
+          "category": "우산 대여 서비스, 휴대폰 충전 서비스, 팩스·스캔 서비스",
+          "detail": "3층 학생서비스센터"
+        },
+        {
+          "category": "건강증진센터",
+          "detail": "1층"
+        }
+      ],
+      "indoor_connections": [],
+      "elevators": [],
+      "roadview_survey": {
+        "observation_type": "surroundings",
+        "capture_month": "2026-07",
+        "entrance_label": null,
+        "entrance_point": null,
+        "approach_observation": "본관 인근 차량 통행로와 횡단 표시가 보임",
+        "access_notes": "화면 속 문을 본관 출입문으로 특정하지 못함. 보행 가능 범위와 입구 위치 미확인.",
+        "step_free": null,
+        "currently_open": null,
+        "usable_as_route_node": false,
+        "roadview_url": "https://map.kakao.com/link/roadview/37.55854822598063,126.9994991871343",
+        "evidence_panorama_id": null
+      },
+      "aerial_corridors": [
+        {
+          "id": "western-central-spine",
+          "name": "원흥관·본관 서쪽에서 중앙도서관 방향",
+          "status": "survey_candidate",
+          "usable_for_routing": false,
+          "aerial_observation": "본관 서쪽과 원흥관 쪽 사이를 지난 뒤 중앙도서관 주변으로 꺾이는 도로가 항공사진에서 보입니다.",
+          "ground_observation": "본관 인근 횡단 표시와 차로를 확인했습니다. 중앙도서관 인근 장면에는 좁은 차로와 측면 문이 보입니다.",
+          "unresolved": "도서관 방문자 입구·건물별 출입구 연결점과 보행자 전용 여부는 미확인입니다."
+        },
+        {
+          "id": "paljeongdo-inner",
+          "name": "본관·명진관·법학관 사이 팔정도",
+          "status": "survey_candidate",
+          "usable_for_routing": false,
+          "aerial_observation": "팔정도 안쪽의 방사형 보행 공간과 바깥 가장자리를 따라가는 도로 축이 보입니다.",
+          "ground_observation": "명진관 석조 아치 입구에 단차가 보입니다. 다향관 쪽에는 붉은 포장과 횡단 표시가 보입니다.",
+          "unresolved": "어느 횡단 지점에서 각 건물 문까지 계단 없이 이어지는지 미확인입니다."
+        }
+      ],
+      "osint_accessibility": [],
+      "map_links": {
+        "kakao_roadview": "https://map.kakao.com/link/roadview/37.55854822598063,126.9994991871343",
+        "kakao_map": "https://map.kakao.com/link/map/본관(남산홀),37.55854822598063,126.9994991871343",
+        "naver_map": "https://map.naver.com/p/?c=126.9994991871343,37.55854822598063,18,0,0,0,dh",
+        "school_detail": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=1"
+      },
+      "external_apis": {
+        "kakao_local": {
+          "place_name": "동국대학교 서울캠퍼스 본관",
+          "road_address": "서울 중구 필동로1길 30",
+          "address": "서울 중구 필동3가 26-1",
+          "category": "교육,학문 > 학교부속시설",
+          "place_url": "http://place.map.kakao.com/17567223",
+          "latitude": 37.5585054284272,
+          "longitude": 126.99945674567674,
+          "distance_from_school_pin_m": 6.1
+        },
+        "naver_local": {
+          "source": "naver_cloud_reverse_geocode",
+          "building_name": "동국대학교",
+          "road_address": "서울특별시 중구 필동로1길30",
+          "area": "서울특별시 중구 필동3가"
+        },
+        "tmap_poi": {
+          "name": "동국대학교 본관",
+          "front_entrance_point": {
+            "latitude": 37.55864994,
+            "longitude": 126.99982486
+          },
+          "center_point": {
+            "latitude": 37.55853883,
+            "longitude": 126.99949156
+          },
+          "upper_biz": "건물\\/시설",
+          "detail_biz": "기타",
+          "distance_from_school_pin_m": 30.9
+        }
+      },
+      "documented_walks": [],
+      "survey_areas": [
+        "gym-main-ramp",
+        "main-student-rear"
+      ]
+    },
+    {
+      "id": "B23",
+      "catalog_id": null,
+      "map_no": 3,
+      "name": "만해관",
+      "aliases": [
+        "만해"
+      ],
+      "point": {
+        "latitude": 37.557631459049844,
+        "longitude": 127.0008827779647
+      },
+      "floors": [
+        {
+          "floor_raw": "2층",
+          "floor": "2층",
+          "area": "unspecified",
+          "items": [
+            "쿱스켓 편의점"
+          ]
+        }
+      ],
+      "amenities": [
+        {
+          "category": "편의점",
+          "detail": "쿱스켓 편의점 2층"
+        }
+      ],
+      "indoor_connections": [
+        {
+          "from": "혜화관",
+          "from_floor": "4층",
+          "to": "만해관",
+          "to_floor": null,
+          "kind": "정각교",
+          "source_building_id": "B28",
+          "step_free": null,
+          "id": "hyehwa-manhae",
+          "verification": "documented",
+          "currently_open": null,
+          "source_refs": [
+            "campus_map",
+            "campus_news",
+            "law_walk",
+            "osm_jeonggak_bridge",
+            "osm_manhae_approach"
+          ],
+          "notes": [
+            "혜화관 엘리베이터 4층에서 정각교로 접근하는 동선이 학교 안내에 있어요."
+          ],
+          "mapped_path": {
+            "source": "OpenStreetMap",
+            "way_ids": [
+              272260788,
+              272260787
+            ]
+          }
+        },
+        {
+          "id": "manhae-law",
+          "from": "만해관",
+          "from_floor": null,
+          "to": "법학관",
+          "to_floor": null,
+          "kind": "건물 내부 연결",
+          "source_building_id": "B23",
+          "step_free": null,
+          "verification": "documented",
+          "currently_open": null,
+          "source_refs": [
+            "campus_map",
+            "law_walk",
+            "law_confirmation"
+          ],
+          "notes": [
+            "법학관과 만해관 사이에 내부 이동 통로가 있어요. 통로의 양쪽 층과 정확한 문 위치는 확인 필요."
+          ]
+        }
+      ],
+      "elevators": [],
+      "roadview_survey": {
+        "observation_type": "surroundings",
+        "capture_month": "2026-07",
+        "entrance_label": null,
+        "entrance_point": null,
+        "approach_observation": "차량 통행로, 횡단 표시 및 건물 옆 포장 구간 관찰",
+        "access_notes": "만해관 출입문은 해당 장면에서 특정하지 못함.",
+        "step_free": null,
+        "currently_open": null,
+        "usable_as_route_node": false,
+        "roadview_url": "https://map.kakao.com/link/roadview/37.557631459049844,127.0008827779647",
+        "evidence_panorama_id": null
+      },
+      "aerial_corridors": [],
+      "osint_accessibility": [],
+      "map_links": {
+        "kakao_roadview": "https://map.kakao.com/link/roadview/37.557631459049844,127.0008827779647",
+        "kakao_map": "https://map.kakao.com/link/map/만해관,37.557631459049844,127.0008827779647",
+        "naver_map": "https://map.naver.com/p/?c=127.0008827779647,37.557631459049844,18,0,0,0,dh",
+        "school_detail": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=23"
+      },
+      "external_apis": {
+        "kakao_local": {
+          "place_name": "동국대학교 만해관",
+          "road_address": "서울 중구 필동로1길 40",
+          "address": "서울 중구 장충동2가 192-5",
+          "category": "교육,학문 > 학교부속시설",
+          "place_url": "http://place.map.kakao.com/17556100",
+          "latitude": 37.5576161420955,
+          "longitude": 127.000882777784,
+          "distance_from_school_pin_m": 1.7
+        },
+        "naver_local": {
+          "source": "naver_cloud_reverse_geocode",
+          "building_name": "동국대학교",
+          "road_address": "서울특별시 중구 필동로1길30",
+          "area": "서울특별시 중구 필동3가"
+        },
+        "tmap_poi": {
+          "name": "동국대학교 만해관",
+          "front_entrance_point": {
+            "latitude": 37.55765007,
+            "longitude": 127.00063037
+          },
+          "center_point": {
+            "latitude": 37.55765007,
+            "longitude": 127.00085257
+          },
+          "upper_biz": "건물\\/시설",
+          "detail_biz": "기타",
+          "distance_from_school_pin_m": 22.3
+        }
+      },
+      "documented_walks": [],
+      "survey_areas": [
+        "bridge-jeonggakwon"
+      ]
+    },
+    {
+      "id": "B24",
+      "catalog_id": null,
+      "map_no": 4,
+      "name": "법학관",
+      "aliases": [
+        "법관",
+        "법학"
+      ],
+      "point": {
+        "latitude": 37.5583027016612,
+        "longitude": 127.00092805695456
+      },
+      "floors": [
+        {
+          "floor_raw": "1층",
+          "floor": "1층",
+          "area": "unspecified",
+          "items": [
+            "프린터기",
+            "법과대학 학사운영실",
+            "불교대학 학사운영실",
+            "법학관 보덕열람실",
+            "도서자동반납시스템 기기"
+          ]
+        },
+        {
+          "floor_raw": "2층",
+          "floor": "2층",
+          "area": "unspecified",
+          "items": [
+            "프린터기",
+            "공용컴퓨터실",
+            "쿱스캣(법학관점)",
+            "제2열람실"
+          ]
+        },
+        {
+          "floor_raw": "3층",
+          "floor": "3층",
+          "area": "unspecified",
+          "items": [
+            "프린터기",
+            "제3열람실"
+          ]
+        }
+      ],
+      "amenities": [
+        {
+          "category": "라운지",
+          "detail": "법학관 열람실 1~3층"
+        },
+        {
+          "category": "프린터기",
+          "detail": "1층, 2층, 3층"
+        }
+      ],
+      "indoor_connections": [
+        {
+          "id": "manhae-law",
+          "from": "만해관",
+          "from_floor": null,
+          "to": "법학관",
+          "to_floor": null,
+          "kind": "건물 내부 연결",
+          "source_building_id": "B23",
+          "step_free": null,
+          "verification": "documented",
+          "currently_open": null,
+          "source_refs": [
+            "campus_map",
+            "law_walk",
+            "law_confirmation"
+          ],
+          "notes": [
+            "법학관과 만해관 사이에 내부 이동 통로가 있어요. 통로의 양쪽 층과 정확한 문 위치는 확인 필요."
+          ]
+        }
+      ],
+      "elevators": [],
+      "roadview_survey": {
+        "observation_type": "surroundings",
+        "capture_month": "2026-07",
+        "entrance_label": null,
+        "entrance_point": null,
+        "approach_observation": "다향관 표지가 보이는 차량 통행로와 인접 보도 관찰",
+        "access_notes": "법학관 출입문은 해당 장면에서 특정하지 못함.",
+        "step_free": null,
+        "currently_open": null,
+        "usable_as_route_node": false,
+        "roadview_url": "https://map.kakao.com/link/roadview/37.5583027016612,127.00092805695456",
+        "evidence_panorama_id": null
+      },
+      "aerial_corridors": [
+        {
+          "id": "paljeongdo-inner",
+          "name": "본관·명진관·법학관 사이 팔정도",
+          "status": "survey_candidate",
+          "usable_for_routing": false,
+          "aerial_observation": "팔정도 안쪽의 방사형 보행 공간과 바깥 가장자리를 따라가는 도로 축이 보입니다.",
+          "ground_observation": "명진관 석조 아치 입구에 단차가 보입니다. 다향관 쪽에는 붉은 포장과 횡단 표시가 보입니다.",
+          "unresolved": "어느 횡단 지점에서 각 건물 문까지 계단 없이 이어지는지 미확인입니다."
+        }
+      ],
+      "osint_accessibility": [
+        {
+          "kind": "elevator_osint",
+          "note": "법학관 내부 엘리베이터 보유(정차층·출입구 단차는 현장 확인 필요).",
+          "verification_status": "osint_reference"
+        }
+      ],
+      "map_links": {
+        "kakao_roadview": "https://map.kakao.com/link/roadview/37.5583027016612,127.00092805695456",
+        "kakao_map": "https://map.kakao.com/link/map/법학관,37.5583027016612,127.00092805695456",
+        "naver_map": "https://map.naver.com/p/?c=127.00092805695456,37.5583027016612,18,0,0,0,dh",
+        "school_detail": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=24"
+      },
+      "external_apis": {
+        "kakao_local": {
+          "place_name": "동국대학교 법학관",
+          "road_address": "서울 중구 필동로1길 30",
+          "address": "서울 중구 필동3가 26-1",
+          "category": "교육,학문 > 학교부속시설",
+          "place_url": "http://place.map.kakao.com/17566679",
+          "latitude": 37.5582918896438,
+          "longitude": 127.00093371570351,
+          "distance_from_school_pin_m": 1.3
+        },
+        "naver_local": {
+          "source": "naver_cloud_reverse_geocode",
+          "building_name": "동국대학교",
+          "road_address": "서울특별시 중구 필동로1길30",
+          "area": "서울특별시 중구 필동3가"
+        },
+        "tmap_poi": {
+          "name": "동국대학교 법학관",
+          "front_entrance_point": {
+            "latitude": 37.55815001,
+            "longitude": 127.0006859
+          },
+          "center_point": {
+            "latitude": 37.55817779,
+            "longitude": 127.00088033
+          },
+          "upper_biz": "건물\\/시설",
+          "detail_biz": "기타",
+          "distance_from_school_pin_m": 27.3
+        }
+      },
+      "documented_walks": [
+        "hyehwa-via-manhae-law"
+      ],
+      "survey_areas": [
+        "law-hyehwa-stairs"
+      ]
+    },
+    {
+      "id": "B21",
+      "catalog_id": null,
+      "map_no": 5,
+      "name": "정각원",
+      "aliases": [],
+      "point": {
+        "latitude": 37.5574760343315,
+        "longitude": 127.0011883524842
+      },
+      "floors": [],
+      "amenities": [],
+      "indoor_connections": [],
+      "elevators": [],
+      "roadview_survey": {
+        "observation_type": "surroundings",
+        "capture_month": "2026-07",
+        "entrance_label": null,
+        "entrance_point": null,
+        "approach_observation": "혜화별관 표지가 있는 건물 앞 포장 보도, 주차 공간과 캠퍼스 차도가 보입니다.",
+        "access_notes": "정각원 출입문은 이 촬영 방향에서 식별되지 않았습니다. 보이는 문은 혜화별관 쪽입니다.",
+        "step_free": null,
+        "currently_open": null,
+        "usable_as_route_node": false,
+        "roadview_url": "https://map.kakao.com/link/roadview/37.5574760343315,127.0011883524842",
+        "evidence_panorama_id": "1212630733"
+      },
+      "aerial_corridors": [],
+      "osint_accessibility": [],
+      "map_links": {
+        "kakao_roadview": "https://map.kakao.com/link/roadview/37.5574760343315,127.0011883524842",
+        "kakao_map": "https://map.kakao.com/link/map/정각원,37.5574760343315,127.0011883524842",
+        "naver_map": "https://map.naver.com/p/?c=127.0011883524842,37.5574760343315,18,0,0,0,dh",
+        "school_detail": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=21"
+      },
+      "external_apis": {
+        "kakao_local": {
+          "place_name": "동국대학교 서울캠퍼스 정각원",
+          "road_address": "서울 중구 필동로1길 30",
+          "address": "서울 중구 장충동2가 192-5",
+          "category": "교육,학문 > 학교부속시설",
+          "place_url": "http://place.map.kakao.com/12898279",
+          "latitude": 37.55747558381,
+          "longitude": 127.001190616006,
+          "distance_from_school_pin_m": 0.2
+        },
+        "naver_local": {
+          "source": "naver_cloud_reverse_geocode",
+          "building_name": "동국대학교",
+          "road_address": "서울특별시 중구 필동로1길30",
+          "area": "서울특별시 중구 필동3가"
+        },
+        "tmap_poi": {
+          "name": "동국대학교 정각원",
+          "front_entrance_point": {
+            "latitude": 37.55703903,
+            "longitude": 127.00088036
+          },
+          "center_point": {
+            "latitude": 37.55745566,
+            "longitude": 127.00113033
+          },
+          "upper_biz": "건물\\/시설",
+          "detail_biz": "기타",
+          "distance_from_school_pin_m": 55.7
+        }
+      },
+      "documented_walks": [],
+      "survey_areas": [
+        "bridge-jeonggakwon"
+      ]
+    },
+    {
+      "id": "B28",
+      "catalog_id": null,
+      "map_no": 6,
+      "name": "혜화관",
+      "aliases": [
+        "혜화"
+      ],
+      "point": {
+        "latitude": 37.557755334531706,
+        "longitude": 127.00187873570162
+      },
+      "floors": [
+        {
+          "floor_raw": "1층",
+          "floor": "1층",
+          "area": "unspecified",
+          "items": [
+            "혜화관 라운지",
+            "프린터기",
+            "남녀화장실",
+            "KB국민은행 및 국민은행 ATM 기기",
+            "카페 ING"
+          ]
+        },
+        {
+          "floor_raw": "2층",
+          "floor": "2층",
+          "area": "unspecified",
+          "items": [
+            "프린터기",
+            "고순청 세미나실",
+            "경찰사법대학·미래융합대학 학사운영실",
+            "공용컴퓨터실",
+            "남녀화장실"
+          ]
+        },
+        {
+          "floor_raw": "3층",
+          "floor": "3층",
+          "area": "unspecified",
+          "items": [
+            "미래융합세미나실",
+            "남녀화장실"
+          ]
+        },
+        {
+          "floor_raw": "4층",
+          "floor": "4층",
+          "area": "unspecified",
+          "items": [
+            "쿱스켓(혜화관점)"
+          ]
+        },
+        {
+          "floor_raw": "5층",
+          "floor": "5층",
+          "area": "unspecified",
+          "items": [
+            "한국어교육원 학사운영실",
+            "다르마칼리지·열린전공학부 학사운영실",
+            "열전라운지",
+            "남녀화장실"
+          ]
+        }
+      ],
+      "amenities": [
+        {
+          "category": "라운지",
+          "detail": "혜화관 라운지 1층"
+        },
+        {
+          "category": "프린터기",
+          "detail": "1층"
+        },
+        {
+          "category": "화장실",
+          "detail": "1~3층(남자, 여자), 5~6층(남자, 여자)"
+        },
+        {
+          "category": "은행",
+          "detail": "KB 국민은행 및 국민은행 ATM 기기 1층"
+        },
+        {
+          "category": "카페",
+          "detail": "카페 ING"
+        },
+        {
+          "category": "편의점",
+          "detail": "쿱스켓 편의점 4층"
+        }
+      ],
+      "indoor_connections": [
+        {
+          "from": "혜화관",
+          "from_floor": "4층",
+          "to": "만해관",
+          "to_floor": null,
+          "kind": "정각교",
+          "source_building_id": "B28",
+          "step_free": null,
+          "id": "hyehwa-manhae",
+          "verification": "documented",
+          "currently_open": null,
+          "source_refs": [
+            "campus_map",
+            "campus_news",
+            "law_walk",
+            "osm_jeonggak_bridge",
+            "osm_manhae_approach"
+          ],
+          "notes": [
+            "혜화관 엘리베이터 4층에서 정각교로 접근하는 동선이 학교 안내에 있어요."
+          ],
+          "mapped_path": {
+            "source": "OpenStreetMap",
+            "way_ids": [
+              272260788,
+              272260787
+            ]
+          }
+        },
+        {
+          "id": "hyehwa-annex",
+          "from": "혜화관",
+          "from_floor": null,
+          "to": "혜화별관",
+          "to_floor": null,
+          "kind": "건물 연결",
+          "source_building_id": "B53",
+          "step_free": null,
+          "verification": "documented",
+          "currently_open": null,
+          "source_refs": [
+            "campus_map"
+          ],
+          "notes": [
+            "혜화별관 건물 설명에 혜화관과 연결된다고 나와 있어요. 연결층과 이용 조건은 확인 필요."
+          ]
+        }
+      ],
+      "elevators": [
+        {
+          "building": "혜화관",
+          "count": null,
+          "stops": null,
+          "source_building_id": "B28",
+          "source_refs": [
+            "law_walk"
+          ],
+          "notes": [
+            "학교 동선 안내에 4층 하차 후 정각교 이용이 나와 있어요. 현행 운행 여부와 전체 정차층은 확인 필요."
+          ]
+        }
+      ],
+      "roadview_survey": {
+        "observation_type": "surroundings",
+        "capture_month": "2025-07",
+        "entrance_label": null,
+        "entrance_point": null,
+        "approach_observation": "과속방지 표시가 있는 교내 차도와 양쪽의 조경 및 포장 보도가 보입니다.",
+        "access_notes": "가로수와 촬영 방향 때문에 혜화관 출입문은 식별하지 못했습니다.",
+        "step_free": null,
+        "currently_open": null,
+        "usable_as_route_node": false,
+        "roadview_url": "https://map.kakao.com/link/roadview/37.557755334531706,127.00187873570162",
+        "evidence_panorama_id": "1198739943"
+      },
+      "aerial_corridors": [
+        {
+          "id": "east-gate-arts",
+          "name": "혜화문에서 박물관·문화관·학술관 방향",
+          "status": "survey_candidate",
+          "usable_for_routing": false,
+          "aerial_observation": "혜화문과 장충단공원에 면한 건물군 사이의 포장 축과 건물 뒤편 좁은 통로가 보입니다.",
+          "ground_observation": "혜화문에는 난간이 있는 옆 보행 공간이 보입니다. 학술관 인근 옹벽 쪽에는 외부 계단, 사회과학관 쪽 장면에는 가림막이 보입니다.",
+          "unresolved": "좁은 차로가 각 건물의 주 출입구까지 이어지는지와 가림막 구간 통행 여부는 미확인입니다."
+        }
+      ],
+      "osint_accessibility": [
+        {
+          "kind": "elevator_osint",
+          "note": "혜화관 4층↔만해관 정각교 연결. 내부 엘리베이터 보유(정차층·입구 단차는 현장 확인 필요).",
+          "verification_status": "osint_reference"
+        }
+      ],
+      "map_links": {
+        "kakao_roadview": "https://map.kakao.com/link/roadview/37.557755334531706,127.00187873570162",
+        "kakao_map": "https://map.kakao.com/link/map/혜화관,37.557755334531706,127.00187873570162",
+        "naver_map": "https://map.naver.com/p/?c=127.00187873570162,37.557755334531706,18,0,0,0,dh",
+        "school_detail": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=28"
+      },
+      "external_apis": {
+        "kakao_local": {
+          "place_name": "동국대학교 혜화관",
+          "road_address": "서울 중구 필동로1길 30",
+          "address": "서울 중구 장충동2가 192-5",
+          "category": "교육,학문 > 학교부속시설",
+          "place_url": "http://place.map.kakao.com/17558538",
+          "latitude": 37.5577530821104,
+          "longitude": 127.001874208571,
+          "distance_from_school_pin_m": 0.5
+        },
+        "naver_local": {
+          "source": "naver_cloud_reverse_geocode",
+          "building_name": "동국대학교",
+          "road_address": "서울특별시 중구 필동로1길30",
+          "area": "서울특별시 중구 필동3가"
+        },
+        "tmap_poi": {
+          "name": "동국대학교 혜화관",
+          "front_entrance_point": {
+            "latitude": 37.55756677,
+            "longitude": 127.00213023
+          },
+          "center_point": {
+            "latitude": 37.55776119,
+            "longitude": 127.00185248
+          },
+          "upper_biz": "건물\\/시설",
+          "detail_biz": "기타",
+          "distance_from_school_pin_m": 30.5
+        }
+      },
+      "documented_walks": [
+        "hyehwa-via-manhae-law"
+      ],
+      "survey_areas": [
+        "hyehwa-social-road",
+        "bridge-jeonggakwon",
+        "law-hyehwa-stairs"
+      ]
+    },
+    {
+      "id": "B53",
+      "catalog_id": null,
+      "map_no": 7,
+      "name": "혜화별관",
+      "aliases": [
+        "혜화별관"
+      ],
+      "point": {
+        "latitude": 37.55748054,
+        "longitude": 127.0015364
+      },
+      "floors": [],
+      "amenities": [],
+      "indoor_connections": [
+        {
+          "id": "hyehwa-annex",
+          "from": "혜화관",
+          "from_floor": null,
+          "to": "혜화별관",
+          "to_floor": null,
+          "kind": "건물 연결",
+          "source_building_id": "B53",
+          "step_free": null,
+          "verification": "documented",
+          "currently_open": null,
+          "source_refs": [
+            "campus_map"
+          ],
+          "notes": [
+            "혜화별관 건물 설명에 혜화관과 연결된다고 나와 있어요. 연결층과 이용 조건은 확인 필요."
+          ]
+        }
+      ],
+      "elevators": [],
+      "roadview_survey": {
+        "observation_type": "entrance",
+        "capture_month": "2026-07",
+        "entrance_label": "‘혜화별관 B6’ 표지 아래 전면 유리 출입문",
+        "entrance_point": null,
+        "approach_observation": "교내 차도와 주차 구역 옆 포장 공간에서 건물 전면으로 접근하는 모습이 보입니다.",
+        "access_notes": "입구 바닥과 포장면의 접점은 보이지만, 도로에서 문까지 무계단으로 이어지는지는 미확인입니다.",
+        "step_free": null,
+        "currently_open": null,
+        "usable_as_route_node": false,
+        "roadview_url": "https://map.kakao.com/link/roadview/37.55748054,127.0015364",
+        "evidence_panorama_id": "1212630737"
+      },
+      "aerial_corridors": [
+        {
+          "id": "main-gate-south-spine",
+          "name": "정문에서 경영관·대운동장 방향",
+          "status": "survey_candidate",
+          "usable_for_routing": false,
+          "aerial_observation": "동쪽 정문 안쪽 도로가 경영관 남쪽과 대운동장 북쪽 가장자리를 따라 서쪽으로 이어지는 모습이 보입니다.",
+          "ground_observation": "정문에 차량 차단기와 별도 보행 방향 표지가 보입니다. 대운동장 주변 차로에서 울타리와 동국백년비를 확인했습니다.",
+          "unresolved": "정문 계단을 피하는 입구와 운동장 출입 게이트의 접점은 미확인입니다."
+        }
+      ],
+      "osint_accessibility": [],
+      "map_links": {
+        "kakao_roadview": "https://map.kakao.com/link/roadview/37.55748054,127.0015364",
+        "kakao_map": "https://map.kakao.com/link/map/혜화별관,37.55748054,127.0015364",
+        "naver_map": "https://map.naver.com/p/?c=127.0015364,37.55748054,18,0,0,0,dh",
+        "school_detail": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=53"
+      },
+      "external_apis": {
+        "kakao_local": {
+          "place_name": "동국대학교 혜화별관",
+          "road_address": "서울 중구 필동로1길 30",
+          "address": "서울 중구 장충동2가 192-5",
+          "category": "교육,학문 > 학교부속시설",
+          "place_url": "http://place.map.kakao.com/17567349",
+          "latitude": 37.5574359360738,
+          "longitude": 127.001525617419,
+          "distance_from_school_pin_m": 5.0
+        },
+        "naver_local": {
+          "source": "naver_cloud_reverse_geocode",
+          "building_name": "동국대학교",
+          "road_address": "서울특별시 중구 필동로1길30",
+          "area": "서울특별시 중구 필동3가"
+        },
+        "tmap_poi": {
+          "name": "동국대학교 혜화별관",
+          "front_entrance_point": {
+            "latitude": 37.55720569,
+            "longitude": 127.00138031
+          },
+          "center_point": {
+            "latitude": 37.55745566,
+            "longitude": 127.00143586
+          },
+          "upper_biz": "건물\\/시설",
+          "detail_biz": "기타",
+          "distance_from_school_pin_m": 33.5
+        }
+      },
+      "documented_walks": [],
+      "survey_areas": [
+        "hyehwa-annex-gate",
+        "hyehwa-annex-police"
+      ]
+    },
+    {
+      "id": "B31",
+      "catalog_id": null,
+      "map_no": 8,
+      "name": "경영관",
+      "aliases": [
+        "D-Flex",
+        "경관",
+        "디플렉스"
+      ],
+      "point": {
+        "latitude": 37.55703001008748,
+        "longitude": 127.00293691077678
+      },
+      "floors": [
+        {
+          "floor_raw": "B1층",
+          "floor": "B1층",
+          "area": "unspecified",
+          "items": [
+            "D-Flex",
+            "식당(웰스토리)",
+            "베이커리카페(동국커피)",
+            "김밥판매점(리김밥)",
+            "편의점(이마트24)"
+          ]
+        },
+        {
+          "floor_raw": "1층",
+          "floor": "1층",
+          "area": "unspecified",
+          "items": [
+            "비즈마루",
+            "연구회실",
+            "남녀화장실"
+          ]
+        },
+        {
+          "floor_raw": "야외",
+          "floor": null,
+          "area": "outdoor",
+          "items": [
+            "그루터기 카페"
+          ]
+        },
+        {
+          "floor_raw": "2층",
+          "floor": "2층",
+          "area": "unspecified",
+          "items": [
+            "로비",
+            "경영대학 학사운영실",
+            "남녀화장실"
+          ]
+        },
+        {
+          "floor_raw": "3층",
+          "floor": "3층",
+          "area": "unspecified",
+          "items": [
+            "강의실",
+            "프린터기",
+            "남녀화장실"
+          ]
+        },
+        {
+          "floor_raw": "4층",
+          "floor": "4층",
+          "area": "unspecified",
+          "items": [
+            "강의실",
+            "공용컴퓨터실",
+            "남녀화장실"
+          ]
+        },
+        {
+          "floor_raw": "5층",
+          "floor": "5층",
+          "area": "unspecified",
+          "items": [
+            "강의실",
+            "교수 연구실",
+            "동현제 1",
+            "2 열람실",
+            "남녀화장실"
+          ]
+        },
+        {
+          "floor_raw": "6층",
+          "floor": "6층",
+          "area": "unspecified",
+          "items": [
+            "하늘마루(옥상정원)"
+          ]
+        }
+      ],
+      "amenities": [
+        {
+          "category": "식당",
+          "detail": "웰스토리 B1층 D-Flex"
+        },
+        {
+          "category": "카페",
+          "detail": "동국커피 B1층 D-Flex, 경영관 앞 야외"
+        },
+        {
+          "category": "편의점",
+          "detail": "이마트24 B1층 D-Flex"
+        },
+        {
+          "category": "김밥판매점",
+          "detail": "리김밥 B1층 D-Flex"
+        },
+        {
+          "category": "라운지",
+          "detail": "비즈마루 1층"
+        },
+        {
+          "category": "프린터기",
+          "detail": "3층"
+        },
+        {
+          "category": "화장실",
+          "detail": "전층 (남자, 여자)"
+        }
+      ],
+      "indoor_connections": [
+        {
+          "from": "문화관",
+          "from_floor": "3층",
+          "to": "경영관",
+          "to_floor": "2층",
+          "kind": "구름다리",
+          "source_building_id": "B33",
+          "step_free": null,
+          "id": "culture-management",
+          "verification": "documented",
+          "currently_open": null,
+          "source_refs": [
+            "campus_map",
+            "mba_204"
+          ],
+          "notes": [
+            "경영관 쪽 입구는 2020년 행사 안내에서 2층 MBA204 강의실 옆으로 안내됐어요. 현재 현장 표지 확인 필요."
+          ]
+        }
+      ],
+      "elevators": [],
+      "roadview_survey": {
+        "observation_type": "surroundings",
+        "capture_month": "2026-07",
+        "entrance_label": null,
+        "entrance_point": null,
+        "approach_observation": "돌옹벽과 수목 사이에 오르막 차량 통행로가 보입니다.",
+        "access_notes": "가까운 로드뷰가 건물 전면이 아닌 도로에 열리며 경영관 출입문은 보이지 않습니다.",
+        "step_free": null,
+        "currently_open": null,
+        "usable_as_route_node": false,
+        "roadview_url": "https://map.kakao.com/link/roadview/37.55703001008748,127.00293691077678",
+        "evidence_panorama_id": "1212630176"
+      },
+      "aerial_corridors": [
+        {
+          "id": "main-gate-south-spine",
+          "name": "정문에서 경영관·대운동장 방향",
+          "status": "survey_candidate",
+          "usable_for_routing": false,
+          "aerial_observation": "동쪽 정문 안쪽 도로가 경영관 남쪽과 대운동장 북쪽 가장자리를 따라 서쪽으로 이어지는 모습이 보입니다.",
+          "ground_observation": "정문에 차량 차단기와 별도 보행 방향 표지가 보입니다. 대운동장 주변 차로에서 울타리와 동국백년비를 확인했습니다.",
+          "unresolved": "정문 계단을 피하는 입구와 운동장 출입 게이트의 접점은 미확인입니다."
+        }
+      ],
+      "osint_accessibility": [
+        {
+          "kind": "elevator_osint",
+          "note": "경영관 내부 승강기 및 B1층 D-Flex 복합 공간(식당·카페·편의점) 운영. 문화관 3층↔경영관 2층 구름다리 연결.",
+          "verification_status": "osint_reference"
+        }
+      ],
+      "map_links": {
+        "kakao_roadview": "https://map.kakao.com/link/roadview/37.55703001008748,127.00293691077678",
+        "kakao_map": "https://map.kakao.com/link/map/경영관,37.55703001008748,127.00293691077678",
+        "naver_map": "https://map.naver.com/p/?c=127.00293691077678,37.55703001008748,18,0,0,0,dh",
+        "school_detail": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=31"
+      },
+      "external_apis": {
+        "kakao_local": {
+          "place_name": "신한은행 365코너 동국대경영관",
+          "road_address": "서울 중구 필동로1길 30",
+          "address": "서울 중구 장충동2가 192-5",
+          "category": "금융,보험 > 금융서비스 > 은행 > ATM",
+          "place_url": "http://place.map.kakao.com/54569423",
+          "latitude": 37.5570286590124,
+          "longitude": 127.002919934361,
+          "distance_from_school_pin_m": 1.5
+        },
+        "naver_local": {
+          "source": "naver_cloud_reverse_geocode",
+          "building_name": "동국대학교",
+          "road_address": "서울특별시 중구 필동로1길30",
+          "area": "서울특별시 중구 필동3가"
+        },
+        "tmap_poi": {
+          "name": "동국대학교 경영관",
+          "front_entrance_point": {
+            "latitude": 37.55706683,
+            "longitude": 127.0021858
+          },
+          "center_point": {
+            "latitude": 37.55698352,
+            "longitude": 127.00285241
+          },
+          "upper_biz": "건물\\/시설",
+          "detail_biz": "기타",
+          "distance_from_school_pin_m": 66.3
+        }
+      },
+      "documented_walks": [],
+      "survey_areas": []
+    },
+    {
+      "id": "B32",
+      "catalog_id": null,
+      "map_no": 9,
+      "name": "사회과학관",
+      "aliases": [
+        "사과관"
+      ],
+      "point": {
+        "latitude": 37.55770125981277,
+        "longitude": 127.00265399520265
+      },
+      "floors": [
+        {
+          "floor_raw": "2층",
+          "floor": "2층",
+          "area": "unspecified",
+          "items": [
+            "능금사랑 열람실",
+            "I-SPACE",
+            "프린터기",
+            "유인복사실",
+            "신한은행 365 자동화기기",
+            "공용컴퓨터실",
+            "남녀화장실"
+          ]
+        },
+        {
+          "floor_raw": "3층",
+          "floor": "3층",
+          "area": "unspecified",
+          "items": [
+            "무인발급기",
+            "사회과학대학 학사운영실",
+            "남녀화장실"
+          ]
+        }
+      ],
+      "amenities": [
+        {
+          "category": "라운지",
+          "detail": "능금사랑 2층 / I-SPACE 2층"
+        },
+        {
+          "category": "프린터기",
+          "detail": "2층"
+        },
+        {
+          "category": "복사실",
+          "detail": "2층"
+        },
+        {
+          "category": "무인발급기",
+          "detail": "3층"
+        },
+        {
+          "category": "화장실",
+          "detail": "2~4층 (남자, 여자)"
+        },
+        {
+          "category": "은행",
+          "detail": "신한은행 365 자동화기기 2층"
+        }
+      ],
+      "indoor_connections": [],
+      "elevators": [
+        {
+          "building": "사회과학관",
+          "count": null,
+          "stops": null,
+          "source_building_id": "B32",
+          "source_refs": [
+            "facilities_plan"
+          ],
+          "notes": [
+            "시설팀 자료에 사회과학관 승강기 쪽 보행 구역이 나와 있어요. 승강기 접근점과 정차층은 확인 필요."
+          ]
+        }
+      ],
+      "roadview_survey": {
+        "observation_type": "surroundings",
+        "capture_month": "2025-07",
+        "entrance_label": null,
+        "entrance_point": null,
+        "approach_observation": "두 건물 사이 좁은 포장 차로, 배수로, 안전 가림막이 보입니다.",
+        "access_notes": "사회과학관 출입문과 가림막 구간의 현재 통행 조건은 미확인입니다.",
+        "step_free": null,
+        "currently_open": null,
+        "usable_as_route_node": false,
+        "roadview_url": "https://map.kakao.com/link/roadview/37.55770125981277,127.00265399520265",
+        "evidence_panorama_id": "1198739973"
+      },
+      "aerial_corridors": [
+        {
+          "id": "east-gate-arts",
+          "name": "혜화문에서 박물관·문화관·학술관 방향",
+          "status": "survey_candidate",
+          "usable_for_routing": false,
+          "aerial_observation": "혜화문과 장충단공원에 면한 건물군 사이의 포장 축과 건물 뒤편 좁은 통로가 보입니다.",
+          "ground_observation": "혜화문에는 난간이 있는 옆 보행 공간이 보입니다. 학술관 인근 옹벽 쪽에는 외부 계단, 사회과학관 쪽 장면에는 가림막이 보입니다.",
+          "unresolved": "좁은 차로가 각 건물의 주 출입구까지 이어지는지와 가림막 구간 통행 여부는 미확인입니다."
+        }
+      ],
+      "osint_accessibility": [
+        {
+          "kind": "elevator_osint",
+          "note": "비교적 신축·리모델링 대형 건물군으로 내부 엘리베이터 보유(정차층·무계단 입구는 현장 확인 필요).",
+          "verification_status": "osint_reference"
+        }
+      ],
+      "map_links": {
+        "kakao_roadview": "https://map.kakao.com/link/roadview/37.55770125981277,127.00265399520265",
+        "kakao_map": "https://map.kakao.com/link/map/사회과학관,37.55770125981277,127.00265399520265",
+        "naver_map": "https://map.naver.com/p/?c=127.00265399520265,37.55770125981277,18,0,0,0,dh",
+        "school_detail": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=32"
+      },
+      "external_apis": {
+        "kakao_local": {
+          "place_name": "동국대학교 사회과학관",
+          "road_address": "서울 중구 필동로1길 30",
+          "address": "서울 중구 장충동2가 192-5",
+          "category": "교육,학문 > 학교부속시설",
+          "place_url": "http://place.map.kakao.com/17561375",
+          "latitude": 37.5576737789098,
+          "longitude": 127.002675497806,
+          "distance_from_school_pin_m": 3.6
+        },
+        "naver_local": {
+          "source": "naver_cloud_reverse_geocode",
+          "building_name": "동국대학교",
+          "road_address": "서울특별시 중구 필동로1길30",
+          "area": "서울특별시 중구 필동3가"
+        },
+        "tmap_poi": {
+          "name": "동국대학교 사회과학관",
+          "front_entrance_point": {
+            "latitude": 37.55790007,
+            "longitude": 127.00243575
+          },
+          "center_point": {
+            "latitude": 37.55753901,
+            "longitude": 127.00257464
+          },
+          "upper_biz": "건물\\/시설",
+          "detail_biz": "기타",
+          "distance_from_school_pin_m": 29.3
+        }
+      },
+      "documented_walks": [],
+      "survey_areas": [
+        "hyehwa-social-road",
+        "hyehwa-gate-social-lift",
+        "culture-social-lift"
+      ]
+    },
+    {
+      "id": "B33",
+      "catalog_id": null,
+      "map_no": 10,
+      "name": "문화관",
+      "aliases": [
+        "문관"
+      ],
+      "point": {
+        "latitude": 37.55789496273709,
+        "longitude": 127.00312368687446
+      },
+      "floors": [
+        {
+          "floor_raw": "B1층",
+          "floor": "B1층",
+          "area": "unspecified",
+          "items": [
+            "남녀화장실"
+          ]
+        },
+        {
+          "floor_raw": "1층",
+          "floor": "1층",
+          "area": "unspecified",
+          "items": [
+            "쿱스켓 편의점(문화관점)",
+            "덕암세미나실",
+            "프린터기",
+            "무인발급기",
+            "예술대학 학사운영실",
+            "남녀화장실"
+          ]
+        },
+        {
+          "floor_raw": "2층",
+          "floor": "2층",
+          "area": "unspecified",
+          "items": [
+            "공용컴퓨터실",
+            "학명세미나실",
+            "남녀화장실"
+          ]
+        },
+        {
+          "floor_raw": "4층",
+          "floor": "4층",
+          "area": "unspecified",
+          "items": [
+            "초허당세미나실"
+          ]
+        }
+      ],
+      "amenities": [
+        {
+          "category": "편의점",
+          "detail": "쿱스켓 편의점 1층"
+        },
+        {
+          "category": "프린터기",
+          "detail": "1층"
+        },
+        {
+          "category": "무인발급기",
+          "detail": "1층"
+        },
+        {
+          "category": "화장실",
+          "detail": "전층(남자, 여자)"
+        }
+      ],
+      "indoor_connections": [
+        {
+          "from": "문화관",
+          "from_floor": "3층",
+          "to": "경영관",
+          "to_floor": "2층",
+          "kind": "구름다리",
+          "source_building_id": "B33",
+          "step_free": null,
+          "id": "culture-management",
+          "verification": "documented",
+          "currently_open": null,
+          "source_refs": [
+            "campus_map",
+            "mba_204"
+          ],
+          "notes": [
+            "경영관 쪽 입구는 2020년 행사 안내에서 2층 MBA204 강의실 옆으로 안내됐어요. 현재 현장 표지 확인 필요."
+          ]
+        },
+        {
+          "from": "문화관",
+          "from_floor": "4층",
+          "to": "학술관",
+          "to_floor": null,
+          "kind": "구름다리",
+          "source_building_id": "B33",
+          "step_free": null,
+          "id": "culture-academic",
+          "verification": "documented",
+          "currently_open": null,
+          "source_refs": [
+            "campus_map"
+          ],
+          "notes": [
+            "문화관 4층에 통로가 있어요. 학술관 쪽 연결층은 확인 필요."
+          ]
+        }
+      ],
+      "elevators": [],
+      "roadview_survey": {
+        "observation_type": "surroundings",
+        "capture_month": "2025-07",
+        "entrance_label": null,
+        "entrance_point": null,
+        "approach_observation": "건물 측면의 좁은 차로와 울타리 쪽 자전거 거치 구간이 보입니다.",
+        "access_notes": "문화관 외부 출입문과 구름다리 접근 계단은 이 장면에서 식별하지 못했습니다.",
+        "step_free": null,
+        "currently_open": null,
+        "usable_as_route_node": false,
+        "roadview_url": "https://map.kakao.com/link/roadview/37.55789496273709,127.00312368687446",
+        "evidence_panorama_id": "1198739970"
+      },
+      "aerial_corridors": [
+        {
+          "id": "east-gate-arts",
+          "name": "혜화문에서 박물관·문화관·학술관 방향",
+          "status": "survey_candidate",
+          "usable_for_routing": false,
+          "aerial_observation": "혜화문과 장충단공원에 면한 건물군 사이의 포장 축과 건물 뒤편 좁은 통로가 보입니다.",
+          "ground_observation": "혜화문에는 난간이 있는 옆 보행 공간이 보입니다. 학술관 인근 옹벽 쪽에는 외부 계단, 사회과학관 쪽 장면에는 가림막이 보입니다.",
+          "unresolved": "좁은 차로가 각 건물의 주 출입구까지 이어지는지와 가림막 구간 통행 여부는 미확인입니다."
+        }
+      ],
+      "osint_accessibility": [],
+      "map_links": {
+        "kakao_roadview": "https://map.kakao.com/link/roadview/37.55789496273709,127.00312368687446",
+        "kakao_map": "https://map.kakao.com/link/map/문화관,37.55789496273709,127.00312368687446",
+        "naver_map": "https://map.naver.com/p/?c=127.00312368687446,37.55789496273709,18,0,0,0,dh",
+        "school_detail": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=33"
+      },
+      "external_apis": {
+        "kakao_local": {
+          "place_name": "신한은행 365코너 동국대문화관",
+          "road_address": "서울 중구 필동로1길 30",
+          "address": "서울 중구 장충동2가 192-5",
+          "category": "금융,보험 > 금융서비스 > 은행 > ATM",
+          "place_url": "http://place.map.kakao.com/1501658184",
+          "latitude": 37.5578719887314,
+          "longitude": 127.003069360943,
+          "distance_from_school_pin_m": 5.4
+        },
+        "naver_local": {
+          "source": "naver_cloud_reverse_geocode",
+          "building_name": "동국대학교",
+          "road_address": "서울특별시 중구 필동로1길30",
+          "area": "서울특별시 중구 필동3가"
+        },
+        "tmap_poi": {
+          "name": "동국대학교 90주년기념문화관",
+          "front_entrance_point": {
+            "latitude": 37.55806672,
+            "longitude": 127.00263017
+          },
+          "center_point": {
+            "latitude": 37.55784453,
+            "longitude": 127.00307458
+          },
+          "upper_biz": "건물\\/시설",
+          "detail_biz": "기타",
+          "distance_from_school_pin_m": 47.5
+        }
+      },
+      "documented_walks": [],
+      "survey_areas": [
+        "culture-social-lift"
+      ]
+    },
+    {
+      "id": "B34",
+      "catalog_id": null,
+      "map_no": 11,
+      "name": "학술관",
+      "aliases": [
+        "학술"
+      ],
+      "point": {
+        "latitude": 37.55812920874817,
+        "longitude": 127.00359055348954
+      },
+      "floors": [
+        {
+          "floor_raw": "B1층",
+          "floor": "B1층",
+          "area": "unspecified",
+          "items": [
+            "남녀화장실"
+          ]
+        },
+        {
+          "floor_raw": "1층",
+          "floor": "1층",
+          "area": "unspecified",
+          "items": [
+            "학술관 라운지",
+            "프린터기",
+            "남녀화장실"
+          ]
+        }
+      ],
+      "amenities": [
+        {
+          "category": "라운지",
+          "detail": "학술관 라운지 1층"
+        },
+        {
+          "category": "프린터기",
+          "detail": "1층"
+        },
+        {
+          "category": "화장실",
+          "detail": "전층(남자, 여자)"
+        }
+      ],
+      "indoor_connections": [
+        {
+          "from": "문화관",
+          "from_floor": "4층",
+          "to": "학술관",
+          "to_floor": null,
+          "kind": "구름다리",
+          "source_building_id": "B33",
+          "step_free": null,
+          "id": "culture-academic",
+          "verification": "documented",
+          "currently_open": null,
+          "source_refs": [
+            "campus_map"
+          ],
+          "notes": [
+            "문화관 4층에 통로가 있어요. 학술관 쪽 연결층은 확인 필요."
+          ]
+        }
+      ],
+      "elevators": [],
+      "roadview_survey": {
+        "observation_type": "surroundings",
+        "capture_month": "2025-07",
+        "entrance_label": null,
+        "entrance_point": null,
+        "approach_observation": "건물 측면 차로에서 옹벽 옆으로 올라가는 긴 외부 계단이 보입니다.",
+        "access_notes": "계단이 학술관 출입문까지 어떻게 이어지는지와 우회로는 미확인입니다.",
+        "step_free": null,
+        "currently_open": null,
+        "usable_as_route_node": false,
+        "roadview_url": "https://map.kakao.com/link/roadview/37.55812920874817,127.00359055348954",
+        "evidence_panorama_id": "1198739966"
+      },
+      "aerial_corridors": [
+        {
+          "id": "east-gate-arts",
+          "name": "혜화문에서 박물관·문화관·학술관 방향",
+          "status": "survey_candidate",
+          "usable_for_routing": false,
+          "aerial_observation": "혜화문과 장충단공원에 면한 건물군 사이의 포장 축과 건물 뒤편 좁은 통로가 보입니다.",
+          "ground_observation": "혜화문에는 난간이 있는 옆 보행 공간이 보입니다. 학술관 인근 옹벽 쪽에는 외부 계단, 사회과학관 쪽 장면에는 가림막이 보입니다.",
+          "unresolved": "좁은 차로가 각 건물의 주 출입구까지 이어지는지와 가림막 구간 통행 여부는 미확인입니다."
+        }
+      ],
+      "osint_accessibility": [],
+      "map_links": {
+        "kakao_roadview": "https://map.kakao.com/link/roadview/37.55812920874817,127.00359055348954",
+        "kakao_map": "https://map.kakao.com/link/map/학술관,37.55812920874817,127.00359055348954",
+        "naver_map": "https://map.naver.com/p/?c=127.00359055348954,37.55812920874817,18,0,0,0,dh",
+        "school_detail": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=34"
+      },
+      "external_apis": {
+        "kakao_local": {
+          "place_name": "동국대학교 학술관",
+          "road_address": "서울 중구 필동로1길 30",
+          "address": "서울 중구 장충동2가 192-5",
+          "category": "교육,학문 > 학교부속시설",
+          "place_url": "http://place.map.kakao.com/17556099",
+          "latitude": 37.5581170454403,
+          "longitude": 127.003585459923,
+          "distance_from_school_pin_m": 1.4
+        },
+        "naver_local": {
+          "source": "naver_cloud_reverse_geocode",
+          "building_name": "동국대학교",
+          "road_address": "서울특별시 중구 필동로1길30",
+          "area": "서울특별시 중구 필동3가"
+        },
+        "tmap_poi": {
+          "name": "동국대학교 학술관",
+          "front_entrance_point": {
+            "latitude": 37.55856668,
+            "longitude": 127.00343564
+          },
+          "center_point": {
+            "latitude": 37.55806674,
+            "longitude": 127.00354676
+          },
+          "upper_biz": "건물\\/시설",
+          "detail_biz": "기타",
+          "distance_from_school_pin_m": 50.5
+        }
+      },
+      "documented_walks": [],
+      "survey_areas": []
+    },
+    {
+      "id": "B37",
+      "catalog_id": null,
+      "map_no": 12,
+      "name": "박물관",
+      "aliases": [],
+      "point": {
+        "latitude": 37.558295924698534,
+        "longitude": 127.0023371188262
+      },
+      "floors": [],
+      "amenities": [],
+      "indoor_connections": [],
+      "elevators": [],
+      "roadview_survey": {
+        "observation_type": "surroundings",
+        "capture_month": "2025-07",
+        "entrance_label": null,
+        "entrance_point": null,
+        "approach_observation": "동호로25가길 쪽 포장 공간과 차로 끝의 외부 계단이 보입니다.",
+        "access_notes": "박물관 관람객 출입문은 이 장면에서 식별하지 못했습니다.",
+        "step_free": null,
+        "currently_open": null,
+        "usable_as_route_node": false,
+        "roadview_url": "https://map.kakao.com/link/roadview/37.558295924698534,127.0023371188262",
+        "evidence_panorama_id": "1198739978"
+      },
+      "aerial_corridors": [
+        {
+          "id": "east-gate-arts",
+          "name": "혜화문에서 박물관·문화관·학술관 방향",
+          "status": "survey_candidate",
+          "usable_for_routing": false,
+          "aerial_observation": "혜화문과 장충단공원에 면한 건물군 사이의 포장 축과 건물 뒤편 좁은 통로가 보입니다.",
+          "ground_observation": "혜화문에는 난간이 있는 옆 보행 공간이 보입니다. 학술관 인근 옹벽 쪽에는 외부 계단, 사회과학관 쪽 장면에는 가림막이 보입니다.",
+          "unresolved": "좁은 차로가 각 건물의 주 출입구까지 이어지는지와 가림막 구간 통행 여부는 미확인입니다."
+        }
+      ],
+      "osint_accessibility": [],
+      "map_links": {
+        "kakao_roadview": "https://map.kakao.com/link/roadview/37.558295924698534,127.0023371188262",
+        "kakao_map": "https://map.kakao.com/link/map/박물관,37.558295924698534,127.0023371188262",
+        "naver_map": "https://map.naver.com/p/?c=127.0023371188262,37.558295924698534,18,0,0,0,dh",
+        "school_detail": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=37"
+      },
+      "external_apis": {
+        "kakao_local": {
+          "place_name": "동국대학교 서울캠퍼스 박물관",
+          "road_address": "서울 중구 필동로1길 30",
+          "address": "서울 중구 필동3가 26-1",
+          "category": "문화,예술 > 문화시설 > 박물관",
+          "place_url": "http://place.map.kakao.com/1382835914",
+          "latitude": 37.55824682027692,
+          "longitude": 127.00234051262028,
+          "distance_from_school_pin_m": 5.5
+        },
+        "naver_local": {
+          "source": "naver_cloud_reverse_geocode",
+          "building_name": "동국대학교",
+          "road_address": "서울특별시 중구 필동로1길30",
+          "area": "서울특별시 중구 필동3가"
+        },
+        "tmap_poi": {
+          "name": "동국대학교 박물관",
+          "front_entrance_point": {
+            "latitude": 37.55815004,
+            "longitude": 127.00249129
+          },
+          "center_point": {
+            "latitude": 37.55826114,
+            "longitude": 127.00232464
+          },
+          "upper_biz": "생활편의",
+          "detail_biz": "박물관",
+          "distance_from_school_pin_m": 21.2
+        }
+      },
+      "documented_walks": [],
+      "survey_areas": []
+    },
+    {
+      "id": "B35",
+      "catalog_id": null,
+      "map_no": 13,
+      "name": "다향관",
+      "aliases": [
+        "다향"
+      ],
+      "point": {
+        "latitude": 37.55870815351716,
+        "longitude": 127.000350852701
+      },
+      "floors": [
+        {
+          "floor_raw": "1층",
+          "floor": "1층",
+          "area": "unspecified",
+          "items": [
+            "네오(NEO) 스페이스",
+            "다향관 세미나실",
+            "남녀화장실"
+          ]
+        }
+      ],
+      "amenities": [
+        {
+          "category": "네오(NEO) 스페이스",
+          "detail": "1층"
+        },
+        {
+          "category": "화장실",
+          "detail": "다향관세미나실 옆 2층(남자, 여자) / 정보처 사무실 옆 3층 (남자, 여자)"
+        }
+      ],
+      "indoor_connections": [],
+      "elevators": [],
+      "roadview_survey": {
+        "observation_type": "surroundings",
+        "capture_month": "2026-07",
+        "entrance_label": null,
+        "entrance_point": null,
+        "approach_observation": "팔정도 잔디와 나란히 이어지는 차로 및 붉은 포장 구간, 전방의 횡단 표시가 보입니다.",
+        "access_notes": "다향관 전용 출입문은 식별하지 못했습니다.",
+        "step_free": null,
+        "currently_open": null,
+        "usable_as_route_node": false,
+        "roadview_url": "https://map.kakao.com/link/roadview/37.55870815351716,127.000350852701",
+        "evidence_panorama_id": "1212630377"
+      },
+      "aerial_corridors": [
+        {
+          "id": "paljeongdo-inner",
+          "name": "본관·명진관·법학관 사이 팔정도",
+          "status": "survey_candidate",
+          "usable_for_routing": false,
+          "aerial_observation": "팔정도 안쪽의 방사형 보행 공간과 바깥 가장자리를 따라가는 도로 축이 보입니다.",
+          "ground_observation": "명진관 석조 아치 입구에 단차가 보입니다. 다향관 쪽에는 붉은 포장과 횡단 표시가 보입니다.",
+          "unresolved": "어느 횡단 지점에서 각 건물 문까지 계단 없이 이어지는지 미확인입니다."
+        }
+      ],
+      "osint_accessibility": [],
+      "map_links": {
+        "kakao_roadview": "https://map.kakao.com/link/roadview/37.55870815351716,127.000350852701",
+        "kakao_map": "https://map.kakao.com/link/map/다향관,37.55870815351716,127.000350852701",
+        "naver_map": "https://map.naver.com/p/?c=127.000350852701,37.55870815351716,18,0,0,0,dh",
+        "school_detail": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=35"
+      },
+      "external_apis": {
+        "kakao_local": {
+          "place_name": "동국대학교 다향관",
+          "road_address": "서울 중구 필동로1길 30",
+          "address": "서울 중구 장충동2가 192-5",
+          "category": "교육,학문 > 학교부속시설",
+          "place_url": "http://place.map.kakao.com/17563198",
+          "latitude": 37.5586865295789,
+          "longitude": 127.000353116165,
+          "distance_from_school_pin_m": 2.4
+        },
+        "naver_local": {
+          "source": "naver_cloud_reverse_geocode",
+          "building_name": "동국대학교",
+          "road_address": "서울특별시 중구 필동로1길30",
+          "area": "서울특별시 중구 필동3가"
+        },
+        "tmap_poi": {
+          "name": "동국대학교 다향관",
+          "front_entrance_point": {
+            "latitude": 37.55867772,
+            "longitude": 127.00021371
+          },
+          "center_point": {
+            "latitude": 37.55873327,
+            "longitude": 127.00021371
+          },
+          "upper_biz": "건물\\/시설",
+          "detail_biz": "기타",
+          "distance_from_school_pin_m": 12.6
+        }
+      },
+      "documented_walks": [],
+      "survey_areas": []
+    },
+    {
+      "id": "B36",
+      "catalog_id": null,
+      "map_no": 14,
+      "name": "금강관",
+      "aliases": [],
+      "point": {
+        "latitude": 37.559577616181436,
+        "longitude": 127.0000962026649
+      },
+      "floors": [],
+      "amenities": [],
+      "indoor_connections": [],
+      "elevators": [],
+      "roadview_survey": {
+        "observation_type": "surroundings",
+        "capture_month": "2026-07",
+        "entrance_label": null,
+        "entrance_point": null,
+        "approach_observation": "동호로25가길 인근의 좁고 경사진 골목과 주차 차량이 보입니다.",
+        "access_notes": "가까운 촬영점이 주변 골목에 열렸으며 금강관 출입문은 식별하지 못했습니다.",
+        "step_free": null,
+        "currently_open": null,
+        "usable_as_route_node": false,
+        "roadview_url": "https://map.kakao.com/link/roadview/37.559577616181436,127.0000962026649",
+        "evidence_panorama_id": "1212629681"
+      },
+      "aerial_corridors": [],
+      "osint_accessibility": [],
+      "map_links": {
+        "kakao_roadview": "https://map.kakao.com/link/roadview/37.559577616181436,127.0000962026649",
+        "kakao_map": "https://map.kakao.com/link/map/금강관,37.559577616181436,127.0000962026649",
+        "naver_map": "https://map.naver.com/p/?c=127.0000962026649,37.559577616181436,18,0,0,0,dh",
+        "school_detail": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=36"
+      },
+      "external_apis": {
+        "kakao_local": {
+          "place_name": "동국대학교 금강관",
+          "road_address": "서울 중구 필동로1길 40",
+          "address": "서울 중구 장충동2가 192-5",
+          "category": "교육,학문 > 학교부속시설",
+          "place_url": "http://place.map.kakao.com/26431763",
+          "latitude": 37.5595803190658,
+          "longitude": 127.00018561456,
+          "distance_from_school_pin_m": 7.9
+        },
+        "naver_local": {
+          "source": "naver_cloud_reverse_geocode",
+          "building_name": "동국대학교 DUICA(듀이카)",
+          "road_address": "서울특별시 중구 퇴계로50길60",
+          "area": "서울특별시 중구 장충동2가"
+        },
+        "tmap_poi": {
+          "name": "동국대학교 금강관",
+          "front_entrance_point": {
+            "latitude": 37.55998312,
+            "longitude": 127.0000748
+          },
+          "center_point": {
+            "latitude": 37.55953873,
+            "longitude": 127.00018591
+          },
+          "upper_biz": "건물\\/시설",
+          "detail_biz": "기타",
+          "distance_from_school_pin_m": 45.1
+        }
+      },
+      "documented_walks": [],
+      "survey_areas": []
+    },
+    {
+      "id": "B49",
+      "catalog_id": null,
+      "map_no": 15,
+      "name": "체육관",
+      "aliases": [],
+      "point": {
+        "latitude": 37.55984566248697,
+        "longitude": 127.00028295002805
+      },
+      "floors": [],
+      "amenities": [],
+      "indoor_connections": [],
+      "elevators": [],
+      "roadview_survey": {
+        "observation_type": "candidate",
+        "capture_month": "2026-07",
+        "entrance_label": "붉은 기둥과 차양 아래 계단이 있는 유리문",
+        "entrance_point": null,
+        "approach_observation": "붉은 기둥의 건물 옆에 오르막 포장로와 차량 제한 안내가 보입니다.",
+        "access_notes": "입구 앞 계단이 보입니다. 출입문에 체육관 표지가 판독되지 않아 후보로 기록했습니다.",
+        "step_free": null,
+        "currently_open": null,
+        "usable_as_route_node": false,
+        "roadview_url": "https://map.kakao.com/link/roadview/37.55984566248697,127.00028295002805",
+        "evidence_panorama_id": "1212630548"
+      },
+      "aerial_corridors": [],
+      "osint_accessibility": [],
+      "map_links": {
+        "kakao_roadview": "https://map.kakao.com/link/roadview/37.55984566248697,127.00028295002805",
+        "kakao_map": "https://map.kakao.com/link/map/체육관,37.55984566248697,127.00028295002805",
+        "naver_map": "https://map.naver.com/p/?c=127.00028295002805,37.55984566248697,18,0,0,0,dh",
+        "school_detail": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=49"
+      },
+      "external_apis": {
+        "kakao_local": {
+          "place_name": "동국대학교 체육관",
+          "road_address": "서울 중구 필동로1길 30",
+          "address": "서울 중구 장충동2가 192-5",
+          "category": "스포츠,레저 > 스포츠시설 > 체육관",
+          "place_url": "http://place.map.kakao.com/7843491",
+          "latitude": 37.5598362020242,
+          "longitude": 127.000280686392,
+          "distance_from_school_pin_m": 1.1
+        },
+        "naver_local": {
+          "source": "naver_cloud_reverse_geocode",
+          "building_name": "동국대학교 DUICA(듀이카)",
+          "road_address": "서울특별시 중구 퇴계로50길60",
+          "area": "서울특별시 중구 장충동2가"
+        },
+        "tmap_poi": {
+          "name": "동국대학교 체육관",
+          "front_entrance_point": {
+            "latitude": 37.56003867,
+            "longitude": 127.00004702
+          },
+          "center_point": {
+            "latitude": 37.55984425,
+            "longitude": 127.00026923
+          },
+          "upper_biz": "건물\\/시설",
+          "detail_biz": "기타",
+          "distance_from_school_pin_m": 29.9
+        }
+      },
+      "documented_walks": [],
+      "survey_areas": [
+        "gym-main-ramp"
+      ]
+    },
+    {
+      "id": "B29",
+      "catalog_id": null,
+      "map_no": 16,
+      "name": "학림관",
+      "aliases": [
+        "학림"
+      ],
+      "point": {
+        "latitude": 37.56030967615687,
+        "longitude": 126.99985286507297
+      },
+      "floors": [
+        {
+          "floor_raw": "B1층",
+          "floor": "B1층",
+          "area": "unspecified",
+          "items": [
+            "쿱스켓 편의점(학림관점)"
+          ]
+        },
+        {
+          "floor_raw": "1층",
+          "floor": "1층",
+          "area": "unspecified",
+          "items": [
+            "공휴라운지 샘",
+            "프린터기",
+            "무인발급기",
+            "신한은행 365 자동화기기",
+            "유인복사실",
+            "사범대학 학사운영실",
+            "남녀화장실"
+          ]
+        },
+        {
+          "floor_raw": "2층",
+          "floor": "2층",
+          "area": "unspecified",
+          "items": [
+            "프린터기",
+            "강의실",
+            "남녀화장실"
+          ]
+        }
+      ],
+      "amenities": [
+        {
+          "category": "편의점",
+          "detail": "쿱스켓 편의점 B1층 (계산관 옆)"
+        },
+        {
+          "category": "라운지",
+          "detail": "공휴라운지 샘 1층"
+        },
+        {
+          "category": "프린터기",
+          "detail": "1층, 2층"
+        },
+        {
+          "category": "무인발급기",
+          "detail": "1층"
+        },
+        {
+          "category": "복사실",
+          "detail": "B1층"
+        },
+        {
+          "category": "화장실",
+          "detail": "전층 (남자, 여자)"
+        },
+        {
+          "category": "은행",
+          "detail": "신한은행 365 자동화기기 1층"
+        }
+      ],
+      "indoor_connections": [
+        {
+          "id": "banya-hakrim",
+          "from": "반야관",
+          "from_floor": "4층",
+          "to": "학림관",
+          "to_floor": null,
+          "kind": "건물 연결통로",
+          "source_building_id": "B43",
+          "step_free": null,
+          "verification": "documented",
+          "currently_open": null,
+          "source_refs": [
+            "campus_tour"
+          ],
+          "notes": [
+            "학교 캠퍼스 투어의 층별 자료에 반야관 4층 연결통로가 표시돼 있어요. 학림관 쪽 연결층과 현재 개방 여부는 확인 필요."
+          ]
+        }
+      ],
+      "elevators": [],
+      "roadview_survey": {
+        "observation_type": "surroundings",
+        "capture_month": "2026-07",
+        "entrance_label": null,
+        "entrance_point": null,
+        "approach_observation": "북쪽 건물 옆 양쪽에 주차 차량이 있는 교내 포장도로가 보입니다.",
+        "access_notes": "학림관 출입문과 무계단 접근로는 이 장면에서 식별하지 못했습니다.",
+        "step_free": null,
+        "currently_open": null,
+        "usable_as_route_node": false,
+        "roadview_url": "https://map.kakao.com/link/roadview/37.56030967615687,126.99985286507297",
+        "evidence_panorama_id": "1212630537"
+      },
+      "aerial_corridors": [],
+      "osint_accessibility": [],
+      "map_links": {
+        "kakao_roadview": "https://map.kakao.com/link/roadview/37.56030967615687,126.99985286507297",
+        "kakao_map": "https://map.kakao.com/link/map/학림관,37.56030967615687,126.99985286507297",
+        "naver_map": "https://map.naver.com/p/?c=126.99985286507297,37.56030967615687,18,0,0,0,dh",
+        "school_detail": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=29"
+      },
+      "external_apis": {
+        "kakao_local": {
+          "place_name": "동국대학교 학림관",
+          "road_address": "서울 중구 필동로1길 30",
+          "address": "서울 중구 장충동2가 192-5",
+          "category": "교육,학문 > 학교부속시설",
+          "place_url": "http://place.map.kakao.com/17555975",
+          "latitude": 37.5602867006816,
+          "longitude": 126.999814383688,
+          "distance_from_school_pin_m": 4.2
+        },
+        "naver_local": {
+          "source": "naver_cloud_reverse_geocode",
+          "building_name": "동국대학교 DUICA(듀이카)",
+          "road_address": "서울특별시 중구 퇴계로50길60",
+          "area": "서울특별시 중구 장충동2가"
+        },
+        "tmap_poi": {
+          "name": "동국대학교 학림관",
+          "front_entrance_point": {
+            "latitude": 37.56020531,
+            "longitude": 126.99974149
+          },
+          "center_point": {
+            "latitude": 37.56031641,
+            "longitude": 126.99976926
+          },
+          "upper_biz": "건물\\/시설",
+          "detail_biz": "기타",
+          "distance_from_school_pin_m": 15.2
+        }
+      },
+      "documented_walks": [],
+      "survey_areas": [
+        "hakrim-side-ramp"
+      ]
+    },
+    {
+      "id": "B38",
+      "catalog_id": null,
+      "map_no": 17,
+      "name": "계산관A",
+      "aliases": [],
+      "point": {
+        "latitude": 37.56048311576853,
+        "longitude": 126.99925017603759
+      },
+      "floors": [],
+      "amenities": [],
+      "indoor_connections": [],
+      "elevators": [],
+      "roadview_survey": {
+        "observation_type": "surroundings",
+        "capture_month": "2026-07",
+        "entrance_label": null,
+        "entrance_point": null,
+        "approach_observation": "큰 건물 외벽과 나무가 늘어선 주차 차로가 보이며 일부 볼라드가 있습니다.",
+        "access_notes": "계산관A 출입문 표지는 이 장면에서 판독하지 못했습니다.",
+        "step_free": null,
+        "currently_open": null,
+        "usable_as_route_node": false,
+        "roadview_url": "https://map.kakao.com/link/roadview/37.56048311576853,126.99925017603759",
+        "evidence_panorama_id": "1212630514"
+      },
+      "aerial_corridors": [
+        {
+          "id": "north-campus-spine",
+          "name": "후문·계산관에서 만해광장 방향",
+          "status": "survey_candidate",
+          "usable_for_routing": false,
+          "aerial_observation": "후문 인근에서 계산관과 정보문화관 사이를 돌아 만해광장 서쪽으로 이어져 보이는 도로 축입니다.",
+          "ground_observation": "계산관 주변 차로 양쪽에 주차 차량이 보이며, 정보문화관P와 만해광장 쪽 장면에는 붉은 포장 구간과 과속방지턱이 보입니다.",
+          "unresolved": "후문에서 도로 축으로 들어가는 정확한 입구와 전 구간 보도 연결은 미확인입니다."
+        }
+      ],
+      "osint_accessibility": [],
+      "map_links": {
+        "kakao_roadview": "https://map.kakao.com/link/roadview/37.56048311576853,126.99925017603759",
+        "kakao_map": "https://map.kakao.com/link/map/계산관A,37.56048311576853,126.99925017603759",
+        "naver_map": "https://map.naver.com/p/?c=126.99925017603759,37.56048311576853,18,0,0,0,dh",
+        "school_detail": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=38"
+      },
+      "external_apis": {
+        "kakao_local": {
+          "place_name": "동국대학교 계산관A",
+          "road_address": "서울 중구 필동로1길 30",
+          "address": "서울 중구 필동3가 26-1",
+          "category": "교육,학문 > 학교부속시설",
+          "place_url": "http://place.map.kakao.com/7833345",
+          "latitude": 37.56047410574556,
+          "longitude": 126.99924168755575,
+          "distance_from_school_pin_m": 1.3
+        },
+        "naver_local": {
+          "source": "naver_cloud_reverse_geocode",
+          "building_name": null,
+          "road_address": "서울특별시 중구 서애로15-20",
+          "area": "서울특별시 중구 필동3가"
+        },
+        "tmap_poi": {
+          "name": "동국대학교 계산관A",
+          "front_entrance_point": {
+            "latitude": 37.56037195,
+            "longitude": 126.99918598
+          },
+          "center_point": {
+            "latitude": 37.56045527,
+            "longitude": 126.99921375
+          },
+          "upper_biz": "건물\\/시설",
+          "detail_biz": "기타",
+          "distance_from_school_pin_m": 13.6
+        }
+      },
+      "documented_walks": [],
+      "survey_areas": []
+    },
+    {
+      "id": "B39",
+      "catalog_id": null,
+      "map_no": 18,
+      "name": "계산관B",
+      "aliases": [],
+      "point": {
+        "latitude": 37.56008667453774,
+        "longitude": 126.99891629790194
+      },
+      "floors": [],
+      "amenities": [],
+      "indoor_connections": [],
+      "elevators": [],
+      "roadview_survey": {
+        "observation_type": "candidate",
+        "capture_month": "2026-07",
+        "entrance_label": "차로 옆 벽돌 건물의 차양 아래 계단식 출입문",
+        "entrance_point": null,
+        "approach_observation": "완만하게 이어지는 차로 옆 벽돌 건물에 차양과 여러 단의 외부 계단이 보입니다.",
+        "access_notes": "문은 보이지만 계산관B 소속과 이용 대상을 표지로 확정하지 못했습니다.",
+        "step_free": null,
+        "currently_open": null,
+        "usable_as_route_node": false,
+        "roadview_url": "https://map.kakao.com/link/roadview/37.56008667453774,126.99891629790194",
+        "evidence_panorama_id": "1212630498"
+      },
+      "aerial_corridors": [
+        {
+          "id": "north-campus-spine",
+          "name": "후문·계산관에서 만해광장 방향",
+          "status": "survey_candidate",
+          "usable_for_routing": false,
+          "aerial_observation": "후문 인근에서 계산관과 정보문화관 사이를 돌아 만해광장 서쪽으로 이어져 보이는 도로 축입니다.",
+          "ground_observation": "계산관 주변 차로 양쪽에 주차 차량이 보이며, 정보문화관P와 만해광장 쪽 장면에는 붉은 포장 구간과 과속방지턱이 보입니다.",
+          "unresolved": "후문에서 도로 축으로 들어가는 정확한 입구와 전 구간 보도 연결은 미확인입니다."
+        }
+      ],
+      "osint_accessibility": [],
+      "map_links": {
+        "kakao_roadview": "https://map.kakao.com/link/roadview/37.56008667453774,126.99891629790194",
+        "kakao_map": "https://map.kakao.com/link/map/계산관B,37.56008667453774,126.99891629790194",
+        "naver_map": "https://map.naver.com/p/?c=126.99891629790194,37.56008667453774,18,0,0,0,dh",
+        "school_detail": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=39"
+      },
+      "external_apis": {
+        "kakao_local": {
+          "place_name": "동국대학교 계산관B",
+          "road_address": "서울 중구 필동로1길 30",
+          "address": "서울 중구 장충동2가 192-5",
+          "category": "교육,학문 > 학교부속시설",
+          "place_url": "http://place.map.kakao.com/17565749",
+          "latitude": 37.5600956845227,
+          "longitude": 126.998917995477,
+          "distance_from_school_pin_m": 1.0
+        },
+        "naver_local": {
+          "source": "naver_cloud_reverse_geocode",
+          "building_name": null,
+          "road_address": "서울특별시 중구 서애로15-20",
+          "area": "서울특별시 중구 필동3가"
+        },
+        "tmap_poi": {
+          "name": "동국대학교 계산관B",
+          "front_entrance_point": {
+            "latitude": 37.56012197,
+            "longitude": 126.99896378
+          },
+          "center_point": {
+            "latitude": 37.56012197,
+            "longitude": 126.99896378
+          },
+          "upper_biz": "건물\\/시설",
+          "detail_biz": "기타",
+          "distance_from_school_pin_m": 5.7
+        }
+      },
+      "documented_walks": [],
+      "survey_areas": []
+    },
+    {
+      "id": "B30",
+      "catalog_id": null,
+      "map_no": 19,
+      "name": "학생회관",
+      "aliases": [
+        "학관"
+      ],
+      "point": {
+        "latitude": 37.56012045564737,
+        "longitude": 126.99837020185302
+      },
+      "floors": [
+        {
+          "floor_raw": "1층",
+          "floor": "1층",
+          "area": "unspecified",
+          "items": [
+            "단풍연",
+            "수중탐험연구회",
+            "동굴탐험연구회",
+            "산악부"
+          ]
+        },
+        {
+          "floor_raw": "옥외",
+          "floor": null,
+          "area": "outdoor",
+          "items": [
+            "길",
+            "RCY",
+            "The 라온하제",
+            "젊은새이웃",
+            "ELF",
+            "동그라미"
+          ]
+        },
+        {
+          "floor_raw": "2층",
+          "floor": "2층",
+          "area": "unspecified",
+          "items": [
+            "총학생회",
+            "졸업준비위원회",
+            "교지편집위원회",
+            "총대의원회",
+            "동아리연합회",
+            "FC TOTO",
+            "TUSKERS",
+            "코티스트"
+          ]
+        },
+        {
+          "floor_raw": "3층",
+          "floor": "3층",
+          "area": "unspecified",
+          "items": [
+            "손짓사랑회",
+            "UNSA",
+            "맑스철학연구회",
+            "프론티어",
+            "무법",
+            "D.N.A",
+            "LOTUS",
+            "멋쟁이사자처럼",
+            "두둠칫",
+            "동국서도회",
+            "불교학생회",
+            "한글학교 하람"
+          ]
+        },
+        {
+          "floor_raw": "4층",
+          "floor": "4층",
+          "area": "unspecified",
+          "items": [
+            "푸름누리",
+            "동국문학회",
+            "만화얼",
+            "그리고그림",
+            "OPUS",
+            "디딤돌",
+            "AD-RUSH",
+            "L.A.E",
+            "자연과학연구회(NSA)",
+            "AJAX",
+            "MECS",
+            "DUSSA",
+            "KUSA",
+            "HOLA"
+          ]
+        },
+        {
+          "floor_raw": "5층",
+          "floor": "5층",
+          "area": "unspecified",
+          "items": [
+            "DUBS",
+            "바람소리",
+            "기우회",
+            "페인터즈",
+            "리치",
+            "명궁",
+            "카페인",
+            "스키부",
+            "선무부",
+            "테니스부(DUTC)",
+            "검도부"
+          ]
+        },
+        {
+          "floor_raw": "6층",
+          "floor": "6층",
+          "area": "unspecified",
+          "items": [
+            "KCC한국상경학회",
+            "현여울",
+            "극예술연구회",
+            "아리랑",
+            "뭉게구름",
+            "Fearless Dawn",
+            "ODC"
+          ]
+        },
+        {
+          "floor_raw": "옥상",
+          "floor": "옥상",
+          "area": "outdoor",
+          "items": [
+            "백상응원단"
+          ]
+        }
+      ],
+      "amenities": [
+        {
+          "category": "라운지",
+          "detail": "학생회관 I-SPACE 2층"
+        },
+        {
+          "category": "프린터기",
+          "detail": "2층"
+        }
+      ],
+      "indoor_connections": [],
+      "elevators": [],
+      "roadview_survey": {
+        "observation_type": "surroundings",
+        "capture_month": "2026-07",
+        "entrance_label": null,
+        "entrance_point": null,
+        "approach_observation": "계산관B 표지가 보이는 외벽과 주차 차량이 있는 차로가 보입니다.",
+        "access_notes": "이 장면의 외벽은 학생회관 출입구로 볼 수 없습니다. 학생회관 입구는 미식별입니다.",
+        "step_free": null,
+        "currently_open": null,
+        "usable_as_route_node": false,
+        "roadview_url": "https://map.kakao.com/link/roadview/37.56012045564737,126.99837020185302",
+        "evidence_panorama_id": "1212630494"
+      },
+      "aerial_corridors": [
+        {
+          "id": "north-campus-spine",
+          "name": "후문·계산관에서 만해광장 방향",
+          "status": "survey_candidate",
+          "usable_for_routing": false,
+          "aerial_observation": "후문 인근에서 계산관과 정보문화관 사이를 돌아 만해광장 서쪽으로 이어져 보이는 도로 축입니다.",
+          "ground_observation": "계산관 주변 차로 양쪽에 주차 차량이 보이며, 정보문화관P와 만해광장 쪽 장면에는 붉은 포장 구간과 과속방지턱이 보입니다.",
+          "unresolved": "후문에서 도로 축으로 들어가는 정확한 입구와 전 구간 보도 연결은 미확인입니다."
+        }
+      ],
+      "osint_accessibility": [
+        {
+          "kind": "barrier_note",
+          "note": "구건물 구조상 엘리베이터 및 무계단 접근 제약이 보고된 바 있어 사전 확인 필요.",
+          "verification_status": "osint_reference"
+        }
+      ],
+      "map_links": {
+        "kakao_roadview": "https://map.kakao.com/link/roadview/37.56012045564737,126.99837020185302",
+        "kakao_map": "https://map.kakao.com/link/map/학생회관,37.56012045564737,126.99837020185302",
+        "naver_map": "https://map.naver.com/p/?c=126.99837020185302,37.56012045564737,18,0,0,0,dh",
+        "school_detail": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=30"
+      },
+      "external_apis": {
+        "kakao_local": {
+          "place_name": "동국대학교 학생회관",
+          "road_address": "서울 중구 필동로1길 30",
+          "address": "서울 중구 장충동2가 192-5",
+          "category": "교육,학문 > 학교부속시설",
+          "place_url": "http://place.map.kakao.com/17565406",
+          "latitude": 37.5600956783564,
+          "longitude": 126.998379256824,
+          "distance_from_school_pin_m": 2.9
+        },
+        "naver_local": {
+          "source": "naver_cloud_reverse_geocode",
+          "building_name": null,
+          "road_address": "서울특별시 중구 서애로15-20",
+          "area": "서울특별시 중구 필동3가"
+        },
+        "tmap_poi": {
+          "name": "동국대학교 학생회관",
+          "front_entrance_point": {
+            "latitude": 37.56001087,
+            "longitude": 126.99854716
+          },
+          "center_point": {
+            "latitude": 37.56009419,
+            "longitude": 126.99835273
+          },
+          "upper_biz": "건물\\/시설",
+          "detail_biz": "기타",
+          "distance_from_school_pin_m": 19.8
+        }
+      },
+      "documented_walks": [],
+      "survey_areas": [
+        "main-student-rear"
+      ]
+    },
+    {
+      "id": "B41",
+      "catalog_id": null,
+      "map_no": 20,
+      "name": "정보문화관Q",
+      "aliases": [
+        "정문관Q",
+        "정보문화관큐"
+      ],
+      "point": {
+        "latitude": 37.55993349830784,
+        "longitude": 126.9983362518821
+      },
+      "floors": [
+        {
+          "floor_raw": "2층",
+          "floor": "2층",
+          "area": "unspecified",
+          "items": [
+            "공용컴퓨터실",
+            "남녀화장실"
+          ]
+        }
+      ],
+      "amenities": [
+        {
+          "category": "화장실",
+          "detail": "전층(남자, 여자)"
+        }
+      ],
+      "indoor_connections": [],
+      "elevators": [],
+      "roadview_survey": {
+        "observation_type": "surroundings",
+        "capture_month": "2026-06",
+        "entrance_label": null,
+        "entrance_point": null,
+        "approach_observation": "필동관 간판, 주택가 골목과 맞은편 외부 계단이 보입니다.",
+        "access_notes": "정보문화관Q 출입문과 골목에서 캠퍼스로 진입하는 경로는 미확인입니다.",
+        "step_free": null,
+        "currently_open": null,
+        "usable_as_route_node": false,
+        "roadview_url": "https://map.kakao.com/link/roadview/37.55993349830784,126.9983362518821",
+        "evidence_panorama_id": "1212491178"
+      },
+      "aerial_corridors": [
+        {
+          "id": "north-campus-spine",
+          "name": "후문·계산관에서 만해광장 방향",
+          "status": "survey_candidate",
+          "usable_for_routing": false,
+          "aerial_observation": "후문 인근에서 계산관과 정보문화관 사이를 돌아 만해광장 서쪽으로 이어져 보이는 도로 축입니다.",
+          "ground_observation": "계산관 주변 차로 양쪽에 주차 차량이 보이며, 정보문화관P와 만해광장 쪽 장면에는 붉은 포장 구간과 과속방지턱이 보입니다.",
+          "unresolved": "후문에서 도로 축으로 들어가는 정확한 입구와 전 구간 보도 연결은 미확인입니다."
+        }
+      ],
+      "osint_accessibility": [],
+      "map_links": {
+        "kakao_roadview": "https://map.kakao.com/link/roadview/37.55993349830784,126.9983362518821",
+        "kakao_map": "https://map.kakao.com/link/map/정보문화관Q,37.55993349830784,126.9983362518821",
+        "naver_map": "https://map.naver.com/p/?c=126.9983362518821,37.55993349830784,18,0,0,0,dh",
+        "school_detail": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=41"
+      },
+      "external_apis": {
+        "kakao_local": {
+          "place_name": "동국대학교 정보문화관Q",
+          "road_address": "서울 중구 필동로1길 40",
+          "address": "서울 중구 장충동2가 192-5",
+          "category": "교육,학문 > 학교부속시설",
+          "place_url": "http://place.map.kakao.com/17565746",
+          "latitude": 37.5599010623853,
+          "longitude": 126.998333989001,
+          "distance_from_school_pin_m": 3.6
+        },
+        "naver_local": {
+          "source": "naver_cloud_reverse_geocode",
+          "building_name": null,
+          "road_address": "서울특별시 중구 서애로15-20",
+          "area": "서울특별시 중구 필동3가"
+        },
+        "tmap_poi": null
+      },
+      "documented_walks": [],
+      "survey_areas": []
+    },
+    {
+      "id": "B40",
+      "catalog_id": null,
+      "map_no": 21,
+      "name": "정보문화관P",
+      "aliases": [
+        "정문관P",
+        "정보문화관피"
+      ],
+      "point": {
+        "latitude": 37.55962040586439,
+        "longitude": 126.99865033242945
+      },
+      "floors": [
+        {
+          "floor_raw": "3층",
+          "floor": "3층",
+          "area": "unspecified",
+          "items": [
+            "컴포즈커피",
+            "프린터기",
+            "유인복사실",
+            "남녀화장실"
+          ]
+        },
+        {
+          "floor_raw": "4층",
+          "floor": "4층",
+          "area": "unspecified",
+          "items": [
+            "첨단융합대학 학사운영실",
+            "남녀화장실"
+          ]
+        }
+      ],
+      "amenities": [
+        {
+          "category": "카페",
+          "detail": "컴포즈커피 3층"
+        },
+        {
+          "category": "프린터기",
+          "detail": "3층"
+        },
+        {
+          "category": "복사실",
+          "detail": "3층"
+        },
+        {
+          "category": "화장실",
+          "detail": "전층(남자, 여자)"
+        }
+      ],
+      "indoor_connections": [],
+      "elevators": [],
+      "roadview_survey": {
+        "observation_type": "surroundings",
+        "capture_month": "2026-07",
+        "entrance_label": null,
+        "entrance_point": null,
+        "approach_observation": "오르내리는 차로, 과속방지턱, 한쪽의 붉은 포장과 주차 구역이 보입니다.",
+        "access_notes": "정보문화관P 출입문은 보이는 장면에서 특정하지 못했습니다.",
+        "step_free": null,
+        "currently_open": null,
+        "usable_as_route_node": false,
+        "roadview_url": "https://map.kakao.com/link/roadview/37.55962040586439,126.99865033242945",
+        "evidence_panorama_id": "1212630478"
+      },
+      "aerial_corridors": [
+        {
+          "id": "north-campus-spine",
+          "name": "후문·계산관에서 만해광장 방향",
+          "status": "survey_candidate",
+          "usable_for_routing": false,
+          "aerial_observation": "후문 인근에서 계산관과 정보문화관 사이를 돌아 만해광장 서쪽으로 이어져 보이는 도로 축입니다.",
+          "ground_observation": "계산관 주변 차로 양쪽에 주차 차량이 보이며, 정보문화관P와 만해광장 쪽 장면에는 붉은 포장 구간과 과속방지턱이 보입니다.",
+          "unresolved": "후문에서 도로 축으로 들어가는 정확한 입구와 전 구간 보도 연결은 미확인입니다."
+        }
+      ],
+      "osint_accessibility": [],
+      "map_links": {
+        "kakao_roadview": "https://map.kakao.com/link/roadview/37.55962040586439,126.99865033242945",
+        "kakao_map": "https://map.kakao.com/link/map/정보문화관P,37.55962040586439,126.99865033242945",
+        "naver_map": "https://map.naver.com/p/?c=126.99865033242945,37.55962040586439,18,0,0,0,dh",
+        "school_detail": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=40"
+      },
+      "external_apis": {
+        "kakao_local": {
+          "place_name": "동국대학교 정보문화관P",
+          "road_address": "서울 중구 필동로1길 30",
+          "address": "서울 중구 필동3가 26-1",
+          "category": "교육,학문 > 학교부속시설",
+          "place_url": "http://place.map.kakao.com/17566955",
+          "latitude": 37.5596091435114,
+          "longitude": 126.998659952903,
+          "distance_from_school_pin_m": 1.5
+        },
+        "naver_local": {
+          "source": "naver_cloud_reverse_geocode",
+          "building_name": "동국대학교",
+          "road_address": "서울특별시 중구 필동로1길30",
+          "area": "서울특별시 중구 필동3가"
+        },
+        "tmap_poi": null
+      },
+      "documented_walks": [],
+      "survey_areas": []
+    },
+    {
+      "id": "B26",
+      "catalog_id": null,
+      "map_no": 22,
+      "name": "원흥관1",
+      "aliases": [
+        "원흥",
+        "원흥관"
+      ],
+      "point": {
+        "latitude": 37.55906404060124,
+        "longitude": 126.99868712558434
+      },
+      "floors": [
+        {
+          "floor_raw": "3층",
+          "floor": "3층",
+          "area": "unspecified",
+          "items": [
+            "I-SPACE",
+            "쿱스켓 편의점(원흥관점)",
+            "프린터기",
+            "공용컴퓨터실",
+            "샤워실",
+            "남녀화장실"
+          ]
+        }
+      ],
+      "amenities": [
+        {
+          "category": "라운지",
+          "detail": "원흥관 I-SPACE 3층"
+        },
+        {
+          "category": "편의점",
+          "detail": "쿱스켓 편의점 3층"
+        },
+        {
+          "category": "프린터기",
+          "detail": "3층"
+        },
+        {
+          "category": "화장실",
+          "detail": "1층(여자), 2층(남자), 5층(남자,여자)"
+        },
+        {
+          "category": "샤워실",
+          "detail": "3층(남자, 여자)"
+        }
+      ],
+      "indoor_connections": [],
+      "elevators": [],
+      "roadview_survey": {
+        "observation_type": "surroundings",
+        "capture_month": "2026-06",
+        "entrance_label": null,
+        "entrance_point": null,
+        "approach_observation": "벽돌 담장과 주택 사이에 포장 골목이 보입니다.",
+        "access_notes": "원흥별관과 같은 촬영점이 열립니다. 원흥관1 출입문으로 이어지는 구간은 미확인입니다.",
+        "step_free": null,
+        "currently_open": null,
+        "usable_as_route_node": false,
+        "roadview_url": "https://map.kakao.com/link/roadview/37.55906404060124,126.99868712558434",
+        "evidence_panorama_id": "1212491207"
+      },
+      "aerial_corridors": [
+        {
+          "id": "western-central-spine",
+          "name": "원흥관·본관 서쪽에서 중앙도서관 방향",
+          "status": "survey_candidate",
+          "usable_for_routing": false,
+          "aerial_observation": "본관 서쪽과 원흥관 쪽 사이를 지난 뒤 중앙도서관 주변으로 꺾이는 도로가 항공사진에서 보입니다.",
+          "ground_observation": "본관 인근 횡단 표시와 차로를 확인했습니다. 중앙도서관 인근 장면에는 좁은 차로와 측면 문이 보입니다.",
+          "unresolved": "도서관 방문자 입구·건물별 출입구 연결점과 보행자 전용 여부는 미확인입니다."
+        }
+      ],
+      "osint_accessibility": [],
+      "map_links": {
+        "kakao_roadview": "https://map.kakao.com/link/roadview/37.55906404060124,126.99868712558434",
+        "kakao_map": "https://map.kakao.com/link/map/원흥관1,37.55906404060124,126.99868712558434",
+        "naver_map": "https://map.naver.com/p/?c=126.99868712558434,37.55906404060124,18,0,0,0,dh",
+        "school_detail": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=26"
+      },
+      "external_apis": {
+        "kakao_local": {
+          "place_name": "동국대학교 원흥관1",
+          "road_address": "서울 중구 필동로1길 30",
+          "address": "서울 중구 필동3가 26-1",
+          "category": "교육,학문 > 학교부속시설",
+          "place_url": "http://place.map.kakao.com/17561884",
+          "latitude": 37.559050525493,
+          "longitude": 126.998673544364,
+          "distance_from_school_pin_m": 1.9
+        },
+        "naver_local": {
+          "source": "naver_cloud_reverse_geocode",
+          "building_name": "동국대학교",
+          "road_address": "서울특별시 중구 필동로1길30",
+          "area": "서울특별시 중구 필동3가"
+        },
+        "tmap_poi": {
+          "name": "동국대학교 원흥관",
+          "front_entrance_point": {
+            "latitude": 37.55859437,
+            "longitude": 126.99890828
+          },
+          "center_point": {
+            "latitude": 37.55859437,
+            "longitude": 126.99890828
+          },
+          "upper_biz": "건물\\/시설",
+          "detail_biz": "기타",
+          "distance_from_school_pin_m": 55.7
+        }
+      },
+      "documented_walks": [],
+      "survey_areas": []
+    },
+    {
+      "id": "B27",
+      "catalog_id": null,
+      "map_no": 23,
+      "name": "원흥관2",
+      "aliases": [
+        "원흥2"
+      ],
+      "point": {
+        "latitude": 37.5585684946605,
+        "longitude": 126.99893329660165
+      },
+      "floors": [],
+      "amenities": [],
+      "indoor_connections": [],
+      "elevators": [],
+      "roadview_survey": {
+        "observation_type": "surroundings",
+        "capture_month": "2026-07",
+        "entrance_label": null,
+        "entrance_point": null,
+        "approach_observation": "본관 인근 차도와 횡단 표시가 보이며 화면 왼편 건물에 유리문이 보입니다.",
+        "access_notes": "보이는 유리문의 건물 소속을 확인하지 못해 원흥관2 입구로 확정하지 않았습니다.",
+        "step_free": null,
+        "currently_open": null,
+        "usable_as_route_node": false,
+        "roadview_url": "https://map.kakao.com/link/roadview/37.5585684946605,126.99893329660165",
+        "evidence_panorama_id": "1212630580"
+      },
+      "aerial_corridors": [
+        {
+          "id": "western-central-spine",
+          "name": "원흥관·본관 서쪽에서 중앙도서관 방향",
+          "status": "survey_candidate",
+          "usable_for_routing": false,
+          "aerial_observation": "본관 서쪽과 원흥관 쪽 사이를 지난 뒤 중앙도서관 주변으로 꺾이는 도로가 항공사진에서 보입니다.",
+          "ground_observation": "본관 인근 횡단 표시와 차로를 확인했습니다. 중앙도서관 인근 장면에는 좁은 차로와 측면 문이 보입니다.",
+          "unresolved": "도서관 방문자 입구·건물별 출입구 연결점과 보행자 전용 여부는 미확인입니다."
+        }
+      ],
+      "osint_accessibility": [],
+      "map_links": {
+        "kakao_roadview": "https://map.kakao.com/link/roadview/37.5585684946605,126.99893329660165",
+        "kakao_map": "https://map.kakao.com/link/map/원흥관2,37.5585684946605,126.99893329660165",
+        "naver_map": "https://map.naver.com/p/?c=126.99893329660165,37.5585684946605,18,0,0,0,dh",
+        "school_detail": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=27"
+      },
+      "external_apis": {
+        "kakao_local": {
+          "place_name": "동국대학교 원흥관2",
+          "road_address": "서울 중구 필동로1길 42-1",
+          "address": "서울 중구 장충동2가 192-119",
+          "category": "교육,학문 > 학교부속시설",
+          "place_url": "http://place.map.kakao.com/17563649",
+          "latitude": 37.5585531771892,
+          "longitude": 126.998877273682,
+          "distance_from_school_pin_m": 5.2
+        },
+        "naver_local": {
+          "source": "naver_cloud_reverse_geocode",
+          "building_name": null,
+          "road_address": "서울특별시 중구 필동로1길40-2",
+          "area": "서울특별시 중구 장충동2가"
+        },
+        "tmap_poi": null
+      },
+      "documented_walks": [],
+      "survey_areas": []
+    },
+    {
+      "id": "B54",
+      "catalog_id": null,
+      "map_no": 24,
+      "name": "원흥별관",
+      "aliases": [],
+      "point": {
+        "latitude": 37.55866760164561,
+        "longitude": 126.99866732634997
+      },
+      "floors": [],
+      "amenities": [],
+      "indoor_connections": [],
+      "elevators": [],
+      "roadview_survey": {
+        "observation_type": "surroundings",
+        "capture_month": "2026-06",
+        "entrance_label": null,
+        "entrance_point": null,
+        "approach_observation": "벽돌 담장, 주택 외벽, 주차 차량이 보이는 포장 골목입니다.",
+        "access_notes": "원흥관1과 같은 촬영점이며 원흥별관 문은 구분할 수 없었습니다.",
+        "step_free": null,
+        "currently_open": null,
+        "usable_as_route_node": false,
+        "roadview_url": "https://map.kakao.com/link/roadview/37.55866760164561,126.99866732634997",
+        "evidence_panorama_id": "1212491207"
+      },
+      "aerial_corridors": [],
+      "osint_accessibility": [],
+      "map_links": {
+        "kakao_roadview": "https://map.kakao.com/link/roadview/37.55866760164561,126.99866732634997",
+        "kakao_map": "https://map.kakao.com/link/map/원흥별관,37.55866760164561,126.99866732634997",
+        "naver_map": "https://map.naver.com/p/?c=126.99866732634997,37.55866760164561,18,0,0,0,dh",
+        "school_detail": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=54"
+      },
+      "external_apis": {
+        "kakao_local": {
+          "place_name": "동국대학교 원흥별관",
+          "road_address": "서울 중구 필동로1길 42-1",
+          "address": "서울 중구 장충동2가 192-119",
+          "category": "교육,학문 > 학교부속시설",
+          "place_url": "http://place.map.kakao.com/17563222",
+          "latitude": 37.5586360667132,
+          "longitude": 126.998664497457,
+          "distance_from_school_pin_m": 3.5
+        },
+        "naver_local": {
+          "source": "naver_cloud_reverse_geocode",
+          "building_name": null,
+          "road_address": "서울특별시 중구 필동로1길46",
+          "area": "서울특별시 중구 장충동2가"
+        },
+        "tmap_poi": {
+          "name": "동국대학교 원흥별관",
+          "front_entrance_point": {
+            "latitude": 37.55853883,
+            "longitude": 126.99907493
+          },
+          "center_point": {
+            "latitude": 37.55859437,
+            "longitude": 126.99857497
+          },
+          "upper_biz": "건물\\/시설",
+          "detail_biz": "기타",
+          "distance_from_school_pin_m": 38.7
+        }
+      },
+      "documented_walks": [],
+      "survey_areas": []
+    },
+    {
+      "id": "B50",
+      "catalog_id": null,
+      "map_no": 25,
+      "name": "남산학사(기숙사)",
+      "aliases": [
+        "기숙사",
+        "남산학사"
+      ],
+      "point": {
+        "latitude": 37.55844459622606,
+        "longitude": 126.99804768136305
+      },
+      "floors": [
+        {
+          "floor_raw": "1층",
+          "floor": "1층",
+          "area": "unspecified",
+          "items": [
+            "오넛지",
+            "한강로 부엌",
+            "아임카츠",
+            "BHC",
+            "PAUL BASSET X 탐나는 식탁",
+            "CU 동국대 기숙사점",
+            "신한은행 365 자동화기기",
+            "체력단련실",
+            "세탁실",
+            "프린터기"
+          ]
+        }
+      ],
+      "amenities": [
+        {
+          "category": "식당",
+          "detail": "Oh’Nudge(오넛지), 아임카츠, BHC, 한강로 부엌 (1층)"
+        },
+        {
+          "category": "카페",
+          "detail": "PAUL BASSET X 탐나는 식탁 (1층)"
+        },
+        {
+          "category": "편의점",
+          "detail": "CU 동국대 기숙사점 (1층)"
+        },
+        {
+          "category": "은행",
+          "detail": "신한은행 365 자동화기기"
+        }
+      ],
+      "indoor_connections": [
+        {
+          "id": "engineering-dorm",
+          "from": "신공학관",
+          "from_floor": "1층",
+          "to": "남산학사(기숙사)",
+          "to_floor": "1층",
+          "kind": "기숙사 연결통로",
+          "source_building_id": "B51",
+          "step_free": null,
+          "verification": "documented",
+          "currently_open": null,
+          "source_refs": [
+            "dorm_wayfinding",
+            "dorm_floors",
+            "dorm_access",
+            "campus_news",
+            "dorm_lifts"
+          ],
+          "notes": [
+            "남산학사 안내에는 신공학관 엘리베이터로 1층에 내려 행정팀으로 접근하는 동선이 있어요.",
+            "학교 소식은 신공학관 7층에 남산학사 입구가 있다고 안내해요. 기숙사 쪽 각 연결층과의 정확한 대응은 확인 필요."
+          ],
+          "access": "restricted",
+          "access_note": "기숙사 내부와 연결 통로는 남산학사 행정팀에서 발급한 출입증이 필요해요.",
+          "floor_connections": [
+            {
+              "building": "남산학사(기숙사)",
+              "floor": "1층",
+              "access_note": "출입 자격이 있는 남녀 이용"
+            },
+            {
+              "building": "남산학사(기숙사)",
+              "floor": "3층",
+              "access_note": "출입 자격이 있는 남녀 이용"
+            },
+            {
+              "building": "남산학사(기숙사)",
+              "floor": "4층",
+              "access_note": "남자 사생 이용"
+            },
+            {
+              "building": "남산학사(기숙사)",
+              "floor": "5층",
+              "access_note": "남자 사생 이용"
+            },
+            {
+              "building": "남산학사(기숙사)",
+              "floor": "7층",
+              "access_note": "여자 사생 이용"
+            }
+          ]
+        }
+      ],
+      "elevators": [
+        {
+          "building": "남산학사(기숙사)",
+          "count": null,
+          "stops": null,
+          "source_building_id": "B50",
+          "source_refs": [
+            "dorm_lifts",
+            "dorm_access"
+          ],
+          "notes": [
+            "남자 구역과 여자 구역의 승강기가 공지에 각각 나와 있어요. 출입증이 필요하며 정차층은 확인 필요."
+          ]
+        }
+      ],
+      "roadview_survey": {
+        "observation_type": "surroundings",
+        "capture_month": "2026-06",
+        "entrance_label": null,
+        "entrance_point": null,
+        "approach_observation": "수목과 난간이 있는 좁은 포장로 및 차량과 보행이 만나는 골목이 보입니다.",
+        "access_notes": "남산학사 거주자 출입문은 이 장면에서 식별하지 못했습니다.",
+        "step_free": null,
+        "currently_open": null,
+        "usable_as_route_node": false,
+        "roadview_url": "https://map.kakao.com/link/roadview/37.55844459622606,126.99804768136305",
+        "evidence_panorama_id": "1212491275"
+      },
+      "aerial_corridors": [],
+      "osint_accessibility": [],
+      "map_links": {
+        "kakao_roadview": "https://map.kakao.com/link/roadview/37.55844459622606,126.99804768136305",
+        "kakao_map": "https://map.kakao.com/link/map/남산학사(기숙사),37.55844459622606,126.99804768136305",
+        "naver_map": "https://map.naver.com/p/?c=126.99804768136305,37.55844459622606,18,0,0,0,dh",
+        "school_detail": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=50"
+      },
+      "external_apis": {
+        "kakao_local": {
+          "place_name": "신한은행 365코너 동국대남산학사",
+          "road_address": "서울 중구 필동로1길 30",
+          "address": "서울 중구 필동3가 28-27",
+          "category": "금융,보험 > 금융서비스 > 은행 > ATM",
+          "place_url": "http://place.map.kakao.com/569342642",
+          "latitude": 37.5584450465934,
+          "longitude": 126.998039758899,
+          "distance_from_school_pin_m": 0.7
+        },
+        "naver_local": {
+          "source": "naver_cloud_reverse_geocode",
+          "building_name": "동국대학교",
+          "road_address": "서울특별시 중구 필동로1길30",
+          "area": "서울특별시 중구 필동3가"
+        },
+        "tmap_poi": {
+          "name": "동국대학교 남산학사",
+          "front_entrance_point": {
+            "latitude": 37.55859435,
+            "longitude": 126.99771394
+          },
+          "center_point": {
+            "latitude": 37.55845548,
+            "longitude": 126.99796392
+          },
+          "upper_biz": "건물\\/시설",
+          "detail_biz": "기타",
+          "distance_from_school_pin_m": 33.8
+        }
+      },
+      "documented_walks": [
+        "hyehwa-gate-dorm",
+        "chungmuro-dorm"
+      ],
+      "survey_areas": []
+    },
+    {
+      "id": "B51",
+      "catalog_id": null,
+      "map_no": 26,
+      "name": "신공학관",
+      "aliases": [
+        "신공"
+      ],
+      "point": {
+        "latitude": 37.5581224966969,
+        "longitude": 126.99852869373731
+      },
+      "floors": [
+        {
+          "floor_raw": "3층",
+          "floor": "3층",
+          "area": "unspecified",
+          "items": [
+            "프린터기",
+            "공용컴퓨터실",
+            "남녀화장실"
+          ]
+        },
+        {
+          "floor_raw": "4층",
+          "floor": "4층",
+          "area": "unspecified",
+          "items": [
+            "신공학관 강당",
+            "남녀화장실"
+          ]
+        },
+        {
+          "floor_raw": "5층",
+          "floor": "5층",
+          "area": "unspecified",
+          "items": [
+            "남자샤워실",
+            "남녀화장실"
+          ]
+        },
+        {
+          "floor_raw": "7층",
+          "floor": "7층",
+          "area": "unspecified",
+          "items": [
+            "여자샤워실",
+            "남녀화장실"
+          ]
+        },
+        {
+          "floor_raw": "9층",
+          "floor": "9층",
+          "area": "unspecified",
+          "items": [
+            "프린터기",
+            "남녀화장실"
+          ]
+        },
+        {
+          "floor_raw": "10층",
+          "floor": "10층",
+          "area": "unspecified",
+          "items": [
+            "교수연구실"
+          ]
+        }
+      ],
+      "amenities": [
+        {
+          "category": "프린터기",
+          "detail": "3층, 9층"
+        },
+        {
+          "category": "화장실",
+          "detail": "전층(남자, 여자)"
+        },
+        {
+          "category": "샤워실",
+          "detail": "5층(남자), 7층(여자)"
+        }
+      ],
+      "indoor_connections": [
+        {
+          "id": "engineering-dorm",
+          "from": "신공학관",
+          "from_floor": "1층",
+          "to": "남산학사(기숙사)",
+          "to_floor": "1층",
+          "kind": "기숙사 연결통로",
+          "source_building_id": "B51",
+          "step_free": null,
+          "verification": "documented",
+          "currently_open": null,
+          "source_refs": [
+            "dorm_wayfinding",
+            "dorm_floors",
+            "dorm_access",
+            "campus_news",
+            "dorm_lifts"
+          ],
+          "notes": [
+            "남산학사 안내에는 신공학관 엘리베이터로 1층에 내려 행정팀으로 접근하는 동선이 있어요.",
+            "학교 소식은 신공학관 7층에 남산학사 입구가 있다고 안내해요. 기숙사 쪽 각 연결층과의 정확한 대응은 확인 필요."
+          ],
+          "access": "restricted",
+          "access_note": "기숙사 내부와 연결 통로는 남산학사 행정팀에서 발급한 출입증이 필요해요.",
+          "floor_connections": [
+            {
+              "building": "남산학사(기숙사)",
+              "floor": "1층",
+              "access_note": "출입 자격이 있는 남녀 이용"
+            },
+            {
+              "building": "남산학사(기숙사)",
+              "floor": "3층",
+              "access_note": "출입 자격이 있는 남녀 이용"
+            },
+            {
+              "building": "남산학사(기숙사)",
+              "floor": "4층",
+              "access_note": "남자 사생 이용"
+            },
+            {
+              "building": "남산학사(기숙사)",
+              "floor": "5층",
+              "access_note": "남자 사생 이용"
+            },
+            {
+              "building": "남산학사(기숙사)",
+              "floor": "7층",
+              "access_note": "여자 사생 이용"
+            }
+          ]
+        }
+      ],
+      "elevators": [
+        {
+          "building": "신공학관",
+          "count": 3,
+          "stops": null,
+          "source_building_id": "B51",
+          "source_refs": [
+            "campus_map",
+            "dorm_wayfinding"
+          ],
+          "notes": [
+            "학교 캠퍼스맵에는 승강기 3대가 안내돼요.",
+            "남산학사 안내에 신공학관 승강기로 1층에 내려가는 동선이 있어요. 다른 정차층과 어느 호기를 이용하는지는 확인 필요."
+          ]
+        }
+      ],
+      "roadview_survey": {
+        "observation_type": "surroundings",
+        "capture_month": "2026-07",
+        "entrance_label": null,
+        "entrance_point": null,
+        "approach_observation": "횡단 표시가 있는 차로 옆에 외부 계단과 건물 아래를 지나는 차량 통로가 보입니다.",
+        "access_notes": "신공학관 보행 출입문과 엘리베이터 접근은 이 장면에서 확인할 수 없습니다.",
+        "step_free": null,
+        "currently_open": null,
+        "usable_as_route_node": false,
+        "roadview_url": "https://map.kakao.com/link/roadview/37.5581224966969,126.99852869373731",
+        "evidence_panorama_id": "1212630584"
+      },
+      "aerial_corridors": [
+        {
+          "id": "western-central-spine",
+          "name": "원흥관·본관 서쪽에서 중앙도서관 방향",
+          "status": "survey_candidate",
+          "usable_for_routing": false,
+          "aerial_observation": "본관 서쪽과 원흥관 쪽 사이를 지난 뒤 중앙도서관 주변으로 꺾이는 도로가 항공사진에서 보입니다.",
+          "ground_observation": "본관 인근 횡단 표시와 차로를 확인했습니다. 중앙도서관 인근 장면에는 좁은 차로와 측면 문이 보입니다.",
+          "unresolved": "도서관 방문자 입구·건물별 출입구 연결점과 보행자 전용 여부는 미확인입니다."
+        }
+      ],
+      "osint_accessibility": [
+        {
+          "kind": "elevator_osint",
+          "note": "신공학관 엘리베이터 3대 안내(공식 캠퍼스맵 기준). 고층부(9~10층) 이동 시 활용.",
+          "verification_status": "official_map"
+        }
+      ],
+      "map_links": {
+        "kakao_roadview": "https://map.kakao.com/link/roadview/37.5581224966969,126.99852869373731",
+        "kakao_map": "https://map.kakao.com/link/map/신공학관,37.5581224966969,126.99852869373731",
+        "naver_map": "https://map.naver.com/p/?c=126.99852869373731,37.5581224966969,18,0,0,0,dh",
+        "school_detail": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=51"
+      },
+      "external_apis": {
+        "kakao_local": {
+          "place_name": "동국대학교 신공학관",
+          "road_address": "서울 중구 필동로1길 30",
+          "address": "서울 중구 필동3가 28-47",
+          "category": "교육,학문 > 학교부속시설",
+          "place_url": "http://place.map.kakao.com/17579989",
+          "latitude": 37.5580558199932,
+          "longitude": 126.998311394625,
+          "distance_from_school_pin_m": 20.5
+        },
+        "naver_local": {
+          "source": "naver_cloud_reverse_geocode",
+          "building_name": "동국대학교",
+          "road_address": "서울특별시 중구 필동로1길30",
+          "area": "서울특별시 중구 필동3가"
+        },
+        "tmap_poi": {
+          "name": "동국대학교 신공학관",
+          "front_entrance_point": {
+            "latitude": 37.55851105,
+            "longitude": 126.99901938
+          },
+          "center_point": {
+            "latitude": 37.55812219,
+            "longitude": 126.99821391
+          },
+          "upper_biz": "건물\\/시설",
+          "detail_biz": "기타",
+          "distance_from_school_pin_m": 61.1
+        }
+      },
+      "documented_walks": [
+        "engineering-library",
+        "engineering-paljeongdo",
+        "station-engineering"
+      ],
+      "survey_areas": []
+    },
+    {
+      "id": "B25",
+      "catalog_id": null,
+      "map_no": 27,
+      "name": "과학관",
+      "aliases": [
+        "과학"
+      ],
+      "point": {
+        "latitude": 37.55733863817263,
+        "longitude": 126.99989814140267
+      },
+      "floors": [
+        {
+          "floor_raw": "B1층",
+          "floor": "B1층",
+          "area": "unspecified",
+          "items": [
+            "교재실"
+          ]
+        },
+        {
+          "floor_raw": "1층",
+          "floor": "1층",
+          "area": "unspecified",
+          "items": [
+            "프린터기",
+            "남자 화장실"
+          ]
+        },
+        {
+          "floor_raw": "2층",
+          "floor": "2층",
+          "area": "unspecified",
+          "items": [
+            "여자화장실"
+          ]
+        }
+      ],
+      "amenities": [
+        {
+          "category": "프린터기",
+          "detail": "1층"
+        },
+        {
+          "category": "화장실",
+          "detail": "1층(남자), 2층(여자)"
+        }
+      ],
+      "indoor_connections": [],
+      "elevators": [],
+      "roadview_survey": {
+        "observation_type": "entrance",
+        "capture_month": "2010-12",
+        "entrance_label": "‘科學館’ 표지 옆 차양 아래 유리문",
+        "entrance_point": null,
+        "approach_observation": "차량과 보행이 함께 보이는 포장 통로 옆에 긴 차양이 보입니다.",
+        "access_notes": "오래된 영상입니다. 현재 입구 형태, 출입문 좌표, 문턱 상태는 미확인입니다.",
+        "step_free": null,
+        "currently_open": null,
+        "usable_as_route_node": false,
+        "roadview_url": "https://map.kakao.com/link/roadview/37.55733863817263,126.99989814140267",
+        "evidence_panorama_id": "1016818705"
+      },
+      "aerial_corridors": [
+        {
+          "id": "southwest-science",
+          "name": "명진관·과학관·상록원 높이 차이 구간",
+          "status": "survey_candidate",
+          "usable_for_routing": false,
+          "aerial_observation": "명진관과 과학관 사이의 포장 띠, 과학관 남쪽 상록원 주변의 건물 옆 포장 공간을 구분할 수 있습니다.",
+          "ground_observation": "과학관 차양 아래 유리문과 상록원 쪽 외부 계단이 보입니다. 두 장면은 촬영 시점이 서로 다릅니다.",
+          "unresolved": "계단 우회 동선, 상록원 방문자 출입구와 현재 연결 상태는 미확인입니다."
+        }
+      ],
+      "osint_accessibility": [
+        {
+          "kind": "barrier_note",
+          "note": "노후 건물 구간으로 엘리베이터·경사로 접근성 사전 확인 필요.",
+          "verification_status": "osint_reference"
+        }
+      ],
+      "map_links": {
+        "kakao_roadview": "https://map.kakao.com/link/roadview/37.55733863817263,126.99989814140267",
+        "kakao_map": "https://map.kakao.com/link/map/과학관,37.55733863817263,126.99989814140267",
+        "naver_map": "https://map.naver.com/p/?c=126.99989814140267,37.55733863817263,18,0,0,0,dh",
+        "school_detail": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=25"
+      },
+      "external_apis": {
+        "kakao_local": {
+          "place_name": "동국대학교 과학관",
+          "road_address": "서울 중구 필동로1길 30",
+          "address": "서울 중구 장충동2가 192-5",
+          "category": "교육,학문 > 학교부속시설",
+          "place_url": "http://place.map.kakao.com/17567219",
+          "latitude": 37.557331430012,
+          "longitude": 126.999769120535,
+          "distance_from_school_pin_m": 11.4
+        },
+        "naver_local": {
+          "source": "naver_cloud_reverse_geocode",
+          "building_name": "동국대학교",
+          "road_address": "서울특별시 중구 필동로1길30",
+          "area": "서울특별시 중구 필동3가"
+        },
+        "tmap_poi": {
+          "name": "동국대학교 과학관",
+          "front_entrance_point": {
+            "latitude": 37.55728899,
+            "longitude": 126.99985267
+          },
+          "center_point": {
+            "latitude": 37.55728899,
+            "longitude": 126.99985267
+          },
+          "upper_biz": "건물\\/시설",
+          "detail_biz": "기타",
+          "distance_from_school_pin_m": 6.8
+        }
+      },
+      "documented_walks": [],
+      "survey_areas": []
+    },
+    {
+      "id": "B46",
+      "catalog_id": null,
+      "map_no": 28,
+      "name": "중앙도서관",
+      "aliases": [
+        "도서관",
+        "중도"
+      ],
+      "point": {
+        "latitude": 37.557976090318114,
+        "longitude": 126.99909175310334
+      },
+      "floors": [
+        {
+          "floor_raw": "B1층",
+          "floor": "B1층",
+          "area": "unspecified",
+          "items": [
+            "복사실"
+          ]
+        },
+        {
+          "floor_raw": "2층",
+          "floor": "2층",
+          "area": "unspecified",
+          "items": [
+            "프린터기",
+            "무인발급기",
+            "마실라운지"
+          ]
+        }
+      ],
+      "amenities": [
+        {
+          "category": "라운지",
+          "detail": "마실라운지 2층"
+        },
+        {
+          "category": "프린터기",
+          "detail": "전층"
+        },
+        {
+          "category": "무인발급기",
+          "detail": "2층"
+        },
+        {
+          "category": "복사실",
+          "detail": "B1층"
+        },
+        {
+          "category": "화장실",
+          "detail": "전층(남자, 여자)"
+        },
+        {
+          "category": "카페",
+          "detail": "가온누리 (중앙도서관 앞)"
+        }
+      ],
+      "indoor_connections": [],
+      "elevators": [],
+      "roadview_survey": {
+        "observation_type": "surroundings",
+        "capture_month": "2026-07",
+        "entrance_label": null,
+        "entrance_point": null,
+        "approach_observation": "석재 외벽과 유리 채광 구조물 사이의 좁은 포장도로 및 건물 측면 문이 보입니다.",
+        "access_notes": "보이는 문이 도서관 이용자 출입문인지 확인하지 못했습니다.",
+        "step_free": null,
+        "currently_open": null,
+        "usable_as_route_node": false,
+        "roadview_url": "https://map.kakao.com/link/roadview/37.557976090318114,126.99909175310334",
+        "evidence_panorama_id": "1212630630"
+      },
+      "aerial_corridors": [
+        {
+          "id": "western-central-spine",
+          "name": "원흥관·본관 서쪽에서 중앙도서관 방향",
+          "status": "survey_candidate",
+          "usable_for_routing": false,
+          "aerial_observation": "본관 서쪽과 원흥관 쪽 사이를 지난 뒤 중앙도서관 주변으로 꺾이는 도로가 항공사진에서 보입니다.",
+          "ground_observation": "본관 인근 횡단 표시와 차로를 확인했습니다. 중앙도서관 인근 장면에는 좁은 차로와 측면 문이 보입니다.",
+          "unresolved": "도서관 방문자 입구·건물별 출입구 연결점과 보행자 전용 여부는 미확인입니다."
+        },
+        {
+          "id": "southwest-science",
+          "name": "명진관·과학관·상록원 높이 차이 구간",
+          "status": "survey_candidate",
+          "usable_for_routing": false,
+          "aerial_observation": "명진관과 과학관 사이의 포장 띠, 과학관 남쪽 상록원 주변의 건물 옆 포장 공간을 구분할 수 있습니다.",
+          "ground_observation": "과학관 차양 아래 유리문과 상록원 쪽 외부 계단이 보입니다. 두 장면은 촬영 시점이 서로 다릅니다.",
+          "unresolved": "계단 우회 동선, 상록원 방문자 출입구와 현재 연결 상태는 미확인입니다."
+        }
+      ],
+      "osint_accessibility": [],
+      "map_links": {
+        "kakao_roadview": "https://map.kakao.com/link/roadview/37.557976090318114,126.99909175310334",
+        "kakao_map": "https://map.kakao.com/link/map/중앙도서관,37.557976090318114,126.99909175310334",
+        "naver_map": "https://map.naver.com/p/?c=126.99909175310334,37.557976090318114,18,0,0,0,dh",
+        "school_detail": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=46"
+      },
+      "external_apis": {
+        "kakao_local": {
+          "place_name": "동국대학교 중앙도서관",
+          "road_address": "서울 중구 필동로1길 30",
+          "address": "서울 중구 장충동2가 192-5",
+          "category": "교육,학문 > 학습시설 > 도서관",
+          "place_url": "http://place.map.kakao.com/17807746",
+          "latitude": 37.557969332895,
+          "longitude": 126.999099109702,
+          "distance_from_school_pin_m": 1.0
+        },
+        "naver_local": {
+          "source": "naver_cloud_reverse_geocode",
+          "building_name": null,
+          "road_address": "서울특별시 중구 필동로1길40-1",
+          "area": "서울특별시 중구 장충동2가"
+        },
+        "tmap_poi": {
+          "name": "동국대학교 중앙도서관",
+          "front_entrance_point": {
+            "latitude": 37.55790001,
+            "longitude": 126.9992416
+          },
+          "center_point": {
+            "latitude": 37.55790001,
+            "longitude": 126.9992416
+          },
+          "upper_biz": "건물\\/시설",
+          "detail_biz": "기타",
+          "distance_from_school_pin_m": 15.7
+        }
+      },
+      "documented_walks": [
+        "engineering-library"
+      ],
+      "survey_areas": []
+    },
+    {
+      "id": "B42",
+      "catalog_id": null,
+      "map_no": 29,
+      "name": "상록원",
+      "aliases": [
+        "상록",
+        "학식"
+      ],
+      "point": {
+        "latitude": 37.5570097733892,
+        "longitude": 126.99956993225685
+      },
+      "floors": [],
+      "amenities": [],
+      "indoor_connections": [],
+      "elevators": [],
+      "roadview_survey": {
+        "observation_type": "surroundings",
+        "capture_month": "2015-04",
+        "entrance_label": null,
+        "entrance_point": null,
+        "approach_observation": "수목 사이 외부 계단이 건물 옆 포장 공간과 주차 구역으로 내려갑니다.",
+        "access_notes": "상록원 이용자 출입문 및 무계단 대체 접근로는 미확인입니다.",
+        "step_free": null,
+        "currently_open": null,
+        "usable_as_route_node": false,
+        "roadview_url": "https://map.kakao.com/link/roadview/37.5570097733892,126.99956993225685",
+        "evidence_panorama_id": "1040358147"
+      },
+      "aerial_corridors": [
+        {
+          "id": "southwest-science",
+          "name": "명진관·과학관·상록원 높이 차이 구간",
+          "status": "survey_candidate",
+          "usable_for_routing": false,
+          "aerial_observation": "명진관과 과학관 사이의 포장 띠, 과학관 남쪽 상록원 주변의 건물 옆 포장 공간을 구분할 수 있습니다.",
+          "ground_observation": "과학관 차양 아래 유리문과 상록원 쪽 외부 계단이 보입니다. 두 장면은 촬영 시점이 서로 다릅니다.",
+          "unresolved": "계단 우회 동선, 상록원 방문자 출입구와 현재 연결 상태는 미확인입니다."
+        }
+      ],
+      "osint_accessibility": [],
+      "map_links": {
+        "kakao_roadview": "https://map.kakao.com/link/roadview/37.5570097733892,126.99956993225685",
+        "kakao_map": "https://map.kakao.com/link/map/상록원,37.5570097733892,126.99956993225685",
+        "naver_map": "https://map.naver.com/p/?c=126.99956993225685,37.5570097733892,18,0,0,0,dh",
+        "school_detail": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=42"
+      },
+      "external_apis": {
+        "kakao_local": {
+          "place_name": "동국대학교 서울캠퍼스 상록원",
+          "road_address": "서울 중구 필동로1길 30",
+          "address": "서울 중구 필동3가 26-1",
+          "category": "음식점 > 구내식당",
+          "place_url": "http://place.map.kakao.com/17558414",
+          "latitude": 37.55698364448075,
+          "longitude": 126.99957445943431,
+          "distance_from_school_pin_m": 2.9
+        },
+        "naver_local": {
+          "source": "naver_cloud_reverse_geocode",
+          "building_name": "동국대학교",
+          "road_address": "서울특별시 중구 필동로1길30",
+          "area": "서울특별시 중구 필동3가"
+        },
+        "tmap_poi": {
+          "name": "동국대학교 상록원",
+          "front_entrance_point": {
+            "latitude": 37.5572612,
+            "longitude": 126.99938049
+          },
+          "center_point": {
+            "latitude": 37.55701124,
+            "longitude": 126.99965825
+          },
+          "upper_biz": "건물\\/시설",
+          "detail_biz": "기타",
+          "distance_from_school_pin_m": 32.6
+        }
+      },
+      "documented_walks": [
+        "sangnok-trail"
+      ],
+      "survey_areas": []
+    },
+    {
+      "id": "B52",
+      "catalog_id": null,
+      "map_no": 29,
+      "name": "충무로 영상센터",
+      "aliases": [],
+      "point": {
+        "latitude": 37.56026219361624,
+        "longitude": 126.99347513603394
+      },
+      "floors": [],
+      "amenities": [],
+      "indoor_connections": [],
+      "elevators": [],
+      "roadview_survey": {
+        "observation_type": "surroundings",
+        "capture_month": "2026-06",
+        "entrance_label": null,
+        "entrance_point": null,
+        "approach_observation": "퇴계로34길의 포장 골목, 점자블록과 공영주차장 진입부가 보입니다.",
+        "access_notes": "영상센터의 방문객 출입문은 이 장면에서 식별하지 못했습니다. 본교 중심 구역과 떨어진 항목입니다.",
+        "step_free": null,
+        "currently_open": null,
+        "usable_as_route_node": false,
+        "roadview_url": "https://map.kakao.com/link/roadview/37.56026219361624,126.99347513603394",
+        "evidence_panorama_id": "1212379541"
+      },
+      "aerial_corridors": [],
+      "osint_accessibility": [],
+      "map_links": {
+        "kakao_roadview": "https://map.kakao.com/link/roadview/37.56026219361624,126.99347513603394",
+        "kakao_map": "https://map.kakao.com/link/map/충무로 영상센터,37.56026219361624,126.99347513603394",
+        "naver_map": "https://map.naver.com/p/?c=126.99347513603394,37.56026219361624,18,0,0,0,dh",
+        "school_detail": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=52"
+      },
+      "external_apis": {
+        "kakao_local": {
+          "place_name": "동국대학교 충무로영상센터",
+          "road_address": "서울 중구 퇴계로36길 2",
+          "address": "서울 중구 필동2가 82-1",
+          "category": "교육,학문 > 학교부속시설",
+          "place_url": "http://place.map.kakao.com/18276148",
+          "latitude": 37.560672154491776,
+          "longitude": 126.99360865417141,
+          "distance_from_school_pin_m": 47.1
+        },
+        "naver_local": {
+          "source": "naver_cloud_reverse_geocode",
+          "building_name": "동국대학교 충무로 영상센터",
+          "road_address": "서울특별시 중구 퇴계로36길2",
+          "area": "서울특별시 중구 필동2가"
+        },
+        "tmap_poi": {
+          "name": "동국대학교 충무로영상센터",
+          "front_entrance_point": {
+            "latitude": 37.56028852,
+            "longitude": 126.99357538
+          },
+          "center_point": {
+            "latitude": 37.56064959,
+            "longitude": 126.99357537
+          },
+          "upper_biz": "건물\\/시설",
+          "detail_biz": "기타",
+          "distance_from_school_pin_m": 9.3
+        }
+      },
+      "documented_walks": [],
+      "survey_areas": []
+    },
+    {
+      "id": "B43",
+      "catalog_id": null,
+      "map_no": 30,
+      "name": "반야관",
+      "aliases": [],
+      "point": {
+        "latitude": 37.56011145450986,
+        "longitude": 127.00075547925854
+      },
+      "floors": [],
+      "amenities": [],
+      "indoor_connections": [
+        {
+          "id": "banya-hakrim",
+          "from": "반야관",
+          "from_floor": "4층",
+          "to": "학림관",
+          "to_floor": null,
+          "kind": "건물 연결통로",
+          "source_building_id": "B43",
+          "step_free": null,
+          "verification": "documented",
+          "currently_open": null,
+          "source_refs": [
+            "campus_tour"
+          ],
+          "notes": [
+            "학교 캠퍼스 투어의 층별 자료에 반야관 4층 연결통로가 표시돼 있어요. 학림관 쪽 연결층과 현재 개방 여부는 확인 필요."
+          ]
+        }
+      ],
+      "elevators": [],
+      "roadview_survey": {
+        "observation_type": "surroundings",
+        "capture_month": "2026-07",
+        "entrance_label": null,
+        "entrance_point": null,
+        "approach_observation": "퇴계로50길의 경사진 차로, 도로 가장자리의 포장면, 인근 편의점이 보입니다.",
+        "access_notes": "반야관 출입문과 입구 단차는 미확인입니다.",
+        "step_free": null,
+        "currently_open": null,
+        "usable_as_route_node": false,
+        "roadview_url": "https://map.kakao.com/link/roadview/37.56011145450986,127.00075547925854",
+        "evidence_panorama_id": "1212629601"
+      },
+      "aerial_corridors": [],
+      "osint_accessibility": [],
+      "map_links": {
+        "kakao_roadview": "https://map.kakao.com/link/roadview/37.56011145450986,127.00075547925854",
+        "kakao_map": "https://map.kakao.com/link/map/반야관,37.56011145450986,127.00075547925854",
+        "naver_map": "https://map.naver.com/p/?c=127.00075547925854,37.56011145450986,18,0,0,0,dh",
+        "school_detail": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=43"
+      },
+      "external_apis": {
+        "kakao_local": {
+          "place_name": "동국대학교 반야관",
+          "road_address": "서울 중구 필동로1길 30",
+          "address": "서울 중구 장충동2가 192-5",
+          "category": "교육,학문 > 학교부속시설",
+          "place_url": "http://place.map.kakao.com/21723726",
+          "latitude": 37.5600776671212,
+          "longitude": 127.000756044819,
+          "distance_from_school_pin_m": 3.8
+        },
+        "naver_local": {
+          "source": "naver_cloud_reverse_geocode",
+          "building_name": "동국대학교 DUICA(듀이카)",
+          "road_address": "서울특별시 중구 퇴계로50길60",
+          "area": "서울특별시 중구 장충동2가"
+        },
+        "tmap_poi": {
+          "name": "동국대학교 반야관",
+          "front_entrance_point": {
+            "latitude": 37.56003868,
+            "longitude": 127.00082473
+          },
+          "center_point": {
+            "latitude": 37.56009423,
+            "longitude": 127.00068585
+          },
+          "upper_biz": "건물\\/시설",
+          "detail_biz": "기타",
+          "distance_from_school_pin_m": 10.1
+        }
+      },
+      "documented_walks": [],
+      "survey_areas": []
+    },
+    {
+      "id": "B101",
+      "catalog_id": null,
+      "map_no": 31,
+      "name": "명심관",
+      "aliases": [],
+      "point": {
+        "latitude": 37.56023308860073,
+        "longitude": 127.00082904787489
+      },
+      "floors": [],
+      "amenities": [],
+      "indoor_connections": [],
+      "elevators": [],
+      "roadview_survey": {
+        "observation_type": "candidate",
+        "capture_month": "2026-07",
+        "entrance_label": "경사 차로 옆 외부 계단과 개구부",
+        "entrance_point": null,
+        "approach_observation": "퇴계로50길에서 벽면의 큰 개구부와 그 옆 외부 계단이 보입니다.",
+        "access_notes": "개구부가 보행자용인지, 계단이 명심관 이용자 입구까지 이어지는지는 미확인입니다.",
+        "step_free": null,
+        "currently_open": null,
+        "usable_as_route_node": false,
+        "roadview_url": "https://map.kakao.com/link/roadview/37.56023308860073,127.00082904787489",
+        "evidence_panorama_id": "1212629591"
+      },
+      "aerial_corridors": [],
+      "osint_accessibility": [],
+      "map_links": {
+        "kakao_roadview": "https://map.kakao.com/link/roadview/37.56023308860073,127.00082904787489",
+        "kakao_map": "https://map.kakao.com/link/map/명심관,37.56023308860073,127.00082904787489",
+        "naver_map": "https://map.naver.com/p/?c=127.00082904787489,37.56023308860073,18,0,0,0,dh",
+        "school_detail": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=101"
+      },
+      "external_apis": {
+        "kakao_local": {
+          "place_name": "동국대학교 서울캠퍼스 명심관",
+          "road_address": "서울 중구 퇴계로50길 56",
+          "address": "서울 중구 장충동2가 193-224",
+          "category": "교육,학문 > 학교부속시설",
+          "place_url": "http://place.map.kakao.com/474264758",
+          "latitude": 37.5602866978506,
+          "longitude": 127.00083753702,
+          "distance_from_school_pin_m": 6.0
+        },
+        "naver_local": {
+          "source": "naver_cloud_reverse_geocode",
+          "building_name": null,
+          "road_address": "서울특별시 중구 퇴계로50길56",
+          "area": "서울특별시 중구 장충동2가"
+        },
+        "tmap_poi": null
+      },
+      "documented_walks": [],
+      "survey_areas": []
+    },
+    {
+      "id": "B45",
+      "catalog_id": null,
+      "map_no": 32,
+      "name": "만해광장",
+      "aliases": [],
+      "point": {
+        "latitude": 37.559530312480064,
+        "longitude": 126.99942561386388
+      },
+      "floors": [],
+      "amenities": [],
+      "indoor_connections": [],
+      "elevators": [],
+      "roadview_survey": {
+        "observation_type": "surroundings",
+        "capture_month": "2026-07",
+        "entrance_label": null,
+        "entrance_point": null,
+        "approach_observation": "완만하게 굽은 차로, 과속방지턱, 주차 차량과 붉은 포장 구간이 보입니다.",
+        "access_notes": "광장으로 들어가는 정확한 접점을 이 장면에서 특정하지 못했습니다.",
+        "step_free": null,
+        "currently_open": null,
+        "usable_as_route_node": false,
+        "roadview_url": "https://map.kakao.com/link/roadview/37.559530312480064,126.99942561386388",
+        "evidence_panorama_id": "1212630456"
+      },
+      "aerial_corridors": [
+        {
+          "id": "north-campus-spine",
+          "name": "후문·계산관에서 만해광장 방향",
+          "status": "survey_candidate",
+          "usable_for_routing": false,
+          "aerial_observation": "후문 인근에서 계산관과 정보문화관 사이를 돌아 만해광장 서쪽으로 이어져 보이는 도로 축입니다.",
+          "ground_observation": "계산관 주변 차로 양쪽에 주차 차량이 보이며, 정보문화관P와 만해광장 쪽 장면에는 붉은 포장 구간과 과속방지턱이 보입니다.",
+          "unresolved": "후문에서 도로 축으로 들어가는 정확한 입구와 전 구간 보도 연결은 미확인입니다."
+        }
+      ],
+      "osint_accessibility": [],
+      "map_links": {
+        "kakao_roadview": "https://map.kakao.com/link/roadview/37.559530312480064,126.99942561386388",
+        "kakao_map": "https://map.kakao.com/link/map/만해광장,37.559530312480064,126.99942561386388",
+        "naver_map": "https://map.naver.com/p/?c=126.99942561386388,37.559530312480064,18,0,0,0,dh",
+        "school_detail": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=45"
+      },
+      "external_apis": {
+        "kakao_local": {
+          "place_name": "동국대학교 만해광장",
+          "road_address": "서울 중구 필동로1길 30",
+          "address": "서울 중구 필동3가 26-1",
+          "category": "교육,학문 > 학교부속시설",
+          "place_url": "http://place.map.kakao.com/17569309",
+          "latitude": 37.5594758021352,
+          "longitude": 126.999420521207,
+          "distance_from_school_pin_m": 6.1
+        },
+        "naver_local": {
+          "source": "naver_cloud_reverse_geocode",
+          "building_name": null,
+          "road_address": "서울특별시 중구 필동로1길46",
+          "area": "서울특별시 중구 장충동2가"
+        },
+        "tmap_poi": {
+          "name": "동국대학교 만해광장",
+          "front_entrance_point": {
+            "latitude": 37.55920542,
+            "longitude": 126.99921379
+          },
+          "center_point": {
+            "latitude": 37.55976091,
+            "longitude": 126.99938042
+          },
+          "upper_biz": "건물\\/시설",
+          "detail_biz": "기타",
+          "distance_from_school_pin_m": 40.7
+        }
+      },
+      "documented_walks": [],
+      "survey_areas": [
+        "main-gate-plazas"
+      ]
+    },
+    {
+      "id": "B44",
+      "catalog_id": null,
+      "map_no": 33,
+      "name": "만해동산",
+      "aliases": [],
+      "point": {
+        "latitude": 37.558937907793386,
+        "longitude": 126.99965197568767
+      },
+      "floors": [],
+      "amenities": [],
+      "indoor_connections": [],
+      "elevators": [],
+      "roadview_survey": {
+        "observation_type": "surroundings",
+        "capture_month": "2026-07",
+        "entrance_label": null,
+        "entrance_point": null,
+        "approach_observation": "교내 차로의 과속방지턱과 횡단 표시, 난간 옆 포장 공간이 보입니다.",
+        "access_notes": "만해동산 자체의 진입점과 뒤쪽 동선은 미확인입니다.",
+        "step_free": null,
+        "currently_open": null,
+        "usable_as_route_node": false,
+        "roadview_url": "https://map.kakao.com/link/roadview/37.558937907793386,126.99965197568767",
+        "evidence_panorama_id": "1212630430"
+      },
+      "aerial_corridors": [
+        {
+          "id": "western-central-spine",
+          "name": "원흥관·본관 서쪽에서 중앙도서관 방향",
+          "status": "survey_candidate",
+          "usable_for_routing": false,
+          "aerial_observation": "본관 서쪽과 원흥관 쪽 사이를 지난 뒤 중앙도서관 주변으로 꺾이는 도로가 항공사진에서 보입니다.",
+          "ground_observation": "본관 인근 횡단 표시와 차로를 확인했습니다. 중앙도서관 인근 장면에는 좁은 차로와 측면 문이 보입니다.",
+          "unresolved": "도서관 방문자 입구·건물별 출입구 연결점과 보행자 전용 여부는 미확인입니다."
+        }
+      ],
+      "osint_accessibility": [],
+      "map_links": {
+        "kakao_roadview": "https://map.kakao.com/link/roadview/37.558937907793386,126.99965197568767",
+        "kakao_map": "https://map.kakao.com/link/map/만해동산,37.558937907793386,126.99965197568767",
+        "naver_map": "https://map.naver.com/p/?c=126.99965197568767,37.558937907793386,18,0,0,0,dh",
+        "school_detail": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=44"
+      },
+      "external_apis": {
+        "kakao_local": null,
+        "naver_local": {
+          "source": "naver_cloud_reverse_geocode",
+          "building_name": "동국대학교",
+          "road_address": "서울특별시 중구 필동로1길30",
+          "area": "서울특별시 중구 필동3가"
+        },
+        "tmap_poi": null
+      },
+      "documented_walks": [],
+      "survey_areas": []
+    },
+    {
+      "id": "B58",
+      "catalog_id": null,
+      "map_no": 34,
+      "name": "보현보살 코끼리상",
+      "aliases": [],
+      "point": {
+        "latitude": 37.55822387,
+        "longitude": 127.000382
+      },
+      "floors": [],
+      "amenities": [],
+      "indoor_connections": [],
+      "elevators": [],
+      "roadview_survey": {
+        "observation_type": "surroundings",
+        "capture_month": "2026-07",
+        "entrance_label": null,
+        "entrance_point": null,
+        "approach_observation": "팔정도 인근 차량 통행로와 건물 쪽 넓은 계단이 보입니다.",
+        "access_notes": "코끼리상 자체와 접근로의 끝점은 해당 장면에서 식별하지 못했습니다.",
+        "step_free": null,
+        "currently_open": null,
+        "usable_as_route_node": false,
+        "roadview_url": "https://map.kakao.com/link/roadview/37.55822387,127.000382",
+        "evidence_panorama_id": "1212630343"
+      },
+      "aerial_corridors": [
+        {
+          "id": "paljeongdo-inner",
+          "name": "본관·명진관·법학관 사이 팔정도",
+          "status": "survey_candidate",
+          "usable_for_routing": false,
+          "aerial_observation": "팔정도 안쪽의 방사형 보행 공간과 바깥 가장자리를 따라가는 도로 축이 보입니다.",
+          "ground_observation": "명진관 석조 아치 입구에 단차가 보입니다. 다향관 쪽에는 붉은 포장과 횡단 표시가 보입니다.",
+          "unresolved": "어느 횡단 지점에서 각 건물 문까지 계단 없이 이어지는지 미확인입니다."
+        }
+      ],
+      "osint_accessibility": [],
+      "map_links": {
+        "kakao_roadview": "https://map.kakao.com/link/roadview/37.55822387,127.000382",
+        "kakao_map": "https://map.kakao.com/link/map/보현보살 코끼리상,37.55822387,127.000382",
+        "naver_map": "https://map.naver.com/p/?c=127.000382,37.55822387,18,0,0,0,dh",
+        "school_detail": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=58"
+      },
+      "external_apis": {
+        "kakao_local": null,
+        "naver_local": {
+          "source": "naver_cloud_reverse_geocode",
+          "building_name": "동국대학교",
+          "road_address": "서울특별시 중구 필동로1길30",
+          "area": "서울특별시 중구 필동3가"
+        },
+        "tmap_poi": null
+      },
+      "documented_walks": [],
+      "survey_areas": []
+    },
+    {
+      "id": "B57",
+      "catalog_id": null,
+      "map_no": 35,
+      "name": "부처님 성상",
+      "aliases": [],
+      "point": {
+        "latitude": 37.55826667,
+        "longitude": 127.0001867
+      },
+      "floors": [],
+      "amenities": [],
+      "indoor_connections": [],
+      "elevators": [],
+      "roadview_survey": {
+        "observation_type": "surroundings",
+        "capture_month": "2026-07",
+        "entrance_label": null,
+        "entrance_point": null,
+        "approach_observation": "팔정도 잔디 옆 차로, 포장 보행 구간과 건물 앞 낮은 계단이 보입니다.",
+        "access_notes": "해당 각도에서 부처님 성상 자체와 바로 앞 진입점은 미식별입니다.",
+        "step_free": null,
+        "currently_open": null,
+        "usable_as_route_node": false,
+        "roadview_url": "https://map.kakao.com/link/roadview/37.55826667,127.0001867",
+        "evidence_panorama_id": "1212630607"
+      },
+      "aerial_corridors": [
+        {
+          "id": "paljeongdo-inner",
+          "name": "본관·명진관·법학관 사이 팔정도",
+          "status": "survey_candidate",
+          "usable_for_routing": false,
+          "aerial_observation": "팔정도 안쪽의 방사형 보행 공간과 바깥 가장자리를 따라가는 도로 축이 보입니다.",
+          "ground_observation": "명진관 석조 아치 입구에 단차가 보입니다. 다향관 쪽에는 붉은 포장과 횡단 표시가 보입니다.",
+          "unresolved": "어느 횡단 지점에서 각 건물 문까지 계단 없이 이어지는지 미확인입니다."
+        }
+      ],
+      "osint_accessibility": [],
+      "map_links": {
+        "kakao_roadview": "https://map.kakao.com/link/roadview/37.55826667,127.0001867",
+        "kakao_map": "https://map.kakao.com/link/map/부처님 성상,37.55826667,127.0001867",
+        "naver_map": "https://map.naver.com/p/?c=127.0001867,37.55826667,18,0,0,0,dh",
+        "school_detail": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=57"
+      },
+      "external_apis": {
+        "kakao_local": null,
+        "naver_local": {
+          "source": "naver_cloud_reverse_geocode",
+          "building_name": "동국대학교",
+          "road_address": "서울특별시 중구 필동로1길30",
+          "area": "서울특별시 중구 필동3가"
+        },
+        "tmap_poi": {
+          "name": "동국대학교 팔정도부처님성상",
+          "front_entrance_point": {
+            "latitude": 37.55812223,
+            "longitude": 127.0001304
+          },
+          "center_point": {
+            "latitude": 37.55812223,
+            "longitude": 127.0001304
+          },
+          "upper_biz": "건물\\/시설",
+          "detail_biz": "기타",
+          "distance_from_school_pin_m": 16.8
+        }
+      },
+      "documented_walks": [],
+      "survey_areas": []
+    },
+    {
+      "id": "B56",
+      "catalog_id": null,
+      "map_no": 36,
+      "name": "동국백년비",
+      "aliases": [],
+      "point": {
+        "latitude": 37.5573183623693,
+        "longitude": 127.00089692129465
+      },
+      "floors": [],
+      "amenities": [],
+      "indoor_connections": [],
+      "elevators": [],
+      "roadview_survey": {
+        "observation_type": "landmark",
+        "capture_month": "2026-07",
+        "entrance_label": null,
+        "entrance_point": null,
+        "approach_observation": "기본 촬영점에서는 경사진 교내 차도와 붉은 보도가 보입니다. 대운동장 옆 별도 장면에서 동국백년비 글자와 표석 앞 포장 보도를 확인했습니다.",
+        "access_notes": "표석 자체 좌표와 차량 도로를 건너는 안전한 접점은 미확인입니다.",
+        "step_free": null,
+        "currently_open": null,
+        "usable_as_route_node": false,
+        "roadview_url": "https://map.kakao.com/link/roadview/37.5573183623693,127.00089692129465",
+        "evidence_panorama_id": "1212630267"
+      },
+      "aerial_corridors": [
+        {
+          "id": "main-gate-south-spine",
+          "name": "정문에서 경영관·대운동장 방향",
+          "status": "survey_candidate",
+          "usable_for_routing": false,
+          "aerial_observation": "동쪽 정문 안쪽 도로가 경영관 남쪽과 대운동장 북쪽 가장자리를 따라 서쪽으로 이어지는 모습이 보입니다.",
+          "ground_observation": "정문에 차량 차단기와 별도 보행 방향 표지가 보입니다. 대운동장 주변 차로에서 울타리와 동국백년비를 확인했습니다.",
+          "unresolved": "정문 계단을 피하는 입구와 운동장 출입 게이트의 접점은 미확인입니다."
+        }
+      ],
+      "osint_accessibility": [],
+      "map_links": {
+        "kakao_roadview": "https://map.kakao.com/link/roadview/37.5573183623693,127.00089692129465",
+        "kakao_map": "https://map.kakao.com/link/map/동국백년비,37.5573183623693,127.00089692129465",
+        "naver_map": "https://map.naver.com/p/?c=127.00089692129465,37.5573183623693,18,0,0,0,dh",
+        "school_detail": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=56"
+      },
+      "external_apis": {
+        "kakao_local": null,
+        "naver_local": {
+          "source": "naver_cloud_reverse_geocode",
+          "building_name": "동국대학교",
+          "road_address": "서울특별시 중구 필동로1길30",
+          "area": "서울특별시 중구 필동3가"
+        },
+        "tmap_poi": null
+      },
+      "documented_walks": [],
+      "survey_areas": []
+    },
+    {
+      "id": "B48",
+      "catalog_id": null,
+      "map_no": 37,
+      "name": "대운동장",
+      "aliases": [],
+      "point": {
+        "latitude": 37.556613333043764,
+        "longitude": 127.0007299795389
+      },
+      "floors": [],
+      "amenities": [],
+      "indoor_connections": [],
+      "elevators": [],
+      "roadview_survey": {
+        "observation_type": "landmark",
+        "capture_month": "2026-07",
+        "entrance_label": null,
+        "entrance_point": null,
+        "approach_observation": "운동장 녹색 망 울타리와 굽은 차로, 반대편 동국백년비 표석 및 포장 보도가 보입니다.",
+        "access_notes": "운동장 출입 게이트 위치와 개방 여부는 확인하지 못했습니다.",
+        "step_free": null,
+        "currently_open": null,
+        "usable_as_route_node": false,
+        "roadview_url": "https://map.kakao.com/link/roadview/37.556613333043764,127.0007299795389",
+        "evidence_panorama_id": "1212630267"
+      },
+      "aerial_corridors": [
+        {
+          "id": "main-gate-south-spine",
+          "name": "정문에서 경영관·대운동장 방향",
+          "status": "survey_candidate",
+          "usable_for_routing": false,
+          "aerial_observation": "동쪽 정문 안쪽 도로가 경영관 남쪽과 대운동장 북쪽 가장자리를 따라 서쪽으로 이어지는 모습이 보입니다.",
+          "ground_observation": "정문에 차량 차단기와 별도 보행 방향 표지가 보입니다. 대운동장 주변 차로에서 울타리와 동국백년비를 확인했습니다.",
+          "unresolved": "정문 계단을 피하는 입구와 운동장 출입 게이트의 접점은 미확인입니다."
+        }
+      ],
+      "osint_accessibility": [],
+      "map_links": {
+        "kakao_roadview": "https://map.kakao.com/link/roadview/37.556613333043764,127.0007299795389",
+        "kakao_map": "https://map.kakao.com/link/map/대운동장,37.556613333043764,127.0007299795389",
+        "naver_map": "https://map.naver.com/p/?c=127.0007299795389,37.556613333043764,18,0,0,0,dh",
+        "school_detail": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=48"
+      },
+      "external_apis": {
+        "kakao_local": {
+          "place_name": "동국대학교 서울캠퍼스 대운동장",
+          "road_address": "서울 중구 필동로1길 30",
+          "address": "서울 중구 필동3가 26-1",
+          "category": "스포츠,레저 > 스포츠시설 > 운동장",
+          "place_url": "http://place.map.kakao.com/17555726",
+          "latitude": 37.5565421541658,
+          "longitude": 127.000742428096,
+          "distance_from_school_pin_m": 8.0
+        },
+        "naver_local": {
+          "source": "naver_cloud_reverse_geocode",
+          "building_name": null,
+          "road_address": "서울특별시 중구 192-168",
+          "area": "서울특별시 중구 장충동2가"
+        },
+        "tmap_poi": {
+          "name": "동국대학교 대운동장",
+          "front_entrance_point": {
+            "latitude": 37.55667796,
+            "longitude": 127.00063039
+          },
+          "center_point": {
+            "latitude": 37.55667796,
+            "longitude": 127.00063039
+          },
+          "upper_biz": "건물\\/시설",
+          "detail_biz": "기타",
+          "distance_from_school_pin_m": 11.3
+        }
+      },
+      "documented_walks": [],
+      "survey_areas": [
+        "hyehwa-gate-field"
+      ]
+    },
+    {
+      "id": "B47",
+      "catalog_id": null,
+      "map_no": 38,
+      "name": "생활협동조합",
+      "aliases": [],
+      "point": {
+        "latitude": 37.55687011891781,
+        "longitude": 126.99960671510046
+      },
+      "floors": [],
+      "amenities": [],
+      "indoor_connections": [],
+      "elevators": [],
+      "roadview_survey": {
+        "observation_type": "surroundings",
+        "capture_month": "2015-04",
+        "entrance_label": null,
+        "entrance_point": null,
+        "approach_observation": "수목과 건물 외벽 사이 좁은 외부 계단으로 보이는 동선이 나타납니다.",
+        "access_notes": "조합 출입문을 식별하지 못했고 이 영상의 현재 상태는 미확인입니다.",
+        "step_free": null,
+        "currently_open": null,
+        "usable_as_route_node": false,
+        "roadview_url": "https://map.kakao.com/link/roadview/37.55687011891781,126.99960671510046",
+        "evidence_panorama_id": "1040358139"
+      },
+      "aerial_corridors": [
+        {
+          "id": "southwest-science",
+          "name": "명진관·과학관·상록원 높이 차이 구간",
+          "status": "survey_candidate",
+          "usable_for_routing": false,
+          "aerial_observation": "명진관과 과학관 사이의 포장 띠, 과학관 남쪽 상록원 주변의 건물 옆 포장 공간을 구분할 수 있습니다.",
+          "ground_observation": "과학관 차양 아래 유리문과 상록원 쪽 외부 계단이 보입니다. 두 장면은 촬영 시점이 서로 다릅니다.",
+          "unresolved": "계단 우회 동선, 상록원 방문자 출입구와 현재 연결 상태는 미확인입니다."
+        }
+      ],
+      "osint_accessibility": [],
+      "map_links": {
+        "kakao_roadview": "https://map.kakao.com/link/roadview/37.55687011891781,126.99960671510046",
+        "kakao_map": "https://map.kakao.com/link/map/생활협동조합,37.55687011891781,126.99960671510046",
+        "naver_map": "https://map.naver.com/p/?c=126.99960671510046,37.55687011891781,18,0,0,0,dh",
+        "school_detail": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=47"
+      },
+      "external_apis": {
+        "kakao_local": {
+          "place_name": "동국대학교 소비자생활협동조합",
+          "road_address": "서울 중구 필동로1길 30",
+          "address": "서울 중구 필동3가 26-1",
+          "category": "교육,학문 > 학교부속시설",
+          "place_url": "http://place.map.kakao.com/21338710",
+          "latitude": 37.55765847785744,
+          "longitude": 127.00184478025893,
+          "distance_from_school_pin_m": 215.9
+        },
+        "naver_local": {
+          "source": "naver_cloud_reverse_geocode",
+          "building_name": "동국대학교",
+          "road_address": "서울특별시 중구 필동로1길30",
+          "area": "서울특별시 중구 필동3가"
+        },
+        "tmap_poi": {
+          "name": "동국대학교소비자생활협동조합",
+          "front_entrance_point": {
+            "latitude": 37.55756677,
+            "longitude": 127.00221356
+          },
+          "center_point": {
+            "latitude": 37.55770564,
+            "longitude": 127.0018247
+          },
+          "upper_biz": "기업\\/단체",
+          "detail_biz": "기타",
+          "distance_from_school_pin_m": 242.5
+        }
+      },
+      "documented_walks": [],
+      "survey_areas": []
+    },
+    {
+      "id": "B59",
+      "catalog_id": null,
+      "map_no": 39,
+      "name": "정문",
+      "aliases": [
+        "동대정문"
+      ],
+      "point": {
+        "latitude": 37.5566020321843,
+        "longitude": 127.00309816850492
+      },
+      "floors": [],
+      "amenities": [],
+      "indoor_connections": [],
+      "elevators": [],
+      "roadview_survey": {
+        "observation_type": "gate",
+        "capture_month": "2026-07",
+        "entrance_label": null,
+        "entrance_point": null,
+        "approach_observation": "동국대학교 표석, 차량 차단기, 우측 보행 방향 안내와 계단 관찰",
+        "access_notes": "별도 무계단 접근로와 현재 통행 조건은 미확인.",
+        "step_free": null,
+        "currently_open": null,
+        "usable_as_route_node": false,
+        "roadview_url": "https://map.kakao.com/link/roadview/37.5566020321843,127.00309816850492",
+        "evidence_panorama_id": null
+      },
+      "aerial_corridors": [
+        {
+          "id": "main-gate-south-spine",
+          "name": "정문에서 경영관·대운동장 방향",
+          "status": "survey_candidate",
+          "usable_for_routing": false,
+          "aerial_observation": "동쪽 정문 안쪽 도로가 경영관 남쪽과 대운동장 북쪽 가장자리를 따라 서쪽으로 이어지는 모습이 보입니다.",
+          "ground_observation": "정문에 차량 차단기와 별도 보행 방향 표지가 보입니다. 대운동장 주변 차로에서 울타리와 동국백년비를 확인했습니다.",
+          "unresolved": "정문 계단을 피하는 입구와 운동장 출입 게이트의 접점은 미확인입니다."
+        }
+      ],
+      "osint_accessibility": [
+        {
+          "kind": "transit_escalator",
+          "note": "지하철 3호선 동대입구역 6번 출구 방면에서 캠퍼스 초입으로 이어지는 야외 에스컬레이터 동선이 운영됨(출근·등교 시간 혼잡 주의).",
+          "verification_status": "osint_reference"
+        }
+      ],
+      "map_links": {
+        "kakao_roadview": "https://map.kakao.com/link/roadview/37.5566020321843,127.00309816850492",
+        "kakao_map": "https://map.kakao.com/link/map/정문,37.5566020321843,127.00309816850492",
+        "naver_map": "https://map.naver.com/p/?c=127.00309816850492,37.5566020321843,18,0,0,0,dh",
+        "school_detail": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=59"
+      },
+      "external_apis": {
+        "kakao_local": {
+          "place_name": "동국대학교 사회과학관",
+          "road_address": "서울 중구 필동로1길 30",
+          "address": "서울 중구 장충동2가 192-5",
+          "category": "교육,학문 > 학교부속시설",
+          "place_url": "http://place.map.kakao.com/17561375",
+          "latitude": 37.5576737789098,
+          "longitude": 127.002675497806,
+          "distance_from_school_pin_m": 124.9
+        },
+        "naver_local": {
+          "source": "naver_cloud_reverse_geocode",
+          "building_name": "동국대학교",
+          "road_address": "서울특별시 중구 필동로1길30",
+          "area": "서울특별시 중구 필동3가"
+        },
+        "tmap_poi": {
+          "name": "동국대학교 문화예술대학원 정문",
+          "front_entrance_point": {
+            "latitude": 37.55665023,
+            "longitude": 127.00313017
+          },
+          "center_point": {
+            "latitude": 37.55665023,
+            "longitude": 127.00313017
+          },
+          "upper_biz": "공공편의",
+          "detail_biz": "대학원",
+          "distance_from_school_pin_m": 6.1
+        }
+      },
+      "documented_walks": [],
+      "survey_areas": [
+        "main-gate-plazas"
+      ]
+    },
+    {
+      "id": "B60",
+      "catalog_id": null,
+      "map_no": 40,
+      "name": "혜화문(중문)",
+      "aliases": [
+        "중문",
+        "혜화문"
+      ],
+      "point": {
+        "latitude": 37.55853241931216,
+        "longitude": 127.00308410117647
+      },
+      "floors": [],
+      "amenities": [],
+      "indoor_connections": [],
+      "elevators": [],
+      "roadview_survey": {
+        "observation_type": "gate",
+        "capture_month": "2025-07",
+        "entrance_label": null,
+        "entrance_point": null,
+        "approach_observation": "기와 담장 사이 통과로와 우측 난간이 있는 보행 공간 관찰",
+        "access_notes": "통행로 경사와 현재 개방 여부 미확인.",
+        "step_free": null,
+        "currently_open": null,
+        "usable_as_route_node": false,
+        "roadview_url": "https://map.kakao.com/link/roadview/37.55853241931216,127.00308410117647",
+        "evidence_panorama_id": null
+      },
+      "aerial_corridors": [
+        {
+          "id": "east-gate-arts",
+          "name": "혜화문에서 박물관·문화관·학술관 방향",
+          "status": "survey_candidate",
+          "usable_for_routing": false,
+          "aerial_observation": "혜화문과 장충단공원에 면한 건물군 사이의 포장 축과 건물 뒤편 좁은 통로가 보입니다.",
+          "ground_observation": "혜화문에는 난간이 있는 옆 보행 공간이 보입니다. 학술관 인근 옹벽 쪽에는 외부 계단, 사회과학관 쪽 장면에는 가림막이 보입니다.",
+          "unresolved": "좁은 차로가 각 건물의 주 출입구까지 이어지는지와 가림막 구간 통행 여부는 미확인입니다."
+        }
+      ],
+      "osint_accessibility": [],
+      "map_links": {
+        "kakao_roadview": "https://map.kakao.com/link/roadview/37.55853241931216,127.00308410117647",
+        "kakao_map": "https://map.kakao.com/link/map/혜화문(중문),37.55853241931216,127.00308410117647",
+        "naver_map": "https://map.naver.com/p/?c=127.00308410117647,37.55853241931216,18,0,0,0,dh",
+        "school_detail": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=60"
+      },
+      "external_apis": {
+        "kakao_local": {
+          "place_name": "동국대학교 서울캠퍼스 혜화문",
+          "road_address": "서울 중구 필동로1길 30",
+          "address": "서울 중구 필동3가 26-1",
+          "category": "교통,수송 > 입출구",
+          "place_url": "http://place.map.kakao.com/2015502956",
+          "latitude": 37.558491876337975,
+          "longitude": 127.00301053382917,
+          "distance_from_school_pin_m": 7.9
+        },
+        "naver_local": {
+          "source": "naver_cloud_reverse_geocode",
+          "building_name": null,
+          "road_address": "서울특별시 중구 7-11",
+          "area": "서울특별시 중구 장충동2가"
+        },
+        "tmap_poi": {
+          "name": "동국대학교 서울캠퍼스 혜화문",
+          "front_entrance_point": {
+            "latitude": 37.55851112,
+            "longitude": 127.00304679
+          },
+          "center_point": {
+            "latitude": 37.55851112,
+            "longitude": 127.00304679
+          },
+          "upper_biz": "공공편의",
+          "detail_biz": "대학교",
+          "distance_from_school_pin_m": 4.1
+        }
+      },
+      "documented_walks": [
+        "hyehwa-gate-dorm",
+        "station-hyehwa-gate"
+      ],
+      "survey_areas": [
+        "hyehwa-gate-field",
+        "hyehwa-gate-social-lift",
+        "hyehwa-annex-gate"
+      ]
+    },
+    {
+      "id": "B61",
+      "catalog_id": null,
+      "map_no": 41,
+      "name": "후문",
+      "aliases": [
+        "동대후문"
+      ],
+      "point": {
+        "latitude": 37.56066331514074,
+        "longitude": 126.99925017423172
+      },
+      "floors": [],
+      "amenities": [],
+      "indoor_connections": [],
+      "elevators": [],
+      "roadview_survey": {
+        "observation_type": "surroundings",
+        "capture_month": "2026-06",
+        "entrance_label": null,
+        "entrance_point": null,
+        "approach_observation": "묵정동 인근 상가 도로와 양측 보행 공간 관찰",
+        "access_notes": "기본 촬영 방향에서 캠퍼스 후문 입구를 특정하지 못함.",
+        "step_free": null,
+        "currently_open": null,
+        "usable_as_route_node": false,
+        "roadview_url": "https://map.kakao.com/link/roadview/37.56066331514074,126.99925017423172",
+        "evidence_panorama_id": null
+      },
+      "aerial_corridors": [
+        {
+          "id": "north-campus-spine",
+          "name": "후문·계산관에서 만해광장 방향",
+          "status": "survey_candidate",
+          "usable_for_routing": false,
+          "aerial_observation": "후문 인근에서 계산관과 정보문화관 사이를 돌아 만해광장 서쪽으로 이어져 보이는 도로 축입니다.",
+          "ground_observation": "계산관 주변 차로 양쪽에 주차 차량이 보이며, 정보문화관P와 만해광장 쪽 장면에는 붉은 포장 구간과 과속방지턱이 보입니다.",
+          "unresolved": "후문에서 도로 축으로 들어가는 정확한 입구와 전 구간 보도 연결은 미확인입니다."
+        }
+      ],
+      "osint_accessibility": [],
+      "map_links": {
+        "kakao_roadview": "https://map.kakao.com/link/roadview/37.56066331514074,126.99925017423172",
+        "kakao_map": "https://map.kakao.com/link/map/후문,37.56066331514074,126.99925017423172",
+        "naver_map": "https://map.naver.com/p/?c=126.99925017423172,37.56066331514074,18,0,0,0,dh",
+        "school_detail": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=61"
+      },
+      "external_apis": {
+        "kakao_local": {
+          "place_name": "동국대학교 서울캠퍼스 후문",
+          "road_address": "서울 중구 필동로1길 30",
+          "address": "서울 중구 필동3가 26-1",
+          "category": "교통,수송 > 입출구",
+          "place_url": "http://place.map.kakao.com/1732716971",
+          "latitude": 37.56071287063473,
+          "longitude": 126.99936392096474,
+          "distance_from_school_pin_m": 11.4
+        },
+        "naver_local": {
+          "source": "naver_cloud_reverse_geocode",
+          "building_name": null,
+          "road_address": "서울특별시 중구 서애로15-20",
+          "area": "서울특별시 중구 필동3가"
+        },
+        "tmap_poi": {
+          "name": "동국대학교 계산관A",
+          "front_entrance_point": {
+            "latitude": 37.56037195,
+            "longitude": 126.99918598
+          },
+          "center_point": {
+            "latitude": 37.56045527,
+            "longitude": 126.99921375
+          },
+          "upper_biz": "건물\\/시설",
+          "detail_biz": "기타",
+          "distance_from_school_pin_m": 32.9
+        }
+      },
+      "documented_walks": [],
+      "survey_areas": [
+        "rear-paljeongdo",
+        "main-student-rear"
+      ]
+    }
+  ]
+}

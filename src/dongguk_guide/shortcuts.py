@@ -320,6 +320,10 @@ class ShortcutRouter:
                 text += " (영상에서 일부만 확인된 구간입니다)"
             steps.append({"text": text, "kind": kind, "from": self._place(na), "to": self._place(nb),
                           "from_floor": na["floor"], "to_floor": nb["floor"], "shortcut": bool(data.get("shortcut")),
+                          "from_building": self.pin_names.get(na.get("building_id"), ""),
+                          "to_building": self.pin_names.get(nb.get("building_id"), ""),
+                          "from_point": [na["lng"], na["lat"]], "to_point": [nb["lng"], nb["lat"]],
+                          "meters": round(data["meters"]),
                           "sources": data.get("sources", [])})
             used_sources += [s.split()[0] for s in data.get("sources", []) if s]
         points = [[nodes[n]["lng"], nodes[n]["lat"]] for n in path]
@@ -356,7 +360,7 @@ class ShortcutRouter:
 @lru_cache(maxsize=1)
 def _cached_router(editor_mtime):
     snapshot = _read("campus_map_snapshot.json")
-    osm = _read("campus_osm.json") or {}
+    osm = _read("campus_osm_editor.json") or {}
     names = {p["name"]: p["id"] for p in snapshot["buildings"]}
     outlines = {}
     for building in osm.get("buildings", []):

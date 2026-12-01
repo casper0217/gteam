@@ -1,6 +1,6 @@
 """OpenStreetMap에서 동국대 서울캠퍼스 주변의 건물 윤곽·길·캠퍼스 경계를 받아 저장합니다.
 
-결과: data/campus_osm.json
+결과: data/campus_osm_editor.json
 - buildings: 윤곽 좌표, 층수(building:levels), 지하층수, 이름, 서울캠퍼스맵 건물 ID(좌표가 윤곽 안에 들면 연결)
 - ways: 길(footway, steps, service 등)과 계단 여부
 - campus: 캠퍼스 경계 윤곽
@@ -87,7 +87,7 @@ def main():
         "attribution": "© OpenStreetMap contributors (ODbL 1.0) · 지형: SRTM 30m (NASA), OpenTopoData",
         "license_url": "https://www.openstreetmap.org/copyright",
     })
-    output = ROOT / "data" / "campus_osm.json"
+    output = ROOT / "data" / "campus_osm_editor.json"
     output.write_text(json.dumps(model, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     matched = sum(1 for b in model["buildings"] if b["campus_id"])
     print(f"건물 {len(model['buildings'])}개(캠퍼스맵 연결 {matched}개), 길 {len(model['ways'])}개 → {output}")

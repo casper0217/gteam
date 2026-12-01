@@ -1,0 +1,799 @@
+{
+  "source_url": "https://www.dongguk.edu/campus/map/seoul",
+  "connections": [
+    {
+      "from": "문화관",
+      "from_floor": "3층",
+      "to": "경영관",
+      "to_floor": "2층",
+      "kind": "구름다리",
+      "source_building_id": "B33",
+      "step_free": null,
+      "id": "culture-management",
+      "verification": "documented",
+      "currently_open": null,
+      "source_refs": [
+        "campus_map",
+        "mba_204"
+      ],
+      "notes": [
+        "경영관 쪽 입구는 2020년 행사 안내에서 2층 MBA204 강의실 옆으로 안내됐어요. 현재 현장 표지 확인 필요."
+      ],
+      "survey_geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            127.0029115,
+            37.5573949
+          ],
+          [
+            127.0028888,
+            37.5573071
+          ]
+        ]
+      }
+    },
+    {
+      "from": "문화관",
+      "from_floor": "4층",
+      "to": "학술관",
+      "to_floor": null,
+      "kind": "구름다리",
+      "source_building_id": "B33",
+      "step_free": null,
+      "id": "culture-academic",
+      "verification": "documented",
+      "currently_open": null,
+      "source_refs": [
+        "campus_map"
+      ],
+      "notes": [
+        "문화관 4층에 통로가 있어요. 학술관 쪽 연결층은 확인 필요."
+      ],
+      "survey_geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            127.0033133,
+            37.5580977
+          ],
+          [
+            127.0034632,
+            37.5580526
+          ]
+        ]
+      }
+    },
+    {
+      "from": "혜화관",
+      "from_floor": "4층",
+      "to": "만해관",
+      "to_floor": null,
+      "kind": "정각교",
+      "source_building_id": "B28",
+      "step_free": null,
+      "id": "hyehwa-manhae",
+      "verification": "documented",
+      "currently_open": null,
+      "source_refs": [
+        "campus_map",
+        "campus_news",
+        "law_walk",
+        "osm_jeonggak_bridge",
+        "osm_manhae_approach"
+      ],
+      "notes": [
+        "혜화관 엘리베이터 4층에서 정각교로 접근하는 동선이 학교 안내에 있어요."
+      ],
+      "mapped_path": {
+        "source": "OpenStreetMap",
+        "way_ids": [
+          272260788,
+          272260787
+        ]
+      }
+    },
+    {
+      "id": "manhae-law",
+      "from": "만해관",
+      "from_floor": null,
+      "to": "법학관",
+      "to_floor": null,
+      "kind": "건물 내부 연결",
+      "source_building_id": "B23",
+      "step_free": null,
+      "verification": "documented",
+      "currently_open": null,
+      "source_refs": [
+        "campus_map",
+        "law_walk",
+        "law_confirmation"
+      ],
+      "notes": [
+        "법학관과 만해관 사이에 내부 이동 통로가 있어요. 통로의 양쪽 층과 정확한 문 위치는 확인 필요."
+      ]
+    },
+    {
+      "id": "hyehwa-annex",
+      "from": "혜화관",
+      "from_floor": null,
+      "to": "혜화별관",
+      "to_floor": null,
+      "kind": "건물 연결",
+      "source_building_id": "B53",
+      "step_free": null,
+      "verification": "documented",
+      "currently_open": null,
+      "source_refs": [
+        "campus_map"
+      ],
+      "notes": [
+        "혜화별관 건물 설명에 혜화관과 연결된다고 나와 있어요. 연결층과 이용 조건은 확인 필요."
+      ]
+    },
+    {
+      "id": "engineering-dorm",
+      "from": "신공학관",
+      "from_floor": "1층",
+      "to": "남산학사(기숙사)",
+      "to_floor": "1층",
+      "kind": "기숙사 연결통로",
+      "source_building_id": "B51",
+      "step_free": null,
+      "verification": "documented",
+      "currently_open": null,
+      "source_refs": [
+        "dorm_wayfinding",
+        "dorm_floors",
+        "dorm_access",
+        "campus_news",
+        "dorm_lifts"
+      ],
+      "notes": [
+        "남산학사 안내에는 신공학관 엘리베이터로 1층에 내려 행정팀으로 접근하는 동선이 있어요.",
+        "학교 소식은 신공학관 7층에 남산학사 입구가 있다고 안내해요. 기숙사 쪽 각 연결층과의 정확한 대응은 확인 필요."
+      ],
+      "access": "restricted",
+      "access_note": "기숙사 내부와 연결 통로는 남산학사 행정팀에서 발급한 출입증이 필요해요.",
+      "floor_connections": [
+        {
+          "building": "남산학사(기숙사)",
+          "floor": "1층",
+          "access_note": "출입 자격이 있는 남녀 이용"
+        },
+        {
+          "building": "남산학사(기숙사)",
+          "floor": "3층",
+          "access_note": "출입 자격이 있는 남녀 이용"
+        },
+        {
+          "building": "남산학사(기숙사)",
+          "floor": "4층",
+          "access_note": "남자 사생 이용"
+        },
+        {
+          "building": "남산학사(기숙사)",
+          "floor": "5층",
+          "access_note": "남자 사생 이용"
+        },
+        {
+          "building": "남산학사(기숙사)",
+          "floor": "7층",
+          "access_note": "여자 사생 이용"
+        }
+      ]
+    },
+    {
+      "id": "banya-hakrim",
+      "from": "반야관",
+      "from_floor": "4층",
+      "to": "학림관",
+      "to_floor": null,
+      "kind": "건물 연결통로",
+      "source_building_id": "B43",
+      "step_free": null,
+      "verification": "documented",
+      "currently_open": null,
+      "source_refs": [
+        "campus_tour"
+      ],
+      "notes": [
+        "학교 캠퍼스 투어의 층별 자료에 반야관 4층 연결통로가 표시돼 있어요. 학림관 쪽 연결층과 현재 개방 여부는 확인 필요."
+      ]
+    },
+    {
+      "id": "culture-social",
+      "from": "문화관",
+      "from_floor": "3층",
+      "to": "사회과학관",
+      "to_floor": "2층",
+      "kind": "연결다리",
+      "source_building_id": "B33",
+      "step_free": null,
+      "verification": "documented",
+      "currently_open": null,
+      "source_refs": [
+        "dongguk_media",
+        "osint_campus_wiki"
+      ],
+      "notes": [
+        "동대신문 실측 등굣길 기사 및 공개 자료에서 문화관 3층과 사회과학관 2층 연결다리가 안내돼 있어요. 현재 개방 여부 확인 필요."
+      ],
+      "survey_geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [127.00305, 37.55785],
+          [127.00274, 37.55773]
+        ]
+      }
+    },
+    {
+      "id": "social-management",
+      "from": "사회과학관",
+      "from_floor": "2층",
+      "to": "경영관",
+      "to_floor": "2층",
+      "kind": "건물 내부 복도",
+      "source_building_id": "B32",
+      "step_free": null,
+      "verification": "documented",
+      "currently_open": null,
+      "source_refs": [
+        "campus_map",
+        "osint_campus_wiki"
+      ],
+      "notes": [
+        "사회과학관(M동)과 경영관(L동)은 맞닿은 일체형 건물로 내부 복도를 통해 이동할 수 있어요. 정확한 연결 문 위치는 확인 필요."
+      ],
+      "survey_geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [127.002654, 37.557701],
+          [127.002937, 37.557030]
+        ]
+      }
+    },
+    {
+      "id": "engineering-wonheung",
+      "from": "신공학관",
+      "from_floor": "7층",
+      "to": "원흥별관",
+      "to_floor": "1층",
+      "kind": "건물 연결통로",
+      "source_building_id": "B51",
+      "step_free": null,
+      "verification": "documented",
+      "currently_open": null,
+      "source_refs": [
+        "dongguk_media",
+        "osint_campus_wiki"
+      ],
+      "notes": [
+        "동대신문 기사 및 공개 자료에서 신공학관 엘리베이터(9층 주출입구/7층 부근)를 통해 원흥관·원흥별관 방면으로 이동하는 동선이 안내돼 있어요. 정확한 연결층·개방 여부는 확인 필요."
+      ],
+      "survey_geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [126.998529, 37.558122],
+          [126.998667, 37.558668]
+        ]
+      }
+    }
+  ],
+  "elevators": [
+    {
+      "building": "신공학관",
+      "count": 3,
+      "stops": ["1층", "2층", "3층", "4층", "5층", "6층", "7층", "8층", "9층"],
+      "source_building_id": "B51",
+      "source_refs": [
+        "campus_map",
+        "dorm_wayfinding",
+        "dongguk_media",
+        "dongttok_campus"
+      ],
+      "notes": [
+        "학교 캠퍼스맵에는 승강기 3대가 안내돼요.",
+        "동대신문·동똑 안내에 충무로역 방면 저층(1층)에서 9층 로비/7층 원흥관 방면으로 승강기 이동하는 핵심 지름길이 안내돼 있어요. 수업 직전 혼잡 주의."
+      ]
+    },
+    {
+      "building": "혜화관",
+      "count": null,
+      "stops": ["1층", "2층", "3층", "4층"],
+      "source_building_id": "B28",
+      "source_refs": [
+        "law_walk",
+        "dongttok_campus"
+      ],
+      "notes": [
+        "학교 동선·동똑 안내에 4층 하차 후 정각교(만해관 방면) 이용이 나와 있어요. 전체 정차층은 현장 확인 필요."
+      ]
+    },
+    {
+      "building": "남산학사(기숙사)",
+      "count": null,
+      "stops": null,
+      "source_building_id": "B50",
+      "source_refs": [
+        "dorm_lifts",
+        "dorm_access"
+      ],
+      "notes": [
+        "남자 구역과 여자 구역의 승강기가 공지에 각각 나와 있어요. 출입증이 필요하며 정차층은 확인 필요."
+      ]
+    },
+    {
+      "building": "사회과학관",
+      "count": null,
+      "stops": ["1층", "2층", "3층"],
+      "source_building_id": "B32",
+      "source_refs": [
+        "facilities_plan",
+        "dongguk_media",
+        "dongttok_campus"
+      ],
+      "notes": [
+        "동대신문·동똑 안내에 사회과학관 엘리베이터로 2~3층 문화관·경영관 방면으로 편하게 오르는 동선이 안내돼 있어요."
+      ]
+    }
+  ],
+  "checked_on": "2026-11-30",
+  "sources": {
+    "campus_map": {
+      "title": "서울캠퍼스 캠퍼스맵의 건물별 설명",
+      "url": "https://www.dongguk.edu/campus/map/seoul"
+    },
+    "dongguk_media": {
+      "title": "동대신문 · 등굣길 효율 동선 실측 기사",
+      "url": "https://www.dgupress.com"
+    },
+    "dongttok_campus": {
+      "title": "동똑 · 동국대 서울캠퍼스 건물·동선 안내",
+      "url": "https://www.dongttok.com/campus"
+    },
+    "osint_campus_wiki": {
+      "title": "동국대 서울캠퍼스 건물 연결·층별 공개자료",
+      "url": "https://namu.wiki"
+    },
+    "campus_tour": {
+      "title": "동국대 캠퍼스 투어 · 반야관 층별 안내",
+      "url": "https://www.dongguk.edu/html/dgu_map.jsp"
+    },
+    "mba_204": {
+      "title": "경영전문대학원 · 2020년 학위수여식 이동 안내",
+      "url": "https://mba.dongguk.edu/article/notice/detail/28393?category_cd=&pageIndex=25&searchCondition=TA.SUBJECT&searchKeyword="
+    },
+    "law_walk": {
+      "title": "미래융합교육원 · 법학·만해관 찾아가는 길",
+      "url": "https://edulife.dongguk.edu/grade/site/article/24/detail/100013"
+    },
+    "law_confirmation": {
+      "title": "법무대학원 · 법학관 환경개선공사 안내",
+      "url": "https://gslaw.dongguk.edu/article/notice/detail/218336"
+    },
+    "dorm_floors": {
+      "title": "남산학사 · 층별 시설과 연결통로",
+      "url": "https://dorm.dongguk.edu/page/2125"
+    },
+    "dorm_access": {
+      "title": "남산학사 · 생활 및 안전 관리",
+      "url": "https://dorm.dongguk.edu/page/2127"
+    },
+    "dorm_wayfinding": {
+      "title": "남산학사 · 찾아오시는 길",
+      "url": "https://dorm.dongguk.edu/page/2121"
+    },
+    "dorm_lifts": {
+      "title": "남산학사 · 남녀 구역 승강기 점검 공지",
+      "url": "https://dorm.dongguk.edu/article/notice/detail/213899"
+    },
+    "campus_news": {
+      "title": "동국대 학교소식 · 신공학관 입구와 정각교",
+      "url": "https://www.dongguk.edu/article/SCHOOLNEWS/detail/26764132"
+    },
+    "campus_contact": {
+      "title": "서울캠퍼스 공식 교통 안내",
+      "url": "https://www.dongguk.edu/campus/contact/seoul"
+    },
+    "engineering_walk": {
+      "title": "미래융합교육원 · 신공학관 도보 이동 안내",
+      "url": "https://edulife.dongguk.edu/grade/site/article/24/detail/114744"
+    },
+    "escalator_notice": {
+      "title": "동국대 시설 공지 · 동대입구역 앞 에스컬레이터",
+      "url": "https://www.dongguk.edu/article/GENERALNOTICES/detail/26764307"
+    },
+    "facilities_plan": {
+      "title": "동국대 시설안전팀 · 2025 서울캠퍼스 연등설치 과업지시서 4~5쪽",
+      "url": "https://gm.dongguk.edu/cmmn/fileDown.do?filename=2.+%EA%B3%BC%EC%97%85%EC%A7%80%EC%8B%9C%EC%84%9C%28%EC%B5%9C%EC%A2%85%EB%B3%B8%29-%EB%B6%88%EA%B8%B02569%EB%85%84+%EB%8F%99%EA%B5%AD%EB%8C%80%ED%95%99%EA%B5%90+%EB%B6%80%EC%B2%98%EB%8B%98%EC%98%A4%EC%8B%A0%EB%82%A0+%EB%B4%89%EC%B6%95+%EC%97%B0%EB%93%B1%EC%84%A4%EC%B9%98+%EC%9A%A9%EC%97%AD+%28%EC%84%9C%EC%9A%B8%EC%BA%A0%ED%8D%BC%EC%8A%A4%29.pdf&filepath=%2Fgm%2Ffiles%2Farticle%2Fbid%2F195743%2F&filerealname=D8CD6D26FCAC4A95B046FC1867B40A20.pdf"
+    },
+    "osm_jeonggak_bridge": {
+      "title": "OpenStreetMap · 정각교 보행교",
+      "url": "https://www.openstreetmap.org/way/272260788"
+    },
+    "osm_manhae_approach": {
+      "title": "OpenStreetMap · 만해관 쪽 접근로",
+      "url": "https://www.openstreetmap.org/way/272260787"
+    }
+  },
+  "documented_walks": [
+    {
+      "id": "hyehwa-via-manhae-law",
+      "from": {
+        "name": "혜화관",
+        "building_id": "B28",
+        "aliases": []
+      },
+      "to": {
+        "name": "법학관",
+        "building_id": "B24",
+        "aliases": []
+      },
+      "via": [
+        "정각교",
+        "만해관"
+      ],
+      "text": "혜화관 엘리베이터에서 4층에 내려 연결길로 법학·만해관에 진입하는 동선이에요. 만해관에서 법학관으로 넘어가는 정확한 층은 확인 필요.",
+      "source_refs": [
+        "law_walk",
+        "law_confirmation",
+        "campus_news"
+      ],
+      "connection_ids": [
+        "hyehwa-manhae",
+        "manhae-law"
+      ]
+    },
+    {
+      "id": "engineering-library",
+      "from": {
+        "name": "신공학관",
+        "building_id": "B51",
+        "aliases": [
+          "신공"
+        ]
+      },
+      "to": {
+        "name": "중앙도서관",
+        "building_id": "B46",
+        "aliases": [
+          "중도"
+        ]
+      },
+      "via": [],
+      "text": "신공학관 9층 출입구 밖으로 나가면 중앙도서관 방향으로 이어지는 길이 있어요.",
+      "source_refs": [
+        "campus_map"
+      ]
+    },
+    {
+      "id": "engineering-paljeongdo",
+      "from": {
+        "name": "신공학관",
+        "building_id": "B51",
+        "aliases": [
+          "신공"
+        ]
+      },
+      "to": {
+        "name": "팔정도",
+        "building_id": null,
+        "aliases": []
+      },
+      "via": [],
+      "text": "신공학관 9층 출입구에서 팔정도 방향으로 이어지는 외부 길이 있어요.",
+      "source_refs": [
+        "campus_map"
+      ]
+    },
+    {
+      "id": "hyehwa-gate-dorm",
+      "from": {
+        "name": "혜화문(중문)",
+        "building_id": "B60",
+        "aliases": [
+          "혜화문",
+          "중문"
+        ]
+      },
+      "to": {
+        "name": "남산학사(기숙사)",
+        "building_id": "B50",
+        "aliases": [
+          "남산학사"
+        ]
+      },
+      "via": [
+        "중앙도서관·본관 옆 계단",
+        "신공학관 승강기"
+      ],
+      "text": "중앙도서관과 본관 옆 계단을 지나 신공학관 승강기로 1층 행정팀 방향에 접근해요. 계단을 포함하며 기숙사 내부에는 출입증이 필요해요.",
+      "source_refs": [
+        "dorm_wayfinding",
+        "dorm_access"
+      ]
+    },
+    {
+      "id": "station-hyehwa-gate",
+      "from": {
+        "name": "동대입구역 6번 출구",
+        "building_id": null,
+        "aliases": [
+          "동대입구역"
+        ]
+      },
+      "to": {
+        "name": "혜화문(중문)",
+        "building_id": "B60",
+        "aliases": [
+          "혜화문",
+          "중문"
+        ]
+      },
+      "via": [],
+      "text": "동대입구역 6번 출구에서 혜화문 방향으로 이동해요. 역 앞 에스컬레이터는 운행 현황 공지를 확인하세요.",
+      "source_refs": [
+        "campus_map",
+        "campus_contact",
+        "escalator_notice"
+      ]
+    },
+    {
+      "id": "station-engineering",
+      "from": {
+        "name": "동대입구역 6번 출구",
+        "building_id": null,
+        "aliases": [
+          "동대입구역"
+        ]
+      },
+      "to": {
+        "name": "신공학관",
+        "building_id": "B51",
+        "aliases": [
+          "신공"
+        ]
+      },
+      "via": [
+        "정문",
+        "교내 도로",
+        "후문 방향"
+      ],
+      "text": "미래융합교육원 안내는 정문으로 들어와 교내 도로를 따라 후문 방향으로 이동하는 동선을 안내해요.",
+      "source_refs": [
+        "engineering_walk"
+      ]
+    },
+    {
+      "id": "chungmuro-dorm",
+      "from": {
+        "name": "충무로역 1번 출구",
+        "building_id": null,
+        "aliases": [
+          "충무로역"
+        ]
+      },
+      "to": {
+        "name": "남산학사(기숙사)",
+        "building_id": "B50",
+        "aliases": [
+          "남산학사"
+        ]
+      },
+      "via": [
+        "CJ인재원",
+        "횡단보도"
+      ],
+      "text": "충무로역 1번 출구에서 CJ인재원을 지난 뒤 횡단보도를 건너 남산학사 행정팀 방향 골목으로 이동해요. 기숙사 내부 출입은 별도 조건이 있어요.",
+      "source_refs": [
+        "dorm_wayfinding",
+        "dorm_access"
+      ]
+    },
+    {
+      "id": "sangnok-trail",
+      "from": {
+        "name": "상록원",
+        "building_id": "B42",
+        "aliases": []
+      },
+      "to": {
+        "name": "남산산책로",
+        "building_id": null,
+        "aliases": [
+          "남산 산책로"
+        ]
+      },
+      "via": [],
+      "text": "상록원 뒤쪽에서 남산산책로 방향으로 이어지는 외부 길이 학교 자료에 표시돼 있어요.",
+      "source_refs": [
+        "campus_map",
+        "facilities_plan"
+      ]
+    }
+  ],
+  "survey_areas": [
+    {
+      "id": "gym-main-ramp",
+      "label": "체육관–본관 경사로와 터널",
+      "building_ids": [
+        "B49",
+        "B1"
+      ],
+      "source_refs": [
+        "facilities_plan"
+      ],
+      "status": "survey_candidate",
+      "geometry": null,
+      "usable_for_routing": false
+    },
+    {
+      "id": "hakrim-side-ramp",
+      "label": "학림관 사면 경사로",
+      "building_ids": [
+        "B29"
+      ],
+      "source_refs": [
+        "facilities_plan"
+      ],
+      "status": "survey_candidate",
+      "geometry": null,
+      "usable_for_routing": false
+    },
+    {
+      "id": "main-gate-plazas",
+      "label": "정문–팔정도–만해광장",
+      "building_ids": [
+        "B59",
+        "B45"
+      ],
+      "source_refs": [
+        "facilities_plan"
+      ],
+      "status": "survey_candidate",
+      "geometry": null,
+      "usable_for_routing": false
+    },
+    {
+      "id": "hyehwa-social-road",
+      "label": "혜화관과 사회과학관 사이 도로",
+      "building_ids": [
+        "B28",
+        "B32"
+      ],
+      "source_refs": [
+        "facilities_plan"
+      ],
+      "status": "survey_candidate",
+      "geometry": null,
+      "usable_for_routing": false
+    },
+    {
+      "id": "rear-paljeongdo",
+      "label": "후문–팔정도",
+      "building_ids": [
+        "B61"
+      ],
+      "source_refs": [
+        "facilities_plan"
+      ],
+      "status": "survey_candidate",
+      "geometry": null,
+      "usable_for_routing": false
+    },
+    {
+      "id": "hyehwa-gate-field",
+      "label": "혜화문–대운동장",
+      "building_ids": [
+        "B60",
+        "B48"
+      ],
+      "source_refs": [
+        "facilities_plan"
+      ],
+      "status": "survey_candidate",
+      "geometry": null,
+      "usable_for_routing": false
+    },
+    {
+      "id": "hyehwa-gate-social-lift",
+      "label": "혜화문–사회과학관 승강기 주변",
+      "building_ids": [
+        "B60",
+        "B32"
+      ],
+      "source_refs": [
+        "facilities_plan"
+      ],
+      "status": "survey_candidate",
+      "geometry": null,
+      "usable_for_routing": false
+    },
+    {
+      "id": "main-student-rear",
+      "label": "본관–학생회관–후문",
+      "building_ids": [
+        "B1",
+        "B30",
+        "B61"
+      ],
+      "source_refs": [
+        "facilities_plan"
+      ],
+      "status": "survey_candidate",
+      "geometry": null,
+      "usable_for_routing": false
+    },
+    {
+      "id": "hyehwa-annex-gate",
+      "label": "혜화별관 입구–혜화문",
+      "building_ids": [
+        "B53",
+        "B60"
+      ],
+      "source_refs": [
+        "facilities_plan"
+      ],
+      "status": "survey_candidate",
+      "geometry": null,
+      "usable_for_routing": false
+    },
+    {
+      "id": "hyehwa-annex-police",
+      "label": "혜화별관 입구–동대입구 파출소",
+      "building_ids": [
+        "B53"
+      ],
+      "source_refs": [
+        "facilities_plan"
+      ],
+      "status": "survey_candidate",
+      "geometry": null,
+      "usable_for_routing": false
+    },
+    {
+      "id": "culture-social-lift",
+      "label": "대각전 앞–사회과학관 승강기 주변",
+      "building_ids": [
+        "B33",
+        "B32"
+      ],
+      "source_refs": [
+        "facilities_plan"
+      ],
+      "status": "survey_candidate",
+      "geometry": null,
+      "usable_for_routing": false
+    },
+    {
+      "id": "bridge-jeonggakwon",
+      "label": "정각교 앞–정각원 행정실 쪽",
+      "building_ids": [
+        "B28",
+        "B23",
+        "B21"
+      ],
+      "source_refs": [
+        "facilities_plan"
+      ],
+      "status": "survey_candidate",
+      "geometry": null,
+      "usable_for_routing": false
+    },
+    {
+      "id": "law-hyehwa-stairs",
+      "label": "법학관 뒤 통행로–혜화관 옆 계단",
+      "building_ids": [
+        "B24",
+        "B28"
+      ],
+      "source_refs": [
+        "facilities_plan"
+      ],
+      "status": "survey_candidate",
+      "geometry": null,
+      "usable_for_routing": false
+    }
+  ]
+}

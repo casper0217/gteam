@@ -842,7 +842,7 @@ addEventListener('keydown', event => {
 $('#save').onclick = async () => {
   $('#save-status').textContent = '저장 중…';
   try {
-    const response = await fetch('/campus/shortcuts', {method: 'PUT', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(data)});
+    const response = await fetch('/classic/campus/shortcuts', {method: 'PUT', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(data)});
     const result = await response.json();
     if (!response.ok) throw new Error(result.detail?.[0]?.msg || '저장 실패');
     dirty = false;
@@ -905,8 +905,8 @@ function rebuild() {
 async function load() {
   try {
     [source, data] = await Promise.all([
-      fetch('/campus/3d/data').then(r => r.json()),
-      fetch('/campus/shortcuts').then(r => r.json()),
+      fetch('/classic/campus/3d/data').then(r => r.json()),
+      fetch('/classic/campus/shortcuts').then(r => r.json()),
     ]);
     data.buildings ??= [];
     let draft = null;

@@ -3,7 +3,7 @@ import json
 import pytest
 from pydantic import ValidationError
 
-from dongguk_guide import app as guide_app
+from dongguk_guide import classic_app as guide_app
 from dongguk_guide.campus3d import ShortcutData, build_campus_model, point_in_polygon
 
 SQUARE = [{"lat": 37.558, "lon": 127.000}, {"lat": 37.558, "lon": 127.001},

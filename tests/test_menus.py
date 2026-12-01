@@ -2,7 +2,7 @@ from datetime import date
 
 import pytest
 
-from dongguk_guide import app as guide_app
+from dongguk_guide import classic_app as guide_app
 from dongguk_guide import menus
 
 # 각 사이트의 표·게시판 구조만 본뜬 작은 예시입니다.
