@@ -1,4 +1,4 @@
-# 동국길잡이 개발 시작
+# 아코맵 개발 시작
 
 기본 화면(`/`)에서 통합 교내 길찾기를 사용할 수 있습니다. 기존 사진·영상
 길안내와 식단은 `/classic/`, 3D 편집기는 `/classic/campus/3d`에서 열 수 있습니다.
@@ -57,24 +57,30 @@ uv run pytest
 
 수집 결과는 `data/campus_map_snapshot.json`에 저장됩니다. 각 카드에는 학교 ID, 표시 번호, 분류, 좌표, 상세 안내, 사진 링크, 출처 URL이 있습니다. 층·운영시간 등은 학교가 기재한 카드 본문에서 확인할 수 있습니다. 목록 건수와 상세 응답의 ID가 일치하고 모든 카드를 읽은 뒤 파일을 교체합니다. 시설 검색용으로 검수한 항목은 `data/buildings.json`에서 관리합니다.
 
-## 시설 검색 실행
+## FastAPI 앱 실행
 
 ```powershell
-cd C:\gteam
-.\.venv\Scripts\python.exe -m uvicorn dongguk_guide.app:app --host 127.0.0.1 --port 8000
+.\run-local.ps1
 ```
 
-브라우저에서 http://127.0.0.1:8000 을 엽니다. 출력을 검색하면 검수한 시설 위치와 학교 캠퍼스맵 카드를 볼 수 있습니다. 건물 필터는 층별 자료를 정리한 명진관과 본관에 적용됩니다.
+브라우저에서 `http://127.0.0.1:8000`에 접속합니다. 서버를 종료하려면 실행한 PowerShell 창에서 Ctrl+C를 누릅니다. 다른 포트가 필요하면 `.\run-local.ps1 -Port 8001`처럼 실행합니다.
 
-### 채팅과 카카오맵
+스크립트는 `uv.lock`에 맞춰 가상환경을 준비합니다. 현재 브랜치에 FastAPI 소스가 없으면 로컬 `origin/main`의 코드를 `.local-run/`에 풀어서 실행합니다.
 
-채팅에서는 시설 이름과 등록된 검색 표현을 문장에서 찾아 위치를 안내합니다. 내장 지도는 Kakao Developers의 JavaScript 키 설정에서 `http://127.0.0.1:8000`을 JavaScript SDK 도메인에 추가하고, `C:\gteam\.env`에 `KAKAO_JAVASCRIPT_KEY`를 넣은 뒤 아래와 같이 실행합니다.
+시설 검색은 기본 설정으로 실행할 수 있습니다. 카카오 기능을 연결하려면 `.env.example`을 참고해 `.env`에 `KAKAO_JAVASCRIPT_KEY`와 `KAKAO_REST_API_KEY`를 설정합니다. 카카오 JavaScript SDK에는 실제 접속 주소와 포트를 등록합니다.
+
+## 정적 웹 앱 실행
 
 ```powershell
-.\.venv\Scripts\python.exe -m uvicorn dongguk_guide.app:app --host 127.0.0.1 --port 8000 --env-file .env
+python tools/build_web.py
+python -m http.server 8765 --bind 127.0.0.1 --directory web-dist
 ```
 
-학교 카드의 좌표는 시설 핀을, 검수한 층별 결과의 좌표는 건물 핀을 표시합니다.
+브라우저에서 `http://127.0.0.1:8765`에 접속하거나 빌드한 `web-dist/index.html`을 엽니다. 웹 소스는 `web/`에 있으며 시설·출처·보행 그래프는 `data/`의 검수 데이터를 사용합니다. 캠퍼스맵 스냅샷의 공식 좌표는 등록 건물의 지도 핀에 사용합니다. 데이터를 갱신한 뒤에는 빌드 명령을 다시 실행합니다.
+
+Sites 배포용 체크아웃의 정적 파일은 `python tools/build_web.py --output dongguk-giljabi/dist`로 생성합니다.
+
+Node.js에서 `node tests/web_contract.cjs`를 실행하면 빌드한 검색과 경로 계약을 확인할 수 있습니다.
 
 ## 다른 PC에서 실행
 

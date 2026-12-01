@@ -61,7 +61,7 @@ for _b in campus_intel["buildings"]:
 VALID_ROUTE_MODES = {"SHORTEST", "ACCESSIBLE", "BROAD_FIRST", "CAMPUS"}
 CAMPUS_MODE_TERMS = ("교내길", "교내보행", "교내통로", "정각교로", "구름다리로", "연결통로로")
 RESET_PHRASES = {"다시시작", "초기화", "처음부터", "리셋"}
-ROUTE_KEYWORDS = ("가는길", "길찾기", "어떻게가", "경로", "길알려", "가고싶", "가려고", "까지가", "가려면")
+ROUTE_KEYWORDS = ("가는길", "가는법", "길찾기", "어떻게가", "경로", "길알려", "가고싶", "가려고", "까지가", "가려면")
 INDOOR_ROUTE_TERMS = ("실내위주로", "비피해서", "비안맞고")
 NEAREST_KEYWORDS = ("가까운", "가장가까이", "제일가까운")
 MENU_KEYWORDS = ("학식", "식단", "오늘메뉴", "오늘밥", "상록원메뉴", "기숙사메뉴", "기숙사식당메뉴", "dflex메뉴", "디플렉스메뉴")
@@ -95,9 +95,10 @@ def _build_indexes():
         catalog_buildings[building["id"]] = building
         pin = snapshot_by_name.get(building["name"], {})
         for facility in building["facilities"]:
+            route_building_id = building.get("map_source_id") if building["id"].startswith("campus-") else building["id"]
             enriched = {
                 **facility,
-                "building_id": building["id"],
+                "building_id": route_building_id or building["id"],
                 "building_name": building["name"],
                 "sources": [sources[key] for key in facility["source_refs"]],
                 "latitude": pin.get("latitude"),
@@ -128,12 +129,24 @@ def _build_indexes():
         if card.get("category"):
             search_terms.add(card["category"])
 
+    represented_locations = {
+        (f["building_id"], normalize(f["name"]), normalize_floor(f["floor"]), f["area"] == "outdoor")
+        for f in facilities_by_id.values()
+    }
     for intel_b in campus_intel["buildings"]:
         if intel_b.get("catalog_id") in catalog_buildings:
             continue
         pt = intel_b.get("point") or {}
         for floor_index, floor in enumerate(intel_b.get("floors", [])):
             for item_index, item in enumerate(floor.get("items", [])):
+                search_terms.add(item)
+                search_terms.update(token for token in re.split(r"[\s()·/,]+", item) if len(token) >= 2)
+                location_key = (
+                    intel_b["id"], normalize(item), normalize_floor(floor.get("floor")), floor.get("area") == "outdoor",
+                )
+                if location_key in represented_locations:
+                    continue
+                represented_locations.add(location_key)
                 facility_id = f"intel-{intel_b['id']}-{floor_index}-{item_index}"
                 facilities_by_id[facility_id] = {
                     "id": facility_id, "name": item, "floor": floor.get("floor"),
@@ -145,10 +158,6 @@ def _build_indexes():
                     }],
                     "latitude": pt.get("latitude"), "longitude": pt.get("longitude"),
                 }
-                search_terms.add(item)
-                for token in re.split(r"[\s()·/,]+", item):
-                    if len(token) >= 2:
-                        search_terms.add(token)
 
     for location in building_route_data["facility_locations"]:
         pin = snapshot_by_id[location["building_id"]]
@@ -163,9 +172,10 @@ def _build_indexes():
     building_entries: list[tuple[int, int, str, dict[str, Any]]] = []
     for building in catalog["buildings"]:
         summary = {k: v for k, v in building.items() if k != "facilities"}
-        intel_aliases = (intel_by_id.get(building["id"]) or {}).get("aliases", [])
+        intel_aliases = (intel_by_id.get(building["id"]) or intel_by_id.get(building.get("map_source_id")) or {}).get("aliases", [])
         all_aliases = sorted(set(building["aliases"]) | set(intel_aliases))
-        summary_with_aliases = {**summary, "aliases": all_aliases}
+        lookup_id = building.get("map_source_id") if building["id"].startswith("campus-") else building["id"]
+        summary_with_aliases = {**summary, "id": lookup_id or building["id"], "aliases": all_aliases}
         for name in [building["name"], *all_aliases]:
             norm = normalize(name)
             if norm:
@@ -230,11 +240,14 @@ def _all_known_building_ids() -> set[str]:
 
 def _canonical_building_id(building_id: str) -> str:
     if building_id in CATALOG_BUILDINGS:
+        building = CATALOG_BUILDINGS[building_id]
+        if building_id.startswith("campus-") and building.get("map_source_id") in SNAPSHOT_BY_ID:
+            return building["map_source_id"]
         return building_id
     snap = SNAPSHOT_BY_ID.get(building_id)
     if snap:
         for b in catalog["buildings"]:
-            if b["name"] == snap["name"]:
+            if b["name"] == snap["name"] and not b["id"].startswith("campus-"):
                 return b["id"]
     return building_id
 
@@ -2358,11 +2371,12 @@ def _campus_route(
     sequence = " → ".join(_building_name(v) for v in result["vertices"])
     source = "검증된 캠퍼스 보행 경로"
     distance = result["distance_m"]
+    distance_label = f"{distance:g}m" if distance is not None else "거리 미측정"
     return {
         "status": "ok", "source": source, "building_ids": result["vertices"],
         "edge_ids": result["edge_ids"], "distance_m": distance, "paths": paths,
         "geometry": _route_geometry(paths), "guidance": guidance, "destination": destination,
-        "data_version": catalog["data_version"], "message": f"{sequence} · {source} {distance:g}m",
+        "data_version": catalog["data_version"], "message": f"{sequence} · {source} {distance_label}",
     }
 
 

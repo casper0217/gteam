@@ -1,5 +1,5 @@
 {
-  "data_version": "campus-20261130-01",
+  "data_version": "campus-20261130-02",
   "sources": [
     {
       "id": "map-01-floor",
@@ -83,6 +83,246 @@
       "checked_on": "2026-11-30",
       "rows": [
         "명진관 156호 · 문과‧이과대학 학사운영실"
+      ]
+    },
+    {
+      "id": "campus-b23-floor",
+      "building_id": "campus-b23",
+      "title": "서울캠퍼스 캠퍼스맵 · 만해관",
+      "section": "층별안내",
+      "url": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=23",
+      "field": "floor_info",
+      "checked_on": "2026-11-30",
+      "rows": [
+        "2층: 쿱스켓 편의점"
+      ]
+    },
+    {
+      "id": "campus-b24-floor",
+      "building_id": "campus-b24",
+      "title": "서울캠퍼스 캠퍼스맵 · 법학관",
+      "section": "층별안내",
+      "url": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=24",
+      "field": "floor_info",
+      "checked_on": "2026-11-30",
+      "rows": [
+        "· 1층: 프린터기, 법과대학 학사운영실, 불교대학 학사운영실, 법학관 보덕열람실, 도서자동반납시스템 기기",
+        "· 2층: 프린터기, 공용컴퓨터실, 쿱스캣(법학관점), 제2열람실",
+        "· 3층: 프린터기, 제3열람실"
+      ]
+    },
+    {
+      "id": "campus-b28-floor",
+      "building_id": "campus-b28",
+      "title": "서울캠퍼스 캠퍼스맵 · 혜화관",
+      "section": "층별안내",
+      "url": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=28",
+      "field": "floor_info",
+      "checked_on": "2026-11-30",
+      "rows": [
+        "· 1층: 혜화관 라운지, 프린터기, 남녀화장실, KB국민은행 및 국민은행 ATM 기기, 카페 ING",
+        "· 2층: 프린터기, 고순청 세미나실, 경찰사법대학·미래융합대학 학사운영실, 공용컴퓨터실, 남녀화장실",
+        "· 3층: 미래융합세미나실, 남녀화장실",
+        "· 4층: 쿱스켓(혜화관점)",
+        "· 5층: 한국어교육원 학사운영실, 다르마칼리지·열린전공학부 학사운영실, 열전라운지, 남녀화장실"
+      ]
+    },
+    {
+      "id": "campus-b31-floor",
+      "building_id": "campus-b31",
+      "title": "서울캠퍼스 캠퍼스맵 · 경영관",
+      "section": "층별안내",
+      "url": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=31",
+      "field": "floor_info",
+      "checked_on": "2026-11-30",
+      "rows": [
+        "· B1층: D-Flex, 식당(웰스토리), 베이커리카페(동국커피), 김밥판매점(리김밥), 편의점(이마트24)",
+        "· 1층: 비즈마루, 연구회실, 남녀화장실",
+        "· 야외: 그루터기 카페",
+        "· 2층: 로비, 경영대학 학사운영실, 남녀화장실",
+        "· 3층: 강의실, 프린터기, 남녀화장실",
+        "· 4층: 강의실, 공용컴퓨터실, 남녀화장실",
+        "· 5층: 강의실, 교수 연구실, 동현제 1,2 열람실, 남녀화장실",
+        "· 6층: 하늘마루(옥상정원)"
+      ]
+    },
+    {
+      "id": "campus-b32-floor",
+      "building_id": "campus-b32",
+      "title": "서울캠퍼스 캠퍼스맵 · 사회과학관",
+      "section": "층별안내",
+      "url": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=32",
+      "field": "floor_info",
+      "checked_on": "2026-11-30",
+      "rows": [
+        "· 2층: 능금사랑 열람실, I-SPACE, 프린터기, 유인복사실, 신한은행 365 자동화기기, 공용컴퓨터실, 남녀화장실",
+        "· 3층: 무인발급기, 사회과학대학 학사운영실, 남녀화장실"
+      ]
+    },
+    {
+      "id": "campus-b33-floor",
+      "building_id": "campus-b33",
+      "title": "서울캠퍼스 캠퍼스맵 · 문화관",
+      "section": "층별안내",
+      "url": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=33",
+      "field": "floor_info",
+      "checked_on": "2026-11-30",
+      "rows": [
+        "· B1층: 남녀화장실",
+        "· 1층: 쿱스켓 편의점(문화관점), 덕암세미나실, 프린터기, 무인발급기, 예술대학 학사운영실, 남녀화장실",
+        "· 2층: 공용컴퓨터실, 학명세미나실, 남녀화장실",
+        "· 4층: 초허당세미나실"
+      ]
+    },
+    {
+      "id": "campus-b34-floor",
+      "building_id": "campus-b34",
+      "title": "서울캠퍼스 캠퍼스맵 · 학술관",
+      "section": "층별안내",
+      "url": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=34",
+      "field": "floor_info",
+      "checked_on": "2026-11-30",
+      "rows": [
+        "· B1층: 남녀화장실",
+        "· 1층: 학술관 라운지, 프린터기, 남녀화장실"
+      ]
+    },
+    {
+      "id": "campus-b35-floor",
+      "building_id": "campus-b35",
+      "title": "서울캠퍼스 캠퍼스맵 · 다향관",
+      "section": "층별안내",
+      "url": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=35",
+      "field": "floor_info",
+      "checked_on": "2026-11-30",
+      "rows": [
+        "· 1층: 네오(NEO) 스페이스, 다향관 세미나실, 남녀화장실"
+      ]
+    },
+    {
+      "id": "campus-b29-floor",
+      "building_id": "campus-b29",
+      "title": "서울캠퍼스 캠퍼스맵 · 학림관",
+      "section": "층별안내",
+      "url": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=29",
+      "field": "floor_info",
+      "checked_on": "2026-11-30",
+      "rows": [
+        "· B1층: 쿱스켓 편의점(학림관점)",
+        "· 1층: 공휴라운지 샘, 프린터기, 무인발급기, 신한은행 365 자동화기기, 유인복사실, 사범대학 학사운영실, 남녀화장실",
+        "· 2층: 프린터기, 강의실, 남녀화장실"
+      ]
+    },
+    {
+      "id": "campus-b30-floor",
+      "building_id": "campus-b30",
+      "title": "서울캠퍼스 캠퍼스맵 · 학생회관",
+      "section": "층별안내",
+      "url": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=30",
+      "field": "floor_info",
+      "checked_on": "2026-11-30",
+      "rows": [
+        "· 1층: 단풍연, 수중탐험연구회, 동굴탐험연구회, 산악부",
+        "· 옥외: 길, RCY, The 라온하제, 젊은새이웃, ELF, 동그라미,",
+        "· 2층: 총학생회, 졸업준비위원회, 교지편집위원회, 총대의원회, 동아리연합회, FC TOTO , TUSKERS, 코티스트",
+        "· 3층: 손짓사랑회, UNSA, 맑스철학연구회, 프론티어, 무법, D.N.A, LOTUS, 멋쟁이사자처럼, 두둠칫, 동국서도회, 불교학생회, 한글학교 하람",
+        "· 4층: 푸름누리, 동국문학회, 만화얼, 그리고그림, OPUS, 디딤돌, AD-RUSH, L.A.E, 자연과학연구회(NSA), AJAX, MECS, DUSSA, KUSA, HOLA",
+        "· 5층: DUBS, 바람소리, 기우회, 페인터즈, 리치, 명궁, 카페인, 스키부, 선무부, 테니스부(DUTC), 검도부",
+        "· 6층: KCC한국상경학회, 현여울, 극예술연구회, 아리랑, 뭉게구름, Fearless Dawn, ODC",
+        "· 옥상: 백상응원단"
+      ]
+    },
+    {
+      "id": "campus-b41-floor",
+      "building_id": "campus-b41",
+      "title": "서울캠퍼스 캠퍼스맵 · 정보문화관Q",
+      "section": "층별안내",
+      "url": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=41",
+      "field": "floor_info",
+      "checked_on": "2026-11-30",
+      "rows": [
+        "2층: 공용컴퓨터실, 남녀화장실"
+      ]
+    },
+    {
+      "id": "campus-b40-floor",
+      "building_id": "campus-b40",
+      "title": "서울캠퍼스 캠퍼스맵 · 정보문화관P",
+      "section": "층별안내",
+      "url": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=40",
+      "field": "floor_info",
+      "checked_on": "2026-11-30",
+      "rows": [
+        "· 3층: 컴포즈커피, 프린터기, 유인복사실, 남녀화장실",
+        "· 4층: 첨단융합대학 학사운영실, 남녀화장실"
+      ]
+    },
+    {
+      "id": "campus-b26-floor",
+      "building_id": "campus-b26",
+      "title": "서울캠퍼스 캠퍼스맵 · 원흥관1",
+      "section": "층별안내",
+      "url": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=26",
+      "field": "floor_info",
+      "checked_on": "2026-11-30",
+      "rows": [
+        "3층: I-SPACE, 쿱스켓 편의점(원흥관점), 프린터기, 공용컴퓨터실, 샤워실, 남녀화장실"
+      ]
+    },
+    {
+      "id": "campus-b50-floor",
+      "building_id": "campus-b50",
+      "title": "서울캠퍼스 캠퍼스맵 · 남산학사(기숙사)",
+      "section": "층별안내",
+      "url": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=50",
+      "field": "floor_info",
+      "checked_on": "2026-11-30",
+      "rows": [
+        "1층: 오넛지, 한강로 부엌, 아임카츠, BHC, PAUL BASSET X 탐나는 식탁, CU 동국대 기숙사점, 신한은행 365 자동화기기, 체력단련실, 세탁실, 프린터기"
+      ]
+    },
+    {
+      "id": "campus-b51-floor",
+      "building_id": "campus-b51",
+      "title": "서울캠퍼스 캠퍼스맵 · 신공학관",
+      "section": "층별안내",
+      "url": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=51",
+      "field": "floor_info",
+      "checked_on": "2026-11-30",
+      "rows": [
+        "· 3층: 프린터기, 공용컴퓨터실, 남녀화장실",
+        "· 4층: 신공학관 강당, 남녀화장실",
+        "· 5층: 남자샤워실, 남녀화장실",
+        "· 7층: 여자샤워실, 남녀화장실",
+        "· 9층: 프린터기, 남녀화장실",
+        "· 10층: 교수연구실"
+      ]
+    },
+    {
+      "id": "campus-b25-floor",
+      "building_id": "campus-b25",
+      "title": "서울캠퍼스 캠퍼스맵 · 과학관",
+      "section": "층별안내",
+      "url": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=25",
+      "field": "floor_info",
+      "checked_on": "2026-11-30",
+      "rows": [
+        "· B1층: 교재실",
+        "· 1층: 프린터기, 남자 화장실",
+        "· 2층: 여자화장실"
+      ]
+    },
+    {
+      "id": "campus-b46-floor",
+      "building_id": "campus-b46",
+      "title": "서울캠퍼스 캠퍼스맵 · 중앙도서관",
+      "section": "층별안내",
+      "url": "https://www.dongguk.edu/ajax/campusMap/building/detail?campusmap_seq=46",
+      "field": "floor_info",
+      "checked_on": "2026-11-30",
+      "rows": [
+        "· B1층: 복사실",
+        "· 2층: 프린터기, 무인발급기, 마실라운지"
       ]
     }
   ]

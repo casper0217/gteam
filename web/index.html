@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff8f2"><meta name="description" content="동국대학교 서울캠퍼스 층별 시설 검색과 건물 길찾기">
+<title>동국길잡이 · 서울캠퍼스</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
+<link rel="stylesheet" href="style.css">
+<script src="data.js" defer></script><script src="walking.js" defer></script><script src="engine.js" defer></script><script src="app.js" defer></script>
+</head>
+<body>
+<header class="top"><div class="bar">
+<a class="brand" href="./"><span class="brand-icon" data-icon="compass"></span><span>동국길잡이<small>동국대학교 서울캠퍼스</small></span></a>
+<a class="official" href="https://www.dongguk.edu/campus/map/seoul" target="_blank" rel="noopener">공식 캠퍼스맵 <span data-icon="external"></span></a>
+</div></header>
+<main>
+<section class="intro">
+<p class="campus"><span></span> 동국대학교 서울캠퍼스</p>
+<h1>캠퍼스의 모든 시작,<br><em>동국길잡이</em></h1>
+<p>찾는 시설이나 가고 싶은 건물을 알려주세요.</p>
+<div class="intro-art" aria-hidden="true"><span></span><span></span><span></span><b data-icon="compass"></b></div>
+</section>
+<div class="workspace">
+<section class="panel tools" aria-label="캠퍼스 탐색">
+<nav class="tabs" aria-label="탐색 메뉴">
+<button data-mode="search" aria-pressed="true"><span data-icon="search"></span>시설 검색</button>
+<button data-mode="route" aria-pressed="false"><span data-icon="route"></span>길찾기</button>
+<button data-mode="buildings" aria-pressed="false"><span data-icon="building"></span>건물 목록</button>
+</nav>
+<div id="content"></div>
+</section>
+<section class="panel map-panel" aria-labelledby="map-title">
+<div class="map-head"><div class="map-title"><span class="tile" data-icon="map"></span><div><h2 id="map-title">캠퍼스 지도</h2><p>건물을 선택하면 층별 시설을 볼 수 있어요</p></div></div><span class="map-campus">서울캠퍼스</span></div>
+<div id="map" class="map" aria-label="캠퍼스 지도">
+<div class="map-viewport"><div id="map-layer" class="map-layer"></div></div>
+<div class="north" aria-hidden="true"><b>▲</b>N</div>
+<div class="zoom"><button data-action="zoom-in" aria-label="지도 확대">+</button><button data-action="zoom-out" aria-label="지도 축소">−</button><button data-action="zoom-reset" aria-label="지도 초기화" data-icon="target"></button></div>
+</div>
+<div class="map-foot"><span><i></i> 선택 건물</span><span><i></i> 검색 가능 건물</span><a href="https://www.dongguk.edu/campus/map/seoul" target="_blank" rel="noopener">지도 출처 <span data-icon="external"></span></a></div>
+</section>
+</div>
+<footer><span>동국길잡이</span><span>시설 정보 출처 · 동국대학교 서울캠퍼스맵</span></footer>
+</main>
+</body></html>

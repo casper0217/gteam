@@ -1,5 +1,5 @@
 {
-  "data_version": "campus-20261130-01",
+  "data_version": "campus-20261130-02",
   "buildings": [
     {
       "id": "myeongjin",
@@ -27,7 +27,8 @@
           "area": "unspecified",
           "aliases": [
             "출력",
-            "프린트"
+            "프린트",
+            "프린터"
           ],
           "services": [
             "인쇄"
@@ -136,7 +137,8 @@
             "map-01-amenity"
           ]
         }
-      ]
+      ],
+      "map_source_id": "B22"
     },
     {
       "id": "main",
@@ -254,7 +256,12 @@
           "name": "학생서비스센터",
           "floor": "3층",
           "area": "unspecified",
-          "aliases": [],
+          "aliases": [
+            "학생서비스",
+            "우산",
+            "충전",
+            "휴대전화 충전"
+          ],
           "services": [
             "우산 대여",
             "휴대폰 충전",
@@ -295,7 +302,10 @@
           "name": "무인발급기",
           "floor": "3층",
           "area": "unspecified",
-          "aliases": [],
+          "aliases": [
+            "발급기",
+            "증명서"
+          ],
           "services": [],
           "source_refs": [
             "map-02-floor",
@@ -325,7 +335,2895 @@
             "map-02-floor"
           ]
         }
+      ],
+      "map_source_id": "B1"
+    },
+    {
+      "id": "campus-b23",
+      "name": "만해관",
+      "map_no": 3,
+      "map_point": null,
+      "map_source_id": "B23",
+      "aliases": [],
+      "facilities": [
+        {
+          "id": "campus-b23-47ba92d52a7c",
+          "name": "쿱스켓 편의점",
+          "floor": "2층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b23-floor"
+          ]
+        }
       ]
+    },
+    {
+      "id": "campus-b24",
+      "name": "법학관",
+      "map_no": 4,
+      "map_point": null,
+      "map_source_id": "B24",
+      "aliases": [],
+      "facilities": [
+        {
+          "id": "campus-b24-ce8315e6cd16",
+          "name": "프린터기",
+          "floor": "1층",
+          "area": "unspecified",
+          "aliases": [
+            "프린터",
+            "프린트",
+            "출력",
+            "인쇄"
+          ],
+          "services": [],
+          "source_refs": [
+            "campus-b24-floor"
+          ]
+        },
+        {
+          "id": "campus-b24-5078248d1cdc",
+          "name": "법과대학 학사운영실",
+          "floor": "1층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b24-floor"
+          ]
+        },
+        {
+          "id": "campus-b24-85a9e80b4bb2",
+          "name": "불교대학 학사운영실",
+          "floor": "1층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b24-floor"
+          ]
+        },
+        {
+          "id": "campus-b24-a37514cedb63",
+          "name": "법학관 보덕열람실",
+          "floor": "1층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b24-floor"
+          ]
+        },
+        {
+          "id": "campus-b24-95c187aac9f6",
+          "name": "도서자동반납시스템 기기",
+          "floor": "1층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b24-floor"
+          ]
+        },
+        {
+          "id": "campus-b24-78716a9d555d",
+          "name": "프린터기",
+          "floor": "2층",
+          "area": "unspecified",
+          "aliases": [
+            "프린터",
+            "프린트",
+            "출력",
+            "인쇄"
+          ],
+          "services": [],
+          "source_refs": [
+            "campus-b24-floor"
+          ]
+        },
+        {
+          "id": "campus-b24-a1880ee90d83",
+          "name": "공용컴퓨터실",
+          "floor": "2층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b24-floor"
+          ]
+        },
+        {
+          "id": "campus-b24-3a409b355866",
+          "name": "쿱스캣(법학관점)",
+          "floor": "2층",
+          "area": "unspecified",
+          "aliases": [
+            "편의점"
+          ],
+          "services": [],
+          "source_refs": [
+            "campus-b24-floor"
+          ]
+        },
+        {
+          "id": "campus-b24-802216455bdc",
+          "name": "제2열람실",
+          "floor": "2층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b24-floor"
+          ]
+        },
+        {
+          "id": "campus-b24-b5caa60fc947",
+          "name": "프린터기",
+          "floor": "3층",
+          "area": "unspecified",
+          "aliases": [
+            "프린터",
+            "프린트",
+            "출력",
+            "인쇄"
+          ],
+          "services": [],
+          "source_refs": [
+            "campus-b24-floor"
+          ]
+        },
+        {
+          "id": "campus-b24-ac787a8a67cc",
+          "name": "제3열람실",
+          "floor": "3층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b24-floor"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "campus-b21",
+      "name": "정각원",
+      "map_no": 5,
+      "map_point": null,
+      "map_source_id": "B21",
+      "aliases": [],
+      "facilities": []
+    },
+    {
+      "id": "campus-b28",
+      "name": "혜화관",
+      "map_no": 6,
+      "map_point": null,
+      "map_source_id": "B28",
+      "aliases": [],
+      "facilities": [
+        {
+          "id": "campus-b28-92bb831f312a",
+          "name": "혜화관 라운지",
+          "floor": "1층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b28-floor"
+          ]
+        },
+        {
+          "id": "campus-b28-ce8315e6cd16",
+          "name": "프린터기",
+          "floor": "1층",
+          "area": "unspecified",
+          "aliases": [
+            "프린터",
+            "프린트",
+            "출력",
+            "인쇄"
+          ],
+          "services": [],
+          "source_refs": [
+            "campus-b28-floor"
+          ]
+        },
+        {
+          "id": "campus-b28-35a4d79c4ca5",
+          "name": "남자화장실",
+          "floor": "1층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b28-floor"
+          ]
+        },
+        {
+          "id": "campus-b28-ff7ec18a93b5",
+          "name": "여자화장실",
+          "floor": "1층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b28-floor"
+          ]
+        },
+        {
+          "id": "campus-b28-3f629f8f1cbb",
+          "name": "KB국민은행 및 국민은행 ATM 기기",
+          "floor": "1층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b28-floor"
+          ]
+        },
+        {
+          "id": "campus-b28-7ff8b453ec40",
+          "name": "카페 ING",
+          "floor": "1층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b28-floor"
+          ]
+        },
+        {
+          "id": "campus-b28-78716a9d555d",
+          "name": "프린터기",
+          "floor": "2층",
+          "area": "unspecified",
+          "aliases": [
+            "프린터",
+            "프린트",
+            "출력",
+            "인쇄"
+          ],
+          "services": [],
+          "source_refs": [
+            "campus-b28-floor"
+          ]
+        },
+        {
+          "id": "campus-b28-6b91aba228aa",
+          "name": "고순청 세미나실",
+          "floor": "2층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b28-floor"
+          ]
+        },
+        {
+          "id": "campus-b28-1cc1ac4eee30",
+          "name": "경찰사법대학·미래융합대학 학사운영실",
+          "floor": "2층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b28-floor"
+          ]
+        },
+        {
+          "id": "campus-b28-a1880ee90d83",
+          "name": "공용컴퓨터실",
+          "floor": "2층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b28-floor"
+          ]
+        },
+        {
+          "id": "campus-b28-befb45179db5",
+          "name": "남자화장실",
+          "floor": "2층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b28-floor"
+          ]
+        },
+        {
+          "id": "campus-b28-3c7bd1c12da3",
+          "name": "여자화장실",
+          "floor": "2층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b28-floor"
+          ]
+        },
+        {
+          "id": "campus-b28-67f018409708",
+          "name": "미래융합세미나실",
+          "floor": "3층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b28-floor"
+          ]
+        },
+        {
+          "id": "campus-b28-39663394ad9a",
+          "name": "남자화장실",
+          "floor": "3층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b28-floor"
+          ]
+        },
+        {
+          "id": "campus-b28-6a533db8fcc9",
+          "name": "여자화장실",
+          "floor": "3층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b28-floor"
+          ]
+        },
+        {
+          "id": "campus-b28-996dbb14ef1c",
+          "name": "쿱스켓(혜화관점)",
+          "floor": "4층",
+          "area": "unspecified",
+          "aliases": [
+            "편의점"
+          ],
+          "services": [],
+          "source_refs": [
+            "campus-b28-floor"
+          ]
+        },
+        {
+          "id": "campus-b28-2d7ae5ac6874",
+          "name": "한국어교육원 학사운영실",
+          "floor": "5층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b28-floor"
+          ]
+        },
+        {
+          "id": "campus-b28-a948b0740b7e",
+          "name": "다르마칼리지·열린전공학부 학사운영실",
+          "floor": "5층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b28-floor"
+          ]
+        },
+        {
+          "id": "campus-b28-5743ebc2d5d5",
+          "name": "열전라운지",
+          "floor": "5층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b28-floor"
+          ]
+        },
+        {
+          "id": "campus-b28-0ef1de801f0a",
+          "name": "남자화장실",
+          "floor": "5층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b28-floor"
+          ]
+        },
+        {
+          "id": "campus-b28-a8d83a4544c4",
+          "name": "여자화장실",
+          "floor": "5층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b28-floor"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "campus-b53",
+      "name": "혜화별관",
+      "map_no": 7,
+      "map_point": null,
+      "map_source_id": "B53",
+      "aliases": [],
+      "facilities": []
+    },
+    {
+      "id": "campus-b31",
+      "name": "경영관",
+      "map_no": 8,
+      "map_point": null,
+      "map_source_id": "B31",
+      "aliases": [
+        "경관"
+      ],
+      "facilities": [
+        {
+          "id": "campus-b31-a28dacfd4a4c",
+          "name": "D-Flex",
+          "floor": "B1층",
+          "area": "unspecified",
+          "aliases": [
+            "디플렉스"
+          ],
+          "services": [],
+          "source_refs": [
+            "campus-b31-floor"
+          ]
+        },
+        {
+          "id": "campus-b31-5c46aff1eda8",
+          "name": "식당(웰스토리)",
+          "floor": "B1층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b31-floor"
+          ]
+        },
+        {
+          "id": "campus-b31-471bb03256bc",
+          "name": "베이커리카페(동국커피)",
+          "floor": "B1층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b31-floor"
+          ]
+        },
+        {
+          "id": "campus-b31-93ec41bc9216",
+          "name": "김밥판매점(리김밥)",
+          "floor": "B1층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b31-floor"
+          ]
+        },
+        {
+          "id": "campus-b31-3c96485368bb",
+          "name": "편의점(이마트24)",
+          "floor": "B1층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b31-floor"
+          ]
+        },
+        {
+          "id": "campus-b31-42cb856a8404",
+          "name": "비즈마루",
+          "floor": "1층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b31-floor"
+          ]
+        },
+        {
+          "id": "campus-b31-ecd9ebe0db06",
+          "name": "연구회실",
+          "floor": "1층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b31-floor"
+          ]
+        },
+        {
+          "id": "campus-b31-35a4d79c4ca5",
+          "name": "남자화장실",
+          "floor": "1층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b31-floor"
+          ]
+        },
+        {
+          "id": "campus-b31-ff7ec18a93b5",
+          "name": "여자화장실",
+          "floor": "1층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b31-floor"
+          ]
+        },
+        {
+          "id": "campus-b31-71ad70d8cec3",
+          "name": "그루터기 카페",
+          "floor": null,
+          "area": "outdoor",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b31-floor"
+          ]
+        },
+        {
+          "id": "campus-b31-505f3b7f118a",
+          "name": "로비",
+          "floor": "2층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b31-floor"
+          ]
+        },
+        {
+          "id": "campus-b31-8d72f4968850",
+          "name": "경영대학 학사운영실",
+          "floor": "2층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b31-floor"
+          ]
+        },
+        {
+          "id": "campus-b31-befb45179db5",
+          "name": "남자화장실",
+          "floor": "2층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b31-floor"
+          ]
+        },
+        {
+          "id": "campus-b31-3c7bd1c12da3",
+          "name": "여자화장실",
+          "floor": "2층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b31-floor"
+          ]
+        },
+        {
+          "id": "campus-b31-46095b41d018",
+          "name": "강의실",
+          "floor": "3층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b31-floor"
+          ]
+        },
+        {
+          "id": "campus-b31-b5caa60fc947",
+          "name": "프린터기",
+          "floor": "3층",
+          "area": "unspecified",
+          "aliases": [
+            "프린터",
+            "프린트",
+            "출력",
+            "인쇄"
+          ],
+          "services": [],
+          "source_refs": [
+            "campus-b31-floor"
+          ]
+        },
+        {
+          "id": "campus-b31-39663394ad9a",
+          "name": "남자화장실",
+          "floor": "3층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b31-floor"
+          ]
+        },
+        {
+          "id": "campus-b31-6a533db8fcc9",
+          "name": "여자화장실",
+          "floor": "3층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b31-floor"
+          ]
+        },
+        {
+          "id": "campus-b31-0be7772fb032",
+          "name": "강의실",
+          "floor": "4층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b31-floor"
+          ]
+        },
+        {
+          "id": "campus-b31-f589d91083f1",
+          "name": "공용컴퓨터실",
+          "floor": "4층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b31-floor"
+          ]
+        },
+        {
+          "id": "campus-b31-62219e150bc2",
+          "name": "남자화장실",
+          "floor": "4층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b31-floor"
+          ]
+        },
+        {
+          "id": "campus-b31-1e7fb3935a92",
+          "name": "여자화장실",
+          "floor": "4층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b31-floor"
+          ]
+        },
+        {
+          "id": "campus-b31-bddf98640b37",
+          "name": "강의실",
+          "floor": "5층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b31-floor"
+          ]
+        },
+        {
+          "id": "campus-b31-1992db9b383d",
+          "name": "교수 연구실",
+          "floor": "5층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b31-floor"
+          ]
+        },
+        {
+          "id": "campus-b31-fd2c8f22b0c2",
+          "name": "동현제 1,2 열람실",
+          "floor": "5층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b31-floor"
+          ]
+        },
+        {
+          "id": "campus-b31-0ef1de801f0a",
+          "name": "남자화장실",
+          "floor": "5층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b31-floor"
+          ]
+        },
+        {
+          "id": "campus-b31-a8d83a4544c4",
+          "name": "여자화장실",
+          "floor": "5층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b31-floor"
+          ]
+        },
+        {
+          "id": "campus-b31-d52f1dc763a3",
+          "name": "하늘마루(옥상정원)",
+          "floor": "6층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b31-floor"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "campus-b32",
+      "name": "사회과학관",
+      "map_no": 9,
+      "map_point": null,
+      "map_source_id": "B32",
+      "aliases": [
+        "사과관"
+      ],
+      "facilities": [
+        {
+          "id": "campus-b32-41ca488d6da8",
+          "name": "능금사랑 열람실",
+          "floor": "2층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b32-floor"
+          ]
+        },
+        {
+          "id": "campus-b32-8be5bf88f9e5",
+          "name": "I-SPACE",
+          "floor": "2층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b32-floor"
+          ]
+        },
+        {
+          "id": "campus-b32-78716a9d555d",
+          "name": "프린터기",
+          "floor": "2층",
+          "area": "unspecified",
+          "aliases": [
+            "프린터",
+            "프린트",
+            "출력",
+            "인쇄"
+          ],
+          "services": [],
+          "source_refs": [
+            "campus-b32-floor"
+          ]
+        },
+        {
+          "id": "campus-b32-de1e9a3f97fb",
+          "name": "유인복사실",
+          "floor": "2층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b32-floor"
+          ]
+        },
+        {
+          "id": "campus-b32-f596473bab93",
+          "name": "신한은행 365 자동화기기",
+          "floor": "2층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b32-floor"
+          ]
+        },
+        {
+          "id": "campus-b32-a1880ee90d83",
+          "name": "공용컴퓨터실",
+          "floor": "2층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b32-floor"
+          ]
+        },
+        {
+          "id": "campus-b32-befb45179db5",
+          "name": "남자화장실",
+          "floor": "2층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b32-floor"
+          ]
+        },
+        {
+          "id": "campus-b32-3c7bd1c12da3",
+          "name": "여자화장실",
+          "floor": "2층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b32-floor"
+          ]
+        },
+        {
+          "id": "campus-b32-b6de15601249",
+          "name": "무인발급기",
+          "floor": "3층",
+          "area": "unspecified",
+          "aliases": [
+            "증명서",
+            "발급기"
+          ],
+          "services": [],
+          "source_refs": [
+            "campus-b32-floor"
+          ]
+        },
+        {
+          "id": "campus-b32-244a4a315599",
+          "name": "사회과학대학 학사운영실",
+          "floor": "3층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b32-floor"
+          ]
+        },
+        {
+          "id": "campus-b32-39663394ad9a",
+          "name": "남자화장실",
+          "floor": "3층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b32-floor"
+          ]
+        },
+        {
+          "id": "campus-b32-6a533db8fcc9",
+          "name": "여자화장실",
+          "floor": "3층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b32-floor"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "campus-b33",
+      "name": "문화관",
+      "map_no": 10,
+      "map_point": null,
+      "map_source_id": "B33",
+      "aliases": [],
+      "facilities": [
+        {
+          "id": "campus-b33-e660a27b9c05",
+          "name": "남자화장실",
+          "floor": "B1층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b33-floor"
+          ]
+        },
+        {
+          "id": "campus-b33-f0ebbd0c45b5",
+          "name": "여자화장실",
+          "floor": "B1층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b33-floor"
+          ]
+        },
+        {
+          "id": "campus-b33-2ebaa3f8814a",
+          "name": "쿱스켓 편의점(문화관점)",
+          "floor": "1층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b33-floor"
+          ]
+        },
+        {
+          "id": "campus-b33-7105ae24c63d",
+          "name": "덕암세미나실",
+          "floor": "1층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b33-floor"
+          ]
+        },
+        {
+          "id": "campus-b33-ce8315e6cd16",
+          "name": "프린터기",
+          "floor": "1층",
+          "area": "unspecified",
+          "aliases": [
+            "프린터",
+            "프린트",
+            "출력",
+            "인쇄"
+          ],
+          "services": [],
+          "source_refs": [
+            "campus-b33-floor"
+          ]
+        },
+        {
+          "id": "campus-b33-a8876d923ea0",
+          "name": "무인발급기",
+          "floor": "1층",
+          "area": "unspecified",
+          "aliases": [
+            "증명서",
+            "발급기"
+          ],
+          "services": [],
+          "source_refs": [
+            "campus-b33-floor"
+          ]
+        },
+        {
+          "id": "campus-b33-89c02d77181e",
+          "name": "예술대학 학사운영실",
+          "floor": "1층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b33-floor"
+          ]
+        },
+        {
+          "id": "campus-b33-35a4d79c4ca5",
+          "name": "남자화장실",
+          "floor": "1층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b33-floor"
+          ]
+        },
+        {
+          "id": "campus-b33-ff7ec18a93b5",
+          "name": "여자화장실",
+          "floor": "1층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b33-floor"
+          ]
+        },
+        {
+          "id": "campus-b33-a1880ee90d83",
+          "name": "공용컴퓨터실",
+          "floor": "2층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b33-floor"
+          ]
+        },
+        {
+          "id": "campus-b33-120682988241",
+          "name": "학명세미나실",
+          "floor": "2층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b33-floor"
+          ]
+        },
+        {
+          "id": "campus-b33-befb45179db5",
+          "name": "남자화장실",
+          "floor": "2층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b33-floor"
+          ]
+        },
+        {
+          "id": "campus-b33-3c7bd1c12da3",
+          "name": "여자화장실",
+          "floor": "2층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b33-floor"
+          ]
+        },
+        {
+          "id": "campus-b33-8fbea259de53",
+          "name": "초허당세미나실",
+          "floor": "4층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b33-floor"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "campus-b34",
+      "name": "학술관",
+      "map_no": 11,
+      "map_point": null,
+      "map_source_id": "B34",
+      "aliases": [],
+      "facilities": [
+        {
+          "id": "campus-b34-e660a27b9c05",
+          "name": "남자화장실",
+          "floor": "B1층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b34-floor"
+          ]
+        },
+        {
+          "id": "campus-b34-f0ebbd0c45b5",
+          "name": "여자화장실",
+          "floor": "B1층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b34-floor"
+          ]
+        },
+        {
+          "id": "campus-b34-63fe792ddcd5",
+          "name": "학술관 라운지",
+          "floor": "1층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b34-floor"
+          ]
+        },
+        {
+          "id": "campus-b34-ce8315e6cd16",
+          "name": "프린터기",
+          "floor": "1층",
+          "area": "unspecified",
+          "aliases": [
+            "프린터",
+            "프린트",
+            "출력",
+            "인쇄"
+          ],
+          "services": [],
+          "source_refs": [
+            "campus-b34-floor"
+          ]
+        },
+        {
+          "id": "campus-b34-35a4d79c4ca5",
+          "name": "남자화장실",
+          "floor": "1층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b34-floor"
+          ]
+        },
+        {
+          "id": "campus-b34-ff7ec18a93b5",
+          "name": "여자화장실",
+          "floor": "1층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b34-floor"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "campus-b37",
+      "name": "박물관",
+      "map_no": 12,
+      "map_point": null,
+      "map_source_id": "B37",
+      "aliases": [],
+      "facilities": []
+    },
+    {
+      "id": "campus-b35",
+      "name": "다향관",
+      "map_no": 13,
+      "map_point": null,
+      "map_source_id": "B35",
+      "aliases": [],
+      "facilities": [
+        {
+          "id": "campus-b35-7dffcef3dfdc",
+          "name": "네오(NEO) 스페이스",
+          "floor": "1층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b35-floor"
+          ]
+        },
+        {
+          "id": "campus-b35-142067fb1bd6",
+          "name": "다향관 세미나실",
+          "floor": "1층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b35-floor"
+          ]
+        },
+        {
+          "id": "campus-b35-35a4d79c4ca5",
+          "name": "남자화장실",
+          "floor": "1층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b35-floor"
+          ]
+        },
+        {
+          "id": "campus-b35-ff7ec18a93b5",
+          "name": "여자화장실",
+          "floor": "1층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b35-floor"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "campus-b36",
+      "name": "금강관",
+      "map_no": 14,
+      "map_point": null,
+      "map_source_id": "B36",
+      "aliases": [],
+      "facilities": []
+    },
+    {
+      "id": "campus-b49",
+      "name": "체육관",
+      "map_no": 15,
+      "map_point": null,
+      "map_source_id": "B49",
+      "aliases": [],
+      "facilities": []
+    },
+    {
+      "id": "campus-b29",
+      "name": "학림관",
+      "map_no": 16,
+      "map_point": null,
+      "map_source_id": "B29",
+      "aliases": [],
+      "facilities": [
+        {
+          "id": "campus-b29-0f9a1331c49d",
+          "name": "쿱스켓 편의점(학림관점)",
+          "floor": "B1층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b29-floor"
+          ]
+        },
+        {
+          "id": "campus-b29-80ccd10c4f93",
+          "name": "공휴라운지 샘",
+          "floor": "1층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b29-floor"
+          ]
+        },
+        {
+          "id": "campus-b29-ce8315e6cd16",
+          "name": "프린터기",
+          "floor": "1층",
+          "area": "unspecified",
+          "aliases": [
+            "프린터",
+            "프린트",
+            "출력",
+            "인쇄"
+          ],
+          "services": [],
+          "source_refs": [
+            "campus-b29-floor"
+          ]
+        },
+        {
+          "id": "campus-b29-a8876d923ea0",
+          "name": "무인발급기",
+          "floor": "1층",
+          "area": "unspecified",
+          "aliases": [
+            "증명서",
+            "발급기"
+          ],
+          "services": [],
+          "source_refs": [
+            "campus-b29-floor"
+          ]
+        },
+        {
+          "id": "campus-b29-371336f9a030",
+          "name": "신한은행 365 자동화기기",
+          "floor": "1층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b29-floor"
+          ]
+        },
+        {
+          "id": "campus-b29-4d3f4ec70cc2",
+          "name": "유인복사실",
+          "floor": "1층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b29-floor"
+          ]
+        },
+        {
+          "id": "campus-b29-e36bb4a19113",
+          "name": "사범대학 학사운영실",
+          "floor": "1층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b29-floor"
+          ]
+        },
+        {
+          "id": "campus-b29-35a4d79c4ca5",
+          "name": "남자화장실",
+          "floor": "1층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b29-floor"
+          ]
+        },
+        {
+          "id": "campus-b29-ff7ec18a93b5",
+          "name": "여자화장실",
+          "floor": "1층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b29-floor"
+          ]
+        },
+        {
+          "id": "campus-b29-78716a9d555d",
+          "name": "프린터기",
+          "floor": "2층",
+          "area": "unspecified",
+          "aliases": [
+            "프린터",
+            "프린트",
+            "출력",
+            "인쇄"
+          ],
+          "services": [],
+          "source_refs": [
+            "campus-b29-floor"
+          ]
+        },
+        {
+          "id": "campus-b29-6b3665cab3c5",
+          "name": "강의실",
+          "floor": "2층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b29-floor"
+          ]
+        },
+        {
+          "id": "campus-b29-befb45179db5",
+          "name": "남자화장실",
+          "floor": "2층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b29-floor"
+          ]
+        },
+        {
+          "id": "campus-b29-3c7bd1c12da3",
+          "name": "여자화장실",
+          "floor": "2층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b29-floor"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "campus-b38",
+      "name": "계산관A",
+      "map_no": 17,
+      "map_point": null,
+      "map_source_id": "B38",
+      "aliases": [],
+      "facilities": []
+    },
+    {
+      "id": "campus-b39",
+      "name": "계산관B",
+      "map_no": 18,
+      "map_point": null,
+      "map_source_id": "B39",
+      "aliases": [],
+      "facilities": []
+    },
+    {
+      "id": "campus-b30",
+      "name": "학생회관",
+      "map_no": 19,
+      "map_point": null,
+      "map_source_id": "B30",
+      "aliases": [],
+      "facilities": [
+        {
+          "id": "campus-b30-c49270120ead",
+          "name": "단풍연",
+          "floor": "1층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b30-floor"
+          ]
+        },
+        {
+          "id": "campus-b30-aacce6d4c266",
+          "name": "수중탐험연구회",
+          "floor": "1층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b30-floor"
+          ]
+        },
+        {
+          "id": "campus-b30-6fba7c64007f",
+          "name": "동굴탐험연구회",
+          "floor": "1층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b30-floor"
+          ]
+        },
+        {
+          "id": "campus-b30-8b2fa1a4b86c",
+          "name": "산악부",
+          "floor": "1층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b30-floor"
+          ]
+        },
+        {
+          "id": "campus-b30-f4e303c9d631",
+          "name": "길",
+          "floor": null,
+          "area": "outdoor",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b30-floor"
+          ]
+        },
+        {
+          "id": "campus-b30-b77f6bb0b896",
+          "name": "RCY",
+          "floor": null,
+          "area": "outdoor",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b30-floor"
+          ]
+        },
+        {
+          "id": "campus-b30-b005002ccbef",
+          "name": "The 라온하제",
+          "floor": null,
+          "area": "outdoor",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b30-floor"
+          ]
+        },
+        {
+          "id": "campus-b30-b76a188e07a4",
+          "name": "젊은새이웃",
+          "floor": null,
+          "area": "outdoor",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b30-floor"
+          ]
+        },
+        {
+          "id": "campus-b30-e4b20b8ab6c9",
+          "name": "ELF",
+          "floor": null,
+          "area": "outdoor",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b30-floor"
+          ]
+        },
+        {
+          "id": "campus-b30-f9921ac8e975",
+          "name": "동그라미",
+          "floor": null,
+          "area": "outdoor",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b30-floor"
+          ]
+        },
+        {
+          "id": "campus-b30-7ac942401d39",
+          "name": "총학생회",
+          "floor": "2층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b30-floor"
+          ]
+        },
+        {
+          "id": "campus-b30-15c659f3bafd",
+          "name": "졸업준비위원회",
+          "floor": "2층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b30-floor"
+          ]
+        },
+        {
+          "id": "campus-b30-d5d38911cff0",
+          "name": "교지편집위원회",
+          "floor": "2층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b30-floor"
+          ]
+        },
+        {
+          "id": "campus-b30-c4fd71f3c51c",
+          "name": "총대의원회",
+          "floor": "2층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b30-floor"
+          ]
+        },
+        {
+          "id": "campus-b30-e9aefb567193",
+          "name": "동아리연합회",
+          "floor": "2층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b30-floor"
+          ]
+        },
+        {
+          "id": "campus-b30-e1ef3355ea77",
+          "name": "FC TOTO",
+          "floor": "2층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b30-floor"
+          ]
+        },
+        {
+          "id": "campus-b30-ef8ac606a59b",
+          "name": "TUSKERS",
+          "floor": "2층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b30-floor"
+          ]
+        },
+        {
+          "id": "campus-b30-aff6e6b067d2",
+          "name": "코티스트",
+          "floor": "2층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b30-floor"
+          ]
+        },
+        {
+          "id": "campus-b30-161170083e09",
+          "name": "손짓사랑회",
+          "floor": "3층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b30-floor"
+          ]
+        },
+        {
+          "id": "campus-b30-c9b98f3e1ed6",
+          "name": "UNSA",
+          "floor": "3층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b30-floor"
+          ]
+        },
+        {
+          "id": "campus-b30-e2547f172291",
+          "name": "맑스철학연구회",
+          "floor": "3층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b30-floor"
+          ]
+        },
+        {
+          "id": "campus-b30-8b4af623a6b8",
+          "name": "프론티어",
+          "floor": "3층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b30-floor"
+          ]
+        },
+        {
+          "id": "campus-b30-b285d4733a1f",
+          "name": "무법",
+          "floor": "3층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b30-floor"
+          ]
+        },
+        {
+          "id": "campus-b30-0f1125406891",
+          "name": "D.N.A",
+          "floor": "3층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b30-floor"
+          ]
+        },
+        {
+          "id": "campus-b30-fd9863794f68",
+          "name": "LOTUS",
+          "floor": "3층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b30-floor"
+          ]
+        },
+        {
+          "id": "campus-b30-2265a40352dd",
+          "name": "멋쟁이사자처럼",
+          "floor": "3층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b30-floor"
+          ]
+        },
+        {
+          "id": "campus-b30-be1757e8ca29",
+          "name": "두둠칫",
+          "floor": "3층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b30-floor"
+          ]
+        },
+        {
+          "id": "campus-b30-fbd5a72f4c70",
+          "name": "동국서도회",
+          "floor": "3층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b30-floor"
+          ]
+        },
+        {
+          "id": "campus-b30-736c17b523e8",
+          "name": "불교학생회",
+          "floor": "3층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b30-floor"
+          ]
+        },
+        {
+          "id": "campus-b30-22a32acf72a4",
+          "name": "한글학교 하람",
+          "floor": "3층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b30-floor"
+          ]
+        },
+        {
+          "id": "campus-b30-1d9c0c9152c5",
+          "name": "푸름누리",
+          "floor": "4층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b30-floor"
+          ]
+        },
+        {
+          "id": "campus-b30-4514eab45397",
+          "name": "동국문학회",
+          "floor": "4층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b30-floor"
+          ]
+        },
+        {
+          "id": "campus-b30-6fe5c52bed5d",
+          "name": "만화얼",
+          "floor": "4층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b30-floor"
+          ]
+        },
+        {
+          "id": "campus-b30-ccc7bd9c460b",
+          "name": "그리고그림",
+          "floor": "4층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b30-floor"
+          ]
+        },
+        {
+          "id": "campus-b30-b8690fdab6ae",
+          "name": "OPUS",
+          "floor": "4층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b30-floor"
+          ]
+        },
+        {
+          "id": "campus-b30-e881fa8872c6",
+          "name": "디딤돌",
+          "floor": "4층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b30-floor"
+          ]
+        },
+        {
+          "id": "campus-b30-87e340130a11",
+          "name": "AD-RUSH",
+          "floor": "4층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b30-floor"
+          ]
+        },
+        {
+          "id": "campus-b30-c9e5d6ad8904",
+          "name": "L.A.E",
+          "floor": "4층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b30-floor"
+          ]
+        },
+        {
+          "id": "campus-b30-7039be6a0f19",
+          "name": "자연과학연구회(NSA)",
+          "floor": "4층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b30-floor"
+          ]
+        },
+        {
+          "id": "campus-b30-274c6a08f07e",
+          "name": "AJAX",
+          "floor": "4층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b30-floor"
+          ]
+        },
+        {
+          "id": "campus-b30-084dcfc7ac81",
+          "name": "MECS",
+          "floor": "4층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b30-floor"
+          ]
+        },
+        {
+          "id": "campus-b30-d89ebc176395",
+          "name": "DUSSA",
+          "floor": "4층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b30-floor"
+          ]
+        },
+        {
+          "id": "campus-b30-9a206f7f2b91",
+          "name": "KUSA",
+          "floor": "4층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b30-floor"
+          ]
+        },
+        {
+          "id": "campus-b30-4f76f1e06ce7",
+          "name": "HOLA",
+          "floor": "4층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b30-floor"
+          ]
+        },
+        {
+          "id": "campus-b30-c7b62679beb8",
+          "name": "DUBS",
+          "floor": "5층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b30-floor"
+          ]
+        },
+        {
+          "id": "campus-b30-b67ece44f583",
+          "name": "바람소리",
+          "floor": "5층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b30-floor"
+          ]
+        },
+        {
+          "id": "campus-b30-9f31fd5de61b",
+          "name": "기우회",
+          "floor": "5층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b30-floor"
+          ]
+        },
+        {
+          "id": "campus-b30-d145414e7e4e",
+          "name": "페인터즈",
+          "floor": "5층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b30-floor"
+          ]
+        },
+        {
+          "id": "campus-b30-6a86b3b53620",
+          "name": "리치",
+          "floor": "5층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b30-floor"
+          ]
+        },
+        {
+          "id": "campus-b30-bb01c0c001f1",
+          "name": "명궁",
+          "floor": "5층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b30-floor"
+          ]
+        },
+        {
+          "id": "campus-b30-1b165563f2b0",
+          "name": "카페인",
+          "floor": "5층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b30-floor"
+          ]
+        },
+        {
+          "id": "campus-b30-e0520fd7f234",
+          "name": "스키부",
+          "floor": "5층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b30-floor"
+          ]
+        },
+        {
+          "id": "campus-b30-205203687c14",
+          "name": "선무부",
+          "floor": "5층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b30-floor"
+          ]
+        },
+        {
+          "id": "campus-b30-cb857dfc465b",
+          "name": "테니스부(DUTC)",
+          "floor": "5층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b30-floor"
+          ]
+        },
+        {
+          "id": "campus-b30-2fb45fa9aeac",
+          "name": "검도부",
+          "floor": "5층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b30-floor"
+          ]
+        },
+        {
+          "id": "campus-b30-70d17437f98b",
+          "name": "KCC한국상경학회",
+          "floor": "6층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b30-floor"
+          ]
+        },
+        {
+          "id": "campus-b30-8e915d68a041",
+          "name": "현여울",
+          "floor": "6층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b30-floor"
+          ]
+        },
+        {
+          "id": "campus-b30-864a3647f8ac",
+          "name": "극예술연구회",
+          "floor": "6층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b30-floor"
+          ]
+        },
+        {
+          "id": "campus-b30-cf7e670b6ac0",
+          "name": "아리랑",
+          "floor": "6층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b30-floor"
+          ]
+        },
+        {
+          "id": "campus-b30-3b53a642351a",
+          "name": "뭉게구름",
+          "floor": "6층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b30-floor"
+          ]
+        },
+        {
+          "id": "campus-b30-b766a5a518bd",
+          "name": "Fearless Dawn",
+          "floor": "6층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b30-floor"
+          ]
+        },
+        {
+          "id": "campus-b30-741dd2fa9acf",
+          "name": "ODC",
+          "floor": "6층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b30-floor"
+          ]
+        },
+        {
+          "id": "campus-b30-7f1b5982771a",
+          "name": "백상응원단",
+          "floor": "옥상",
+          "area": "outdoor",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b30-floor"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "campus-b41",
+      "name": "정보문화관Q",
+      "map_no": 20,
+      "map_point": null,
+      "map_source_id": "B41",
+      "aliases": [
+        "정보문화관 Q동"
+      ],
+      "facilities": [
+        {
+          "id": "campus-b41-a1880ee90d83",
+          "name": "공용컴퓨터실",
+          "floor": "2층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b41-floor"
+          ]
+        },
+        {
+          "id": "campus-b41-befb45179db5",
+          "name": "남자화장실",
+          "floor": "2층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b41-floor"
+          ]
+        },
+        {
+          "id": "campus-b41-3c7bd1c12da3",
+          "name": "여자화장실",
+          "floor": "2층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b41-floor"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "campus-b40",
+      "name": "정보문화관P",
+      "map_no": 21,
+      "map_point": null,
+      "map_source_id": "B40",
+      "aliases": [
+        "정보문화관 P동"
+      ],
+      "facilities": [
+        {
+          "id": "campus-b40-827f8a84d36a",
+          "name": "컴포즈커피",
+          "floor": "3층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b40-floor"
+          ]
+        },
+        {
+          "id": "campus-b40-b5caa60fc947",
+          "name": "프린터기",
+          "floor": "3층",
+          "area": "unspecified",
+          "aliases": [
+            "프린터",
+            "프린트",
+            "출력",
+            "인쇄"
+          ],
+          "services": [],
+          "source_refs": [
+            "campus-b40-floor"
+          ]
+        },
+        {
+          "id": "campus-b40-5d5c9563d174",
+          "name": "유인복사실",
+          "floor": "3층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b40-floor"
+          ]
+        },
+        {
+          "id": "campus-b40-39663394ad9a",
+          "name": "남자화장실",
+          "floor": "3층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b40-floor"
+          ]
+        },
+        {
+          "id": "campus-b40-6a533db8fcc9",
+          "name": "여자화장실",
+          "floor": "3층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b40-floor"
+          ]
+        },
+        {
+          "id": "campus-b40-de791fc3da65",
+          "name": "첨단융합대학 학사운영실",
+          "floor": "4층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b40-floor"
+          ]
+        },
+        {
+          "id": "campus-b40-62219e150bc2",
+          "name": "남자화장실",
+          "floor": "4층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b40-floor"
+          ]
+        },
+        {
+          "id": "campus-b40-1e7fb3935a92",
+          "name": "여자화장실",
+          "floor": "4층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b40-floor"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "campus-b26",
+      "name": "원흥관1",
+      "map_no": 22,
+      "map_point": null,
+      "map_source_id": "B26",
+      "aliases": [
+        "원흥관 F동"
+      ],
+      "facilities": [
+        {
+          "id": "campus-b26-f69bb0d80a15",
+          "name": "I-SPACE",
+          "floor": "3층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b26-floor"
+          ]
+        },
+        {
+          "id": "campus-b26-92c77b490e6f",
+          "name": "쿱스켓 편의점(원흥관점)",
+          "floor": "3층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b26-floor"
+          ]
+        },
+        {
+          "id": "campus-b26-b5caa60fc947",
+          "name": "프린터기",
+          "floor": "3층",
+          "area": "unspecified",
+          "aliases": [
+            "프린터",
+            "프린트",
+            "출력",
+            "인쇄"
+          ],
+          "services": [],
+          "source_refs": [
+            "campus-b26-floor"
+          ]
+        },
+        {
+          "id": "campus-b26-767a539fc30e",
+          "name": "공용컴퓨터실",
+          "floor": "3층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b26-floor"
+          ]
+        },
+        {
+          "id": "campus-b26-f002b780ee44",
+          "name": "샤워실",
+          "floor": "3층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b26-floor"
+          ]
+        },
+        {
+          "id": "campus-b26-39663394ad9a",
+          "name": "남자화장실",
+          "floor": "3층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b26-floor"
+          ]
+        },
+        {
+          "id": "campus-b26-6a533db8fcc9",
+          "name": "여자화장실",
+          "floor": "3층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b26-floor"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "campus-b27",
+      "name": "원흥관2",
+      "map_no": 23,
+      "map_point": null,
+      "map_source_id": "B27",
+      "aliases": [],
+      "facilities": []
+    },
+    {
+      "id": "campus-b54",
+      "name": "원흥별관",
+      "map_no": 24,
+      "map_point": null,
+      "map_source_id": "B54",
+      "aliases": [],
+      "facilities": []
+    },
+    {
+      "id": "campus-b50",
+      "name": "남산학사(기숙사)",
+      "map_no": 25,
+      "map_point": null,
+      "map_source_id": "B50",
+      "aliases": [
+        "남산학사",
+        "기숙사"
+      ],
+      "facilities": [
+        {
+          "id": "campus-b50-0bf12e08539e",
+          "name": "오넛지",
+          "floor": "1층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b50-floor"
+          ]
+        },
+        {
+          "id": "campus-b50-9b6d2972a8af",
+          "name": "한강로 부엌",
+          "floor": "1층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b50-floor"
+          ]
+        },
+        {
+          "id": "campus-b50-5bb699287839",
+          "name": "아임카츠",
+          "floor": "1층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b50-floor"
+          ]
+        },
+        {
+          "id": "campus-b50-9fd76b02e21b",
+          "name": "BHC",
+          "floor": "1층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b50-floor"
+          ]
+        },
+        {
+          "id": "campus-b50-551a30265ae1",
+          "name": "PAUL BASSET X 탐나는 식탁",
+          "floor": "1층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b50-floor"
+          ]
+        },
+        {
+          "id": "campus-b50-db4ea64c7db1",
+          "name": "CU 동국대 기숙사점",
+          "floor": "1층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b50-floor"
+          ]
+        },
+        {
+          "id": "campus-b50-371336f9a030",
+          "name": "신한은행 365 자동화기기",
+          "floor": "1층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b50-floor"
+          ]
+        },
+        {
+          "id": "campus-b50-3243c7ab0877",
+          "name": "체력단련실",
+          "floor": "1층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b50-floor"
+          ]
+        },
+        {
+          "id": "campus-b50-26207605ffbc",
+          "name": "세탁실",
+          "floor": "1층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b50-floor"
+          ]
+        },
+        {
+          "id": "campus-b50-ce8315e6cd16",
+          "name": "프린터기",
+          "floor": "1층",
+          "area": "unspecified",
+          "aliases": [
+            "프린터",
+            "프린트",
+            "출력",
+            "인쇄"
+          ],
+          "services": [],
+          "source_refs": [
+            "campus-b50-floor"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "campus-b51",
+      "name": "신공학관",
+      "map_no": 26,
+      "map_point": null,
+      "map_source_id": "B51",
+      "aliases": [],
+      "facilities": [
+        {
+          "id": "campus-b51-b5caa60fc947",
+          "name": "프린터기",
+          "floor": "3층",
+          "area": "unspecified",
+          "aliases": [
+            "프린터",
+            "프린트",
+            "출력",
+            "인쇄"
+          ],
+          "services": [],
+          "source_refs": [
+            "campus-b51-floor"
+          ]
+        },
+        {
+          "id": "campus-b51-767a539fc30e",
+          "name": "공용컴퓨터실",
+          "floor": "3층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b51-floor"
+          ]
+        },
+        {
+          "id": "campus-b51-39663394ad9a",
+          "name": "남자화장실",
+          "floor": "3층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b51-floor"
+          ]
+        },
+        {
+          "id": "campus-b51-6a533db8fcc9",
+          "name": "여자화장실",
+          "floor": "3층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b51-floor"
+          ]
+        },
+        {
+          "id": "campus-b51-a275f14a1f15",
+          "name": "신공학관 강당",
+          "floor": "4층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b51-floor"
+          ]
+        },
+        {
+          "id": "campus-b51-62219e150bc2",
+          "name": "남자화장실",
+          "floor": "4층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b51-floor"
+          ]
+        },
+        {
+          "id": "campus-b51-1e7fb3935a92",
+          "name": "여자화장실",
+          "floor": "4층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b51-floor"
+          ]
+        },
+        {
+          "id": "campus-b51-3ddfb197437d",
+          "name": "남자샤워실",
+          "floor": "5층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b51-floor"
+          ]
+        },
+        {
+          "id": "campus-b51-0ef1de801f0a",
+          "name": "남자화장실",
+          "floor": "5층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b51-floor"
+          ]
+        },
+        {
+          "id": "campus-b51-a8d83a4544c4",
+          "name": "여자화장실",
+          "floor": "5층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b51-floor"
+          ]
+        },
+        {
+          "id": "campus-b51-776bbcaf69bf",
+          "name": "여자샤워실",
+          "floor": "7층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b51-floor"
+          ]
+        },
+        {
+          "id": "campus-b51-83a47e9bbd09",
+          "name": "남자화장실",
+          "floor": "7층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b51-floor"
+          ]
+        },
+        {
+          "id": "campus-b51-261c4f829cec",
+          "name": "여자화장실",
+          "floor": "7층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b51-floor"
+          ]
+        },
+        {
+          "id": "campus-b51-004bdc9b879d",
+          "name": "프린터기",
+          "floor": "9층",
+          "area": "unspecified",
+          "aliases": [
+            "프린터",
+            "프린트",
+            "출력",
+            "인쇄"
+          ],
+          "services": [],
+          "source_refs": [
+            "campus-b51-floor"
+          ]
+        },
+        {
+          "id": "campus-b51-02b434e9fa70",
+          "name": "남자화장실",
+          "floor": "9층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b51-floor"
+          ]
+        },
+        {
+          "id": "campus-b51-93aa4d56c64c",
+          "name": "여자화장실",
+          "floor": "9층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b51-floor"
+          ]
+        },
+        {
+          "id": "campus-b51-50c4b0a0087f",
+          "name": "교수연구실",
+          "floor": "10층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b51-floor"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "campus-b25",
+      "name": "과학관",
+      "map_no": 27,
+      "map_point": null,
+      "map_source_id": "B25",
+      "aliases": [],
+      "facilities": [
+        {
+          "id": "campus-b25-ef910f6ac32f",
+          "name": "교재실",
+          "floor": "B1층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b25-floor"
+          ]
+        },
+        {
+          "id": "campus-b25-ce8315e6cd16",
+          "name": "프린터기",
+          "floor": "1층",
+          "area": "unspecified",
+          "aliases": [
+            "프린터",
+            "프린트",
+            "출력",
+            "인쇄"
+          ],
+          "services": [],
+          "source_refs": [
+            "campus-b25-floor"
+          ]
+        },
+        {
+          "id": "campus-b25-35a4d79c4ca5",
+          "name": "남자화장실",
+          "floor": "1층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b25-floor"
+          ]
+        },
+        {
+          "id": "campus-b25-3c7bd1c12da3",
+          "name": "여자화장실",
+          "floor": "2층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b25-floor"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "campus-b46",
+      "name": "중앙도서관",
+      "map_no": 28,
+      "map_point": null,
+      "map_source_id": "B46",
+      "aliases": [
+        "중도"
+      ],
+      "facilities": [
+        {
+          "id": "campus-b46-91199d1544a7",
+          "name": "복사실",
+          "floor": "B1층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b46-floor"
+          ]
+        },
+        {
+          "id": "campus-b46-78716a9d555d",
+          "name": "프린터기",
+          "floor": "2층",
+          "area": "unspecified",
+          "aliases": [
+            "프린터",
+            "프린트",
+            "출력",
+            "인쇄"
+          ],
+          "services": [],
+          "source_refs": [
+            "campus-b46-floor"
+          ]
+        },
+        {
+          "id": "campus-b46-c624d30a789c",
+          "name": "무인발급기",
+          "floor": "2층",
+          "area": "unspecified",
+          "aliases": [
+            "증명서",
+            "발급기"
+          ],
+          "services": [],
+          "source_refs": [
+            "campus-b46-floor"
+          ]
+        },
+        {
+          "id": "campus-b46-cf3f5ae4ca64",
+          "name": "마실라운지",
+          "floor": "2층",
+          "area": "unspecified",
+          "aliases": [],
+          "services": [],
+          "source_refs": [
+            "campus-b46-floor"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "campus-b42",
+      "name": "상록원",
+      "map_no": 29,
+      "map_point": null,
+      "map_source_id": "B42",
+      "aliases": [],
+      "facilities": []
+    },
+    {
+      "id": "campus-b43",
+      "name": "반야관",
+      "map_no": 30,
+      "map_point": null,
+      "map_source_id": "B43",
+      "aliases": [],
+      "facilities": []
+    },
+    {
+      "id": "campus-b101",
+      "name": "명심관",
+      "map_no": 31,
+      "map_point": null,
+      "map_source_id": "B101",
+      "aliases": [],
+      "facilities": []
     }
   ]
 }

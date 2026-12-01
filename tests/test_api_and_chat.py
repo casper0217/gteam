@@ -118,7 +118,7 @@ def test_route_search_post_contract_and_errors(monkeypatch):
 
 def test_buildings_endpoint_omits_facilities():
     items = buildings()
-    assert {b["id"] for b in items} == {"myeongjin", "main"}
+    assert {"myeongjin", "main", "campus-b31"} <= {b["id"] for b in items}
     assert all("facilities" not in b for b in items)
 
 @pytest.mark.parametrize("query, floor", [

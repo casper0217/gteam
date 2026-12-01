@@ -3,12 +3,13 @@
 from __future__ import annotations
 
 from collections.abc import Iterator, Mapping
+from math import isfinite
 from typing import Any
 
 import networkx as nx
 
 
-Arc = tuple[str, str, str, str, float, str | None, str | None]
+Arc = tuple[str, str, str, str, float | None, str | None, str | None]
 
 
 def _oriented_arcs(graph: Mapping[str, Any]) -> Iterator[Arc]:
@@ -23,12 +24,13 @@ def _oriented_arcs(graph: Mapping[str, Any]) -> Iterator[Arc]:
             continue
         if start == end and (not from_floor or not to_floor or from_floor == to_floor):
             continue
-        if not isinstance(distance, (int, float)) or distance < 0:
+        if distance is not None and (type(distance) not in (int, float) or not isfinite(distance) or distance < 0):
             continue
         edge_id = edge["id"]
-        yield edge_id, "forward", start, end, float(distance), from_floor, to_floor
+        weight = float(distance) if distance is not None else None
+        yield edge_id, "forward", start, end, weight, from_floor, to_floor
         if edge.get("bidirectional") is True:
-            yield edge_id, "reverse", end, start, float(distance), to_floor, from_floor
+            yield edge_id, "reverse", end, start, weight, to_floor, from_floor
 
 
 def find_shortest_route(
@@ -37,8 +39,8 @@ def find_shortest_route(
 ) -> dict[str, Any] | None:
     """승인된 연속 전환으로만 구성된 최단 경로를 반환합니다.
 
-    거리가 미측정된 엣지는 최단거리 비교에 포함하지 않습니다. 단일 엣지는
-    양방향 속성에 따라 이동할 수 있지만, 두 엣지 이상을 잇는 회전은
+    측정된 경로를 우선 비교합니다. 측정된 경로가 없으면 검증된 연결 순서와
+    null 거리를 반환합니다. 두 엣지 이상을 잇는 회전은
     `verified_transitions`의 방향까지 일치해야 합니다.
     """
     vertices = set(graph.get("vertices", []))
@@ -92,13 +94,21 @@ def find_shortest_route(
             out_state = (out_id, out_direction, outgoing[2], outgoing[3])
             route_graph.add_edge(in_state, out_state, weight=out_distance)
 
+    measured_routes = nx.subgraph_view(
+        route_graph,
+        filter_edge=lambda start, end: route_graph[start][end]["weight"] is not None,
+    )
     try:
-        states = nx.dijkstra_path(route_graph, source, target, weight="weight")
-    except (nx.NetworkXNoPath, nx.NodeNotFound):
-        return None
+        states = nx.dijkstra_path(measured_routes, source, target, weight="weight")
+        distance_m = nx.path_weight(measured_routes, states, weight="weight")
+    except nx.NetworkXNoPath:
+        try:
+            states = nx.shortest_path(route_graph, source, target)
+        except nx.NetworkXNoPath:
+            return None
+        distance_m = None
 
     path_arcs = [route_graph.nodes[state]["arc"] for state in states[1:-1]]
-    distance_m = nx.path_weight(route_graph, states, weight="weight")
     return {
         "status": "ok",
         "vertices": [start, *(arc[3] for arc in path_arcs)],
