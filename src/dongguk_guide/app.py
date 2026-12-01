@@ -11,7 +11,7 @@ from urllib.parse import urlsplit
 from uuid import UUID
 
 from fastapi import FastAPI, HTTPException, Query
-from fastapi.responses import HTMLResponse
+from fastapi.responses import FileResponse, HTMLResponse
 from pydantic import BaseModel, Field
 
 from . import menus, route_advisor, shortcuts
@@ -500,6 +500,11 @@ def search(
 @app.get("/", response_class=HTMLResponse)
 def home():
     return Path(__file__).with_name("search.html").read_text(encoding="utf-8")
+
+
+@app.get("/assets/route-mascot.png")
+def route_mascot_image():
+    return FileResponse(Path(__file__).with_name("route-mascot.png"), media_type="image/png")
 
 
 @app.get("/campus/pins")
@@ -1836,7 +1841,12 @@ def _ask_local(question: Question):
     indoor_requested = bool((start or state.current_building_id) and target and any(
         word in target_text for word in INDOOR_ROUTE_TERMS
     ))
-    is_route = any(word in phrase for word in ROUTE_KEYWORDS) or bool(start and target_is_building) or indoor_requested
+    explicit_info_only = any(word in phrase for word in ("몇층", "메뉴", "영업", "운영시간", "전화번호"))
+    is_route = (
+        any(word in phrase for word in ROUTE_KEYWORDS)
+        or bool(start and target and not explicit_info_only)
+        or indoor_requested
+    )
     is_nearest = any(word in phrase for word in NEAREST_KEYWORDS)
     stair_free_asked = any(term in phrase for term in ("계단없이", "계단피", "무계단", "휠체어"))
     mode = "SHORTEST"
@@ -2570,6 +2580,12 @@ def _shortcut_to_unified_route(start_pin: dict[str, Any], end_pin: dict[str, Any
         return None
     if not sc or not sc.get("steps"):
         return None
+    if any(
+        "학술문화관 3층과 사회과학관 2층" in (step.get("text") or "")
+        or "문화관 3층" in (step.get("from") or "") and "사회과학관 2층" in (step.get("to") or "")
+        for step in sc["steps"]
+    ):
+        return None
 
     kind_map = {
         "outdoor": "walk",
@@ -2641,6 +2657,223 @@ def _shortcut_to_unified_route(start_pin: dict[str, Any], end_pin: dict[str, Any
 
 
 ROUTE_SELECTIONS_DB_PATH = DATA / "route_selections.sqlite3"
+DEMO_STAGE = "normal"
+DEMO_STAGE_META: dict[str, dict[str, Any]] = {
+    "normal": {
+        "stage": "normal",
+        "label": "일반 모드",
+        "description": "실제 저장된 사용자 보행로와 실시간 선택 횟수를 사용합니다.",
+    },
+    "initial": {
+        "stage": "initial",
+        "label": "1단계 · 서비스 초반",
+        "description": "사용자 제보 보행로 0건 · 초기 공개 지도(OSM) 기본 경로만 제공합니다.",
+    },
+    "growing": {
+        "stage": "growing",
+        "label": "2단계 · 사용자 증가",
+        "description": "학생들의 보행로 제보와 경로 선택 데이터가 쌓이기 시작한 상태입니다.",
+    },
+    "optimized": {
+        "stage": "optimized",
+        "label": "3단계 · 최적화 완료",
+        "description": "직접 그린 교내 지름길·1층 보행로 전체 반영 + 다수 선택 경로 인기 추천 1위",
+    },
+}
+
+
+class DemoStageRequest(BaseModel):
+    stage: str = Field(pattern="^(normal|initial|growing|optimized)$")
+
+
+def _load_all_user_paths() -> list[dict[str, Any]]:
+    json_path = DATA / "campus_user_paths.json"
+    merged: dict[str, dict[str, Any]] = {}
+    if json_path.exists():
+        for rec in json.loads(json_path.read_text(encoding="utf-8")).get("records", []):
+            merged[rec["id"]] = rec
+    for rec in list_survey_points():
+        merged[rec["id"]] = rec
+    return list(merged.values())
+
+
+def _apply_demo_stage(stage: str) -> dict[str, Any]:
+    global DEMO_STAGE, unified_graph
+    DEMO_STAGE = stage
+    all_paths = _load_all_user_paths()
+    if stage == "initial":
+        selected_paths: list[dict[str, Any]] = []
+    elif stage == "growing":
+        selected_paths = all_paths[: max(1, len(all_paths) // 2)]
+    else:
+        selected_paths = all_paths
+
+    if osm_data:
+        unified_graph = UnifiedCampusGraph(
+            snapshot, osm_data, indoor_access_data, access_survey, pedestrian_bridges_data,
+            user_survey_points=selected_paths or None,
+        )
+    return {
+        **DEMO_STAGE_META[stage],
+        "user_paths_count": len(selected_paths),
+        "total_user_paths": len(all_paths),
+    }
+
+
+@app.get("/demo/stage")
+def get_demo_stage():
+    all_paths = _load_all_user_paths()
+    count = (
+        0 if DEMO_STAGE == "initial"
+        else max(1, len(all_paths) // 2) if DEMO_STAGE == "growing"
+        else len(all_paths)
+    )
+    return {
+        **DEMO_STAGE_META.get(DEMO_STAGE, DEMO_STAGE_META["normal"]),
+        "user_paths_count": count,
+        "total_user_paths": len(all_paths),
+    }
+
+
+@app.post("/demo/stage")
+def set_demo_stage(req: DemoStageRequest):
+    return _apply_demo_stage(req.stage)
+
+
+SIMULATION_PAIRS = [
+    ("학술관", "1층", "사회과학관"),
+    ("학술관", "1층", "경영관"),
+    ("학술관", "2층", "혜화관"),
+    ("혜화관", "1층", "만해관"),
+    ("명진관", "1층", "신공학관"),
+    ("명진관", "1층", "중앙도서관"),
+    ("경영관", "1층", "상록원"),
+]
+_baseline_unified_graph: UnifiedCampusGraph | None = None
+
+
+def _get_baseline_graph() -> UnifiedCampusGraph | None:
+    global _baseline_unified_graph
+    if _baseline_unified_graph is None and osm_data:
+        _baseline_unified_graph = UnifiedCampusGraph(
+            snapshot, osm_data, indoor_access_data, access_survey, pedestrian_bridges_data,
+            user_survey_points=None,
+        )
+    return _baseline_unified_graph
+
+
+def _extract_polyline(route: dict[str, Any]) -> list[list[float]]:
+    coords: list[list[float]] = []
+    for seg in route.get("segments", []):
+        for pt in seg.get("coordinates", []):
+            if not coords or coords[-1] != pt:
+                coords.append(pt)
+    return coords
+
+
+@app.get("/simulation/campus-routes")
+def simulation_campus_routes(start: str | None = None, end: str | None = None, start_floor: str | None = None):
+    if not unified_graph:
+        raise HTTPException(status_code=503, detail="보행망 데이터가 로드되지 않았습니다.")
+    baseline = _get_baseline_graph() or unified_graph
+    full_graph = unified_graph
+
+    if start and end:
+        s_pin = SNAPSHOT_BY_ID.get(start) or SNAPSHOT_BY_NAME.get(_building_name(start))
+        e_pin = SNAPSHOT_BY_ID.get(end) or SNAPSHOT_BY_NAME.get(_building_name(end))
+        pair_specs = (
+            [(s_pin["name"], start_floor or "1층", e_pin["name"])]
+            if s_pin and e_pin and s_pin["id"] != e_pin["id"]
+            else SIMULATION_PAIRS
+        )
+    else:
+        pair_specs = SIMULATION_PAIRS
+
+    items: list[dict[str, Any]] = []
+    for s_name, fl, e_name in pair_specs:
+        sid = full_graph.name_to_id.get(s_name)
+        eid = full_graph.name_to_id.get(e_name)
+        if not sid or not eid:
+            continue
+        init_routes = baseline.find_routes(sid, eid, start_floor=fl, include_documented_indoor=True, max_routes=4)
+        opt_routes = full_graph.find_routes(sid, eid, start_floor=fl, include_documented_indoor=True, max_routes=4)
+        if not opt_routes:
+            continue
+        optimal = opt_routes[0]
+        opt_poly = _extract_polyline(optimal)
+        if len(opt_poly) < 2:
+            continue
+
+        # 초기/비최적 후보 경로들 (초기 그래프 우회 경로 + 현재 대안 경로 중 최적과 다른 것)
+        initial_polys: list[list[list[float]]] = []
+        seen_keys = {optimal.get("route_key")}
+        initial_dist = optimal["distance_m"]
+        initial_min = optimal["walk_minutes"]
+        for cand in [*init_routes, *opt_routes[1:]]:
+            key = cand.get("route_key")
+            if key in seen_keys:
+                continue
+            poly = _extract_polyline(cand)
+            if len(poly) >= 2:
+                seen_keys.add(key)
+                initial_polys.append(poly)
+                if cand["distance_m"] > initial_dist:
+                    initial_dist = cand["distance_m"]
+                    initial_min = cand["walk_minutes"]
+
+        items.append({
+            "id": f"{sid}-{eid}",
+            "title": f"{s_name} {fl} → {e_name}",
+            "start_name": s_name,
+            "end_name": e_name,
+            "start_coord": list(full_graph.buildings[sid]["point"]),
+            "end_coord": list(full_graph.buildings[eid]["point"]),
+            "initial_paths": initial_polys,
+            "optimal_path": opt_poly,
+            "initial_distance_m": initial_dist,
+            "optimal_distance_m": optimal["distance_m"],
+            "initial_minutes": initial_min,
+            "optimal_minutes": optimal["walk_minutes"],
+        })
+
+    avg_init = round(sum(i["initial_distance_m"] for i in items) / len(items)) if items else 0
+    avg_opt = round(sum(i["optimal_distance_m"] for i in items) / len(items)) if items else 0
+    return {
+        "pairs": items,
+        "summary": {
+            "pair_count": len(items),
+            "avg_initial_distance_m": avg_init,
+            "avg_optimal_distance_m": avg_opt,
+            "saved_percent": round((1 - avg_opt / avg_init) * 100) if avg_init else 0,
+        },
+    }
+
+
+@app.get("/demo/user-paths")
+def get_demo_user_paths():
+    all_paths = _load_all_user_paths()
+    if DEMO_STAGE == "initial":
+        active: list[dict[str, Any]] = []
+    elif DEMO_STAGE == "growing":
+        active = all_paths[: max(1, len(all_paths) // 2)]
+    else:
+        active = all_paths
+    latest_id = all_paths[-1]["id"] if all_paths else None
+    return {
+        "stage": DEMO_STAGE,
+        "count": len(active),
+        "total": len(all_paths),
+        "paths": [
+            {
+                "id": rec["id"],
+                "memo": rec.get("memo") or "사용자 제보 보행로",
+                "path": rec.get("path") or [],
+                "is_latest": rec["id"] == latest_id,
+            }
+            for rec in active
+            if rec.get("path") and len(rec["path"]) >= 2
+        ],
+    }
 
 
 def route_selections_db() -> sqlite3.Connection:
@@ -2694,11 +2927,19 @@ def _record_route_selection(start_id: str, end_id: str, route_key: str) -> int:
 def _rank_unified_routes(
     start_id: str, end_id: str, routes: list[dict[str, Any]],
 ) -> list[dict[str, Any]]:
-    counts = _get_route_selection_counts(start_id, end_id)
+    counts = {} if DEMO_STAGE != "normal" else _get_route_selection_counts(start_id, end_id)
+    demo_presets = {
+        "initial": [],
+        "growing": [14, 9, 5, 2],
+        "optimized": [128, 42, 19, 8],
+    }.get(DEMO_STAGE)
     indexed = []
     for idx, route in enumerate(routes):
         key = route.get("route_key") or f"route-{idx}"
-        count = counts.get(key, 0)
+        if demo_presets is not None:
+            count = demo_presets[idx] if idx < len(demo_presets) else 0
+        else:
+            count = counts.get(key, 0)
         enriched = {
             **route,
             "route_key": key,
