@@ -103,3 +103,26 @@ def test_low_floor_haksul_offers_both_skybridge_and_ground_outdoor_routes():
         )
         assert any(r["has_indoor_link"] is True for r in routes)
         assert any(r["has_indoor_link"] is False for r in routes)
+
+
+def test_demo_stage_evolution_initial_to_optimized():
+    haksul = app_module.SNAPSHOT_BY_NAME["학술관"]["id"]
+    social = app_module.SNAPSHOT_BY_NAME["사회과학관"]["id"]
+    try:
+        init_info = app_module.set_demo_stage(app_module.DemoStageRequest(stage="initial"))
+        assert init_info["user_paths_count"] == 0
+        r_init = app_module.route_search(haksul, social, start_floor="1층")
+        init_top = r_init["unified_routes"][0]
+        assert init_top["selection_count"] == 0
+        assert init_top["distance_m"] > 100
+
+        opt_info = app_module.set_demo_stage(app_module.DemoStageRequest(stage="optimized"))
+        assert opt_info["user_paths_count"] >= 25
+        r_opt = app_module.route_search(haksul, social, start_floor="1층")
+        opt_top = r_opt["unified_routes"][0]
+        assert opt_top["distance_m"] < init_top["distance_m"]
+        assert opt_top["selection_count"] == 128
+        assert opt_top["is_popular"] is True
+    finally:
+        app_module.set_demo_stage(app_module.DemoStageRequest(stage="normal"))
+

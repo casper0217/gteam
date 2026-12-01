@@ -1,0 +1,135 @@
+<mxfile host="app.diagrams.net" modified="2026-12-01T14:18:00.000Z" agent="Antigravity" version="24.7.17" type="device">
+  <diagram id="akomap-architecture" name="아코맵 시스템 아키텍처">
+    <mxGraphModel dx="1422" dy="820" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="900" background="#FAF7F3" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title Banner -->
+        <mxCell id="title" value="&lt;b style=&quot;font-size:24px;color:#231A14&quot;&gt;아코맵 (Akomap) 시스템 아키텍처&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:13px;color:#B34E08&quot;&gt;동국대학교 서울캠퍼스 건물·층 통합 AI 길안내 · 다중 경로 인기순 추천 · 최적화 시뮬레이션&lt;/span&gt;" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="60" y="24" width="900" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Layer 1: Client / UI -->
+        <mxCell id="layer1" value="① 사용자 화면 (Client · Web UI)" style="swimlane;whiteSpace=wrap;html=1;rounded=1;arcSize=6;fillColor=#B34E08;fontColor=#FFFFFF;strokeColor=#B34E08;fontStyle=1;fontSize=14;startSize=40;swimlaneFillColor=#FFFDFB;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="105" width="310" height="440" as="geometry" />
+        </mxCell>
+        <mxCell id="l1_chat" value="&lt;b&gt;아코맵 챗봇 (search.html)&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#5C4F45&quot;&gt;자연어 질의 · 문맥 이어 묻기&lt;br&gt;현재 층 기준 주변 시설 추천&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#EADFD4;fontColor=#231A14;fontSize=12;" vertex="1" parent="layer1">
+          <mxGeometry x="20" y="60" width="270" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="l1_map" value="&lt;b&gt;카카오맵 + 아코 주행&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#5C4F45&quot;&gt;다중 경로 선택 · 층 전환 배지&lt;br&gt;경로 따라 걷는 아코 캐릭터&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#EADFD4;fontColor=#231A14;fontSize=12;" vertex="1" parent="layer1">
+          <mxGeometry x="20" y="152" width="270" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="l1_sim" value="&lt;b&gt;18초 최적화 시뮬레이션 HUD&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#5C4F45&quot;&gt;이용자 0→500명 증가 애니메이션&lt;br&gt;초기 우회선 → 최적 경로 수렴&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#EADFD4;fontColor=#231A14;fontSize=12;" vertex="1" parent="layer1">
+          <mxGeometry x="20" y="244" width="270" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="l1_extra" value="&lt;b&gt;사진·영상 &amp; 3D 캠퍼스 편집기&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#5C4F45&quot;&gt;/classic 통로 영상·로드뷰&lt;br&gt;campus3d.html (Three.js)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#EADFD4;fontColor=#231A14;fontSize=12;" vertex="1" parent="layer1">
+          <mxGeometry x="20" y="336" width="270" height="75" as="geometry" />
+        </mxCell>
+
+        <!-- Layer 2: FastAPI Server -->
+        <mxCell id="layer2" value="② FastAPI 서버 (app.py · Stateless)" style="swimlane;whiteSpace=wrap;html=1;rounded=1;arcSize=6;fillColor=#C9620F;fontColor=#FFFFFF;strokeColor=#C9620F;fontStyle=1;fontSize=14;startSize=40;swimlaneFillColor=#FFFDFB;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="450" y="105" width="310" height="440" as="geometry" />
+        </mxCell>
+        <mxCell id="l2_chat" value="&lt;b&gt;POST /chat/ask&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#5C4F45&quot;&gt;대화 상태 검증 · 의도 분류&lt;br&gt;출발 건물·층 및 목적지 해석&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#EADFD4;fontColor=#231A14;fontSize=12;" vertex="1" parent="layer2">
+          <mxGeometry x="20" y="60" width="270" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="l2_route" value="&lt;b&gt;GET/POST /route/search · /select&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#5C4F45&quot;&gt;다중 경로 후보 생성 &amp; 비교&lt;br&gt;선택 횟수 누적 · 인기순 정렬&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#EADFD4;fontColor=#231A14;fontSize=12;" vertex="1" parent="layer2">
+          <mxGeometry x="20" y="152" width="270" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="l2_sim" value="&lt;b&gt;/simulation/campus-routes · /demo&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#5C4F45&quot;&gt;초기(OSM) vs 최적화 경로 비교&lt;br&gt;성장 단계 전환 시뮬레이션 API&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#EADFD4;fontColor=#231A14;fontSize=12;" vertex="1" parent="layer2">
+          <mxGeometry x="20" y="244" width="270" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="l2_svc" value="&lt;b&gt;/campus/* · 도착지 서비스 · 식단&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#5C4F45&quot;&gt;시설 검색 · 현장 보행로 제보&lt;br&gt;도착 건물 시설·실시간 학식 연계&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#EADFD4;fontColor=#231A14;fontSize=12;" vertex="1" parent="layer2">
+          <mxGeometry x="20" y="336" width="270" height="75" as="geometry" />
+        </mxCell>
+
+        <!-- Layer 3: Routing & Search Engine -->
+        <mxCell id="layer3" value="③ 경로 · 검색 엔진 (Python · NetworkX)" style="swimlane;whiteSpace=wrap;html=1;rounded=1;arcSize=6;fillColor=#DC7A1E;fontColor=#FFFFFF;strokeColor=#DC7A1E;fontStyle=1;fontSize=14;startSize=40;swimlaneFillColor=#FFFDFB;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="840" y="105" width="310" height="440" as="geometry" />
+        </mxCell>
+        <mxCell id="l3_unified" value="&lt;b&gt;통합 보행 그래프 (unified_graph.py)&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#5C4F45&quot;&gt;야외 OSM · 출입구 · 승강기 · 구름다리&lt;br&gt;T자 갈림길 스냅 · 780쌍 중 95% 연결&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#EADFD4;fontColor=#231A14;fontSize=12;" vertex="1" parent="layer3">
+          <mxGeometry x="20" y="60" width="270" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="l3_multi" value="&lt;b&gt;다중 경로 탐색 (find_routes)&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#5C4F45&quot;&gt;최단 · 1층 야외 · 무계단 · 실내연결&lt;br&gt;페널티 기반 실질적 대안 경로 생성&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#EADFD4;fontColor=#231A14;fontSize=12;" vertex="1" parent="layer3">
+          <mxGeometry x="20" y="152" width="270" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="l3_short" value="&lt;b&gt;영상 지름길 라우터 (shortcuts.py)&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#5C4F45&quot;&gt;SRTM 지형 고도(오르막 가중치)&lt;br&gt;영상 검증 엘리베이터·구름다리 지름길&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#EADFD4;fontColor=#231A14;fontSize=12;" vertex="1" parent="layer3">
+          <mxGeometry x="20" y="244" width="270" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="l3_ai" value="&lt;b&gt;시설 인덱스 · 식단 · AI 추천&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#5C4F45&quot;&gt;menus.py 실시간 학식 파서&lt;br&gt;route_advisor.py OpenAI 근거 추천(선택)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#EADFD4;fontColor=#231A14;fontSize=12;" vertex="1" parent="layer3">
+          <mxGeometry x="20" y="336" width="270" height="75" as="geometry" />
+        </mxCell>
+
+        <!-- Layer 4: Data Storage -->
+        <mxCell id="layer4" value="④ 데이터 저장소 (JSON + SQLite)" style="swimlane;whiteSpace=wrap;html=1;rounded=1;arcSize=6;fillColor=#5A4636;fontColor=#FFFFFF;strokeColor=#5A4636;fontStyle=1;fontSize=14;startSize=40;swimlaneFillColor=#FFFDFB;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="105" width="310" height="440" as="geometry" />
+        </mxCell>
+        <mxCell id="l4_osm" value="&lt;b&gt;캠퍼스맵 · OSM 정적 데이터&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#5C4F45&quot;&gt;건물 42 · 시설 104 · 보행 노드 785&lt;br&gt;3D 건물 외곽 475 · SRTM 고도&lt;/font&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#FFFFFF;strokeColor=#EADFD4;fontColor=#231A14;fontSize=12;" vertex="1" parent="layer4">
+          <mxGeometry x="20" y="55" width="270" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="l4_user" value="&lt;b&gt;사용자 제보 보행로 (26건)&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#5C4F45&quot;&gt;campus_user_paths.json&lt;br&gt;학술관↔사회과학관 · 명진관↔신공학관 등&lt;/font&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#FFF3E7;strokeColor=#F4C49C;fontColor=#231A14;fontSize=12;" vertex="1" parent="layer4">
+          <mxGeometry x="20" y="150" width="270" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="l4_indoor" value="&lt;b&gt;실내 연결 · 영상 지름길&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#5C4F45&quot;&gt;indoor_access.json · shortcut_graph.json&lt;br&gt;현장 사진 34장 · 안내 클립 3개&lt;/font&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#FFFFFF;strokeColor=#EADFD4;fontColor=#231A14;fontSize=12;" vertex="1" parent="layer4">
+          <mxGeometry x="20" y="245" width="270" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="l4_sql" value="&lt;b&gt;SQLite 실시간 기록 DB&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#5C4F45&quot;&gt;route_selections.sqlite3 (인기 집계)&lt;br&gt;campus_survey_points.sqlite3 (제보)&lt;/font&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#FFF3E7;strokeColor=#F4C49C;fontColor=#231A14;fontSize=12;" vertex="1" parent="layer4">
+          <mxGeometry x="20" y="340" width="270" height="82" as="geometry" />
+        </mxCell>
+
+        <!-- Primary Horizontal Flow Arrows -->
+        <mxCell id="e12" value="HTTP JSON" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#F28C28;strokeWidth=3;startArrow=classic;endArrow=classic;fontColor=#B34E08;fontStyle=1;fontSize=11;labelBackgroundColor=#FAF7F3;" edge="1" parent="1" source="layer1" target="layer2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e23" value="탐색 요청" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#F28C28;strokeWidth=3;endArrow=classic;fontColor=#B34E08;fontStyle=1;fontSize=11;labelBackgroundColor=#FAF7F3;" edge="1" parent="1" source="layer2" target="layer3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e34" value="로드 · 집계" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#F28C28;strokeWidth=3;startArrow=classic;endArrow=classic;fontColor=#B34E08;fontStyle=1;fontSize=11;labelBackgroundColor=#FAF7F3;" edge="1" parent="1" source="layer3" target="layer4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Feedback Loop Banner + Orthogonal Return Arrow -->
+        <mxCell id="feedback_box" value="&lt;b style=&quot;color:#B34E08;font-size:14px&quot;&gt;↻ 데이터 선순환 피드백 루프&lt;/b&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;span style=&quot;font-size:13px;color:#231A14&quot;&gt;사용자 경로 선택 · 보행로 제보 → SQLite·JSON 누적 → 그래프 재구성 &amp; 인기순 재정렬 → &lt;b style=&quot;color:#B34E08&quot;&gt;캠퍼스 7개 구간 평균 462m → 139m (-70%)&lt;/b&gt;&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDEEE1;strokeColor=#F4C49C;strokeWidth=2;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="60" y="605" width="1480" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="e_fb_in" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#B34E08;strokeWidth=2;dashed=1;endArrow=classic;" edge="1" parent="1" source="layer4" target="feedback_box">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1385" y="575" />
+              <mxPoint x="1385" y="575" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_fb_out" value="인기순 반영" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#B34E08;strokeWidth=2;dashed=1;endArrow=classic;fontColor=#B34E08;fontStyle=1;fontSize=11;labelBackgroundColor=#FAF7F3;" edge="1" parent="1" source="feedback_box" target="layer2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="605" y="575" />
+              <mxPoint x="605" y="575" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- External Integrations Layer -->
+        <mxCell id="ext_group" value="외부 연동 서비스 &amp; 핵심 기술 스택" style="swimlane;whiteSpace=wrap;html=1;rounded=1;arcSize=8;fillColor=#E8DDD3;fontColor=#5A4636;strokeColor=#DCCFC3;fontStyle=1;fontSize=13;startSize=32;swimlaneFillColor=#F2ECE6;" vertex="1" parent="1">
+          <mxGeometry x="60" y="705" width="1480" height="125" as="geometry" />
+        </mxCell>
+        <mxCell id="ext_kakao" value="&lt;b&gt;카카오맵 API&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#5C4F45&quot;&gt;Maps JS · 항공뷰 · 로드뷰 · 도보&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#DCCFC3;fontColor=#231A14;fontSize=12;" vertex="1" parent="ext_group">
+          <mxGeometry x="25" y="48" width="265" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="ext_openai" value="&lt;b&gt;OpenAI Responses API&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#5C4F45&quot;&gt;자연어 질의 해석 · 근거 추천(선택)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#DCCFC3;fontColor=#231A14;fontSize=12;" vertex="1" parent="ext_group">
+          <mxGeometry x="315" y="48" width="265" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="ext_menu" value="&lt;b&gt;동국대 공식 식단&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#5C4F45&quot;&gt;생협 상록원 · 남산학사 · D-Flex&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#DCCFC3;fontColor=#231A14;fontSize=12;" vertex="1" parent="ext_group">
+          <mxGeometry x="605" y="48" width="265" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="ext_osm" value="&lt;b&gt;OpenStreetMap &amp; SRTM&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#5C4F45&quot;&gt;교내 보행망 · 건물 외곽 · 지형 고도&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#DCCFC3;fontColor=#231A14;fontSize=12;" vertex="1" parent="ext_group">
+          <mxGeometry x="895" y="48" width="265" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="ext_stack" value="&lt;b&gt;핵심 기술 스택&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#5C4F45&quot;&gt;Python 3.12 · FastAPI · NetworkX · Three.js&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#DCCFC3;fontColor=#231A14;fontSize=12;" vertex="1" parent="ext_group">
+          <mxGeometry x="1185" y="48" width="270" height="58" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
